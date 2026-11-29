@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-11-29T06:21:05+00:00",
+ "aggiornato": "2026-11-29T12:14:34+00:00",
  "problemi": [],
  "squadre": [
   {
@@ -1219,7 +1219,7 @@
    "squadra": "Under 12 oro",
    "serie": "",
    "gara": "5324",
-   "risultato": "",
+   "risultato": "0-5",
    "data": "2026-11-29",
    "ora": "11:00",
    "casa_trasferta": "Trasferta",
@@ -1884,6 +1884,19 @@
    "avversario": "POLIS. CORBETTA 2015",
    "campo": "SCUOLA PRIMARIA MONACA",
    "indirizzo": "CESANO BOSCONE - VIA VESPUCCI 11"
+  },
+  {
+   "id": "pgs-u12-blu",
+   "squadra": "Under 12 blu",
+   "serie": "",
+   "gara": "5222",
+   "risultato": "",
+   "data": "2027-01-10",
+   "ora": "15:30",
+   "casa_trasferta": "Casa",
+   "avversario": "POL. S. GIORGIO CUGGIONO",
+   "campo": "PALA ARLUNO",
+   "indirizzo": "ARLUNO - VIA ENRICO TOTI 2"
   },
   {
    "id": "arcus-17f",
