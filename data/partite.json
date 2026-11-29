@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-11-28T18:10:01+00:00",
+ "aggiornato": "2026-11-29T06:21:05+00:00",
  "problemi": [],
  "squadre": [
   {
@@ -1434,19 +1434,6 @@
    "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
   },
   {
-   "id": "arcus-19f",
-   "squadra": "Under 19",
-   "serie": "",
-   "gara": "9476",
-   "risultato": "",
-   "data": "2026-12-06",
-   "ora": "18:00",
-   "casa_trasferta": "Casa",
-   "avversario": "POL. COOP NOVATE",
-   "campo": "PALA ARLUNO",
-   "indirizzo": "ARLUNO - VIA ENRICO TOTI 4"
-  },
-  {
    "id": "arcus-1jf",
    "squadra": "Arcus Volley",
    "serie": "1JF",
@@ -2089,6 +2076,19 @@
    "ora": "18:00",
    "casa_trasferta": "Casa",
    "avversario": "PROGETTO VOLLEY LAINATE",
+   "campo": "PALA ARLUNO",
+   "indirizzo": "ARLUNO - VIA ENRICO TOTI 4"
+  },
+  {
+   "id": "arcus-19f",
+   "squadra": "Under 19",
+   "serie": "",
+   "gara": "9476",
+   "risultato": "",
+   "data": "2027-01-20",
+   "ora": "21:00",
+   "casa_trasferta": "Casa",
+   "avversario": "POL. COOP NOVATE",
    "campo": "PALA ARLUNO",
    "indirizzo": "ARLUNO - VIA ENRICO TOTI 4"
   },
