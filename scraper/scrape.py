@@ -63,7 +63,7 @@ def corrisponde(cercato, nome_in_tabella):
     nc, nt = norm(cercato), norm(nome_in_tabella)
     if not nc:
         return False
-    return set(nc.split()) <= set(nt.split()) or nc in nt
+    return set(nc.split()) <= set(nt.split()) or nc in nt or nc.replace(" ", "") in nt.replace(" ", "")
 
 
 def risultato_riga(c, testo):
