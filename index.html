@@ -201,8 +201,11 @@ async function load(){
 const DURATA = 120;   // minuti: una partita occupa il campo per ~2 ore
 const minuti = s => { const m = /^(\d{1,2}):(\d{2})/.exec(s || ''); return m ? +m[1] * 60 + +m[2] : null; };
 const citta = p => String(p.indirizzo || '').split(' - ')[0].trim();
-const campoKey = p => (p.campo || p.indirizzo) ? (String(p.campo || '').trim().toUpperCase() + '|' + citta(p).toUpperCase()) : '';
-const campoLabel = p => titleCase(p.campo || p.indirizzo) + (p.campo && citta(p) ? ' · ' + titleCase(citta(p)) : '');
+// stesso impianto scritto in modi diversi sui siti: nome -> nome unico
+const ALIAS = {'PALESTRA E. TOTI': 'PALA ARLUNO'};
+const campoNome = p => { const c = String(p.campo || '').trim().toUpperCase(); return ALIAS[c] || c; };
+const campoKey = p => (p.campo || p.indirizzo) ? (campoNome(p) + '|' + citta(p).toUpperCase()) : '';
+const campoLabel = p => titleCase(p.campo ? campoNome(p) : p.indirizzo) + (p.campo && citta(p) ? ' · ' + titleCase(citta(p)) : '');
 let CAMPI = [], OVL = new Map();
 function preparaCampi(){
   const conta = new Map(), nomi = new Map();
