@@ -1,13 +1,12 @@
 {
- "aggiornato": "2026-11-30T14:31:35+00:00",
+ "aggiornato": "2026-11-30T16:34:11+00:00",
  "problemi": [],
  "squadre": [
   {
-   "id": "garbagnate-1df",
-   "nome": "O.s.l. Volley Garbagnate",
-   "serie": "1DF",
-   "url": "https://www.sol.milano.federvolley.it/calendarioris/1001225/2026",
-   "nascosta": true
+   "id": "lombardia-dfg",
+   "nome": "Landoil Arcus Volley",
+   "serie": "Serie DF",
+   "url": "https://srv6.matchshare.it/stats_test/rest_api/fm_calendario?public=1&sid=645&client_name=fipavlombardia2"
   },
   {
    "id": "arcus-1jf",
@@ -20,6 +19,24 @@
    "nome": "Usob Sinergy",
    "serie": "2DF",
    "url": "https://www.sol.milano.federvolley.it/calendarioris/1001228/2026"
+  },
+  {
+   "id": "frecce-2dm",
+   "nome": "Frecce d'Arcus",
+   "serie": "2DM",
+   "url": "https://www.sol.milano.federvolley.it/calendarioris/1001227/2026"
+  },
+  {
+   "id": "arcus-2jf",
+   "nome": "Arcus Volley",
+   "serie": "2JF",
+   "url": "https://www.sol.milano.federvolley.it/calendarioris/1001229/2026"
+  },
+  {
+   "id": "arcus-20f",
+   "nome": "20F",
+   "serie": "",
+   "url": "https://www.sol.milano.federvolley.it/calendarioris/1001231/2026"
   },
   {
    "id": "arcus-19f",
@@ -46,44 +63,20 @@
    "url": "https://www.sol.milano.federvolley.it/calendarioris/1001244/2026"
   },
   {
-   "id": "arcus-13f-blu",
-   "nome": "Under 13 blu",
-   "serie": "",
-   "url": "https://www.sol.milano.federvolley.it/calendarioris/1001247/2026"
-  },
-  {
    "id": "arcus-13f-oro",
    "nome": "Under 13 oro",
    "serie": "",
    "url": "https://www.sol.milano.federvolley.it/calendarioris/1001247/2026"
   },
   {
-   "id": "arcus-2jf",
-   "nome": "Arcus Volley",
-   "serie": "2JF",
-   "url": "https://www.sol.milano.federvolley.it/calendarioris/1001229/2026"
-  },
-  {
-   "id": "arcus-20f",
-   "nome": "Under 20",
+   "id": "arcus-13f-blu",
+   "nome": "Under 13 blu",
    "serie": "",
-   "url": "https://www.sol.milano.federvolley.it/calendarioris/1001231/2026"
+   "url": "https://www.sol.milano.federvolley.it/calendarioris/1001247/2026"
   },
   {
-   "id": "frecce-2dm",
-   "nome": "Frecce d'Arcus",
-   "serie": "2DM",
-   "url": "https://www.sol.milano.federvolley.it/calendarioris/1001227/2026"
-  },
-  {
-   "id": "pgs-u11-oro",
-   "nome": "Under 11 oro",
-   "serie": "",
-   "url": "https://volley.pgsmilano.org/calendari"
-  },
-  {
-   "id": "pgs-u11-blu",
-   "nome": "Under 11 blu",
+   "id": "pgs-u13-blu",
+   "nome": "Under 13 blu",
    "serie": "",
    "url": "https://volley.pgsmilano.org/calendari"
   },
@@ -100,8 +93,14 @@
    "url": "https://volley.pgsmilano.org/calendari"
   },
   {
-   "id": "pgs-u13-blu",
-   "nome": "Under 13 blu",
+   "id": "pgs-u11-oro",
+   "nome": "Under 11 oro",
+   "serie": "",
+   "url": "https://volley.pgsmilano.org/calendari"
+  },
+  {
+   "id": "pgs-u11-blu",
+   "nome": "Under 11 blu",
    "serie": "",
    "url": "https://volley.pgsmilano.org/calendari"
   },
@@ -112,10 +111,11 @@
    "url": "https://volley.pgsmilano.org/calendari"
   },
   {
-   "id": "lombardia-dfg",
-   "nome": "Landoil Arcus Volley",
-   "serie": "Serie DF",
-   "url": "https://srv6.matchshare.it/stats_test/rest_api/fm_calendario?public=1&sid=645&client_name=fipavlombardia2"
+   "id": "garbagnate-1df",
+   "nome": "O.s.l. Volley Garbagnate",
+   "serie": "1DF",
+   "url": "https://www.sol.milano.federvolley.it/calendarioris/1001225/2026",
+   "nascosta": true
   }
  ],
  "partite": [
@@ -2267,7 +2267,7 @@
   },
   {
    "id": "arcus-20f",
-   "squadra": "Under 20",
+   "squadra": "20F",
    "serie": "",
    "gara": "20275",
    "risultato": "",
@@ -2435,7 +2435,7 @@
   },
   {
    "id": "arcus-20f",
-   "squadra": "Under 20",
+   "squadra": "20F",
    "serie": "",
    "gara": "20283",
    "risultato": "",
@@ -2564,7 +2564,7 @@
   },
   {
    "id": "arcus-20f",
-   "squadra": "Under 20",
+   "squadra": "20F",
    "serie": "",
    "gara": "20286",
    "risultato": "",
@@ -2654,7 +2654,7 @@
   },
   {
    "id": "arcus-20f",
-   "squadra": "Under 20",
+   "squadra": "20F",
    "serie": "",
    "gara": "20292",
    "risultato": "",
@@ -2719,7 +2719,7 @@
   },
   {
    "id": "arcus-20f",
-   "squadra": "Under 20",
+   "squadra": "20F",
    "serie": "",
    "gara": "20297",
    "risultato": "",
@@ -2911,7 +2911,7 @@
   },
   {
    "id": "arcus-20f",
-   "squadra": "Under 20",
+   "squadra": "20F",
    "serie": "",
    "gara": "20308",
    "risultato": "",
@@ -3001,7 +3001,7 @@
   },
   {
    "id": "arcus-20f",
-   "squadra": "Under 20",
+   "squadra": "20F",
    "serie": "",
    "gara": "20310",
    "risultato": "",
@@ -3079,7 +3079,7 @@
   },
   {
    "id": "arcus-20f",
-   "squadra": "Under 20",
+   "squadra": "20F",
    "serie": "",
    "gara": "20319",
    "risultato": "",
@@ -3233,7 +3233,7 @@
   },
   {
    "id": "arcus-20f",
-   "squadra": "Under 20",
+   "squadra": "20F",
    "serie": "",
    "gara": "20328",
    "risultato": "",
@@ -3310,7 +3310,7 @@
   },
   {
    "id": "arcus-20f",
-   "squadra": "Under 20",
+   "squadra": "20F",
    "serie": "",
    "gara": "20331",
    "risultato": "",
@@ -3387,7 +3387,7 @@
   },
   {
    "id": "arcus-20f",
-   "squadra": "Under 20",
+   "squadra": "20F",
    "serie": "",
    "gara": "20337",
    "risultato": "",
@@ -3606,7 +3606,7 @@
   },
   {
    "id": "arcus-20f",
-   "squadra": "Under 20",
+   "squadra": "20F",
    "serie": "",
    "gara": "20353",
    "risultato": "",
@@ -3644,6 +3644,19 @@
    "indirizzo": "ARLUNO - VIA ENRICO TOTI 4"
   },
   {
+   "id": "arcus-20f",
+   "squadra": "20F",
+   "serie": "",
+   "gara": "20355",
+   "risultato": "",
+   "data": "2027-05-14",
+   "ora": "21:00",
+   "casa_trasferta": "Trasferta",
+   "avversario": "S.S.D. BASIGLIO VOLLEY MI3 SRL",
+   "campo": "PALAZZETTO OASI",
+   "indirizzo": "LACCHIARELLA - S.P. 40 per Melegnano /Binasco"
+  },
+  {
    "id": "arcus-2jf",
    "squadra": "Arcus Volley",
    "serie": "2JF",
@@ -3655,19 +3668,6 @@
    "avversario": "BILLA VOLLEY MILANO BIANCA",
    "campo": "PALAZZETTO",
    "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
-  },
-  {
-   "id": "arcus-20f",
-   "squadra": "Under 20",
-   "serie": "",
-   "gara": "20355",
-   "risultato": "",
-   "data": "2027-05-14",
-   "ora": "21:00",
-   "casa_trasferta": "Trasferta",
-   "avversario": "S.S.D. BASIGLIO VOLLEY MI3 SRL",
-   "campo": "PALAZZETTO OASI",
-   "indirizzo": "LACCHIARELLA - S.P. 40 per Melegnano /Binasco"
   },
   {
    "id": "lombardia-dfg",
