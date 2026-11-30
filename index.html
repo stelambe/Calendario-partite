@@ -129,6 +129,11 @@ tr.f-reg{background:var(--f-reg)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:14px;height:14px;border-radius:4px;border:1px solid var(--line);display:inline-block;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .legend .f-fipav i{background:var(--f-fipav)} .legend .f-pgs i{background:var(--f-pgs)} .legend .f-reg i{background:var(--f-reg)}
+tr.ovl td:first-child{box-shadow:inset 4px 0 0 var(--warn)}
+.ovl-b{display:block;margin-top:3px;font-size:12px;font-weight:700;color:var(--warn);line-height:1.25}
+.campo-tools{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:10px}
+.campo-tools select{flex:1 1 100%;width:100%;min-width:0;max-width:100%;box-sizing:border-box;font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.campo-tools label{display:inline-flex;align-items:center;gap:6px;font-size:14px}
 </style>
 </head>
 <body>
@@ -157,7 +162,7 @@ const todayStr = () => iso(new Date());
 const titleCase = s => s.toLowerCase().replace(/(^|[\s\-(\/])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
 
 let D = null;                       // dati caricati
-let F = {from: todayStr(), to: addDays(todayStr(), 6), off: new Set(), ct: '', open: false};
+let F = {from: todayStr(), to: addDays(todayStr(), 6), off: new Set(), ct: '', open: false, campo: '', solo: false};
 try { const o = JSON.parse(localStorage.getItem('partite-off')); if (Array.isArray(o)) F.off = new Set(o); } catch (e) {}
 const saveOff = () => { try { localStorage.setItem('partite-off', JSON.stringify([...F.off])); } catch (e) {} };
 const FONTI = {'f-fipav': 'FIPAV', 'f-pgs': 'PGS', 'f-reg': 'Regionale'};
@@ -188,8 +193,31 @@ async function load(){
     $('#view').innerHTML = `<div class="panel empty"><h2>Dati non disponibili</h2><p>Non riesco a leggere i calendari. Se l'app è appena stata creata, attendi il primo aggiornamento automatico.</p></div>`;
     return;
   }
+  preparaCampi();
   render();
 }
+
+// ---- campi di gioco e sovrapposizioni (in casa) ----
+const DURATA = 120;   // minuti: una partita occupa il campo per ~2 ore
+const minuti = s => { const m = /^(\d{1,2}):(\d{2})/.exec(s || ''); return m ? +m[1] * 60 + +m[2] : null; };
+const citta = p => String(p.indirizzo || '').split(' - ')[0].trim();
+const campoKey = p => (p.campo || p.indirizzo) ? (String(p.campo || '').trim().toUpperCase() + '|' + citta(p).toUpperCase()) : '';
+const campoLabel = p => titleCase(p.campo || p.indirizzo) + (p.campo && citta(p) ? ' · ' + titleCase(citta(p)) : '');
+let CAMPI = [], OVL = new Map();
+function preparaCampi(){
+  const conta = new Map(), nomi = new Map();
+  const casa = D.partite.filter(p => p.casa_trasferta === 'Casa');
+  casa.forEach(p => { const k = campoKey(p); if (!k) return; conta.set(k, (conta.get(k) || 0) + 1); if (!nomi.has(k)) nomi.set(k, campoLabel(p)); });
+  CAMPI = [...conta.keys()].sort((a, b) => conta.get(b) - conta.get(a)).map(k => ({k, nome: nomi.get(k), n: conta.get(k)}));
+  OVL = new Map();
+  const gruppi = new Map();
+  casa.forEach(p => { const k = campoKey(p), m = minuti(p.ora); if (!k || m === null) return; const g = p.data + '#' + k; (gruppi.get(g) || gruppi.set(g, []).get(g)).push(p); });
+  gruppi.forEach(ps => ps.forEach(p => {
+    const altri = ps.filter(q => q !== p && Math.abs(minuti(q.ora) - minuti(p.ora)) < DURATA);
+    if (altri.length) OVL.set(p, altri);
+  }));
+}
+const ovlTesto = p => (OVL.get(p) || []).map(q => `${q.squadra} ${q.ora}`).join(', ');
 
 function render(){
   if (!D) return;
@@ -231,6 +259,10 @@ function renderMatches(){
         </div>
         <button class="btn primary" id="stampa" type="button">Stampa / PDF</button>
       </div>
+      <div class="campo-tools" id="campotools" ${F.ct === 'Casa' ? '' : 'hidden'}>
+        <select id="f-campo" aria-label="Campo di gioco"><option value="">Tutti i campi</option>${CAMPI.map(c => `<option value="${esc(c.k)}" ${F.campo === c.k ? 'selected' : ''}>${esc(c.nome)} (${c.n})</option>`).join('')}</select>
+        <label><input type="checkbox" id="f-solo" ${F.solo ? 'checked' : ''}> Solo sovrapposizioni</label>
+      </div>
       <details class="teams" ${F.open ? 'open' : ''}>
         <summary id="teamsum"></summary>
         <div class="chips" id="teamchips">${D.squadre.map(t =>
@@ -245,11 +277,15 @@ function renderMatches(){
 }
 
 function renderResults(){
-  const rows = D.partite.filter(p => !F.off.has(p.id) && (!F.ct || p.casa_trasferta === F.ct) && (!F.from || p.data >= F.from) && (!F.to || p.data <= F.to));
+  const ord = id => D.squadre.findIndex(s => s.id === id);
+  const rows = D.partite.filter(p => !F.off.has(p.id) && (!F.ct || p.casa_trasferta === F.ct) && (!F.from || p.data >= F.from) && (!F.to || p.data <= F.to)
+      && (F.ct !== 'Casa' || ((!F.campo || campoKey(p) === F.campo) && (!F.solo || OVL.has(p)))))
+    .sort((a, b) => a.data.localeCompare(b.data) || (a.ora || '').localeCompare(b.ora || '') || ord(a.id) - ord(b.id));
   const today = todayStr();
   const range = F.from && F.to ? (F.from === F.to ? `il ${fmtDay(F.from)}` : `dal ${fmtDay(F.from)} al ${fmtDay(F.to)}`) : F.from ? `dal ${fmtDay(F.from)}` : F.to ? `fino al ${fmtDay(F.to)}` : 'in tutto il calendario';
   const quali = F.ct === 'Casa' ? 'in casa ' : F.ct === 'Trasferta' ? 'in trasferta ' : '';
-  $('#count').textContent = rows.length ? `${rows.length} ${rows.length === 1 ? 'partita' : 'partite'} ${quali}${range}` : '';
+  const nOvl = rows.filter(p => OVL.has(p)).length;
+  $('#count').textContent = rows.length ? `${rows.length} ${rows.length === 1 ? 'partita' : 'partite'} ${quali}${range}${nOvl ? ` · ⚠ ${nOvl} in sovrapposizione` : ''}` : '';
   const attive = D.squadre.filter(t => !F.off.has(t.id));
   const sum = $('#teamsum'); if (sum) sum.textContent = attive.length === D.squadre.length ? `Squadre · tutte (${D.squadre.length})` : `Squadre · ${attive.length} su ${D.squadre.length}`;
   $('#printhead').innerHTML = `<h1>Calendario partite</h1><p>${esc(range.charAt(0).toUpperCase() + range.slice(1))}${F.ct ? ' · solo ' + (F.ct === 'Casa' ? 'in casa' : 'in trasferta') : ''}</p>
@@ -258,13 +294,13 @@ function renderResults(){
   if (!rows.length) { $('#results').innerHTML = `<div class="panel empty"><h2>Nessuna partita</h2><p>Nessuna partita ${esc(range)} per le squadre selezionate.</p></div>`; return; }
   $('#results').innerHTML = `<div class="tbl-wrap"><table>
     <thead><tr><th>Data</th><th>Gara</th><th>Squadra</th><th>Avversario</th><th>Ris.</th><th>Ora</th><th>Luogo</th></tr></thead>
-    <tbody>${rows.map(r => `<tr class="${fonteId(r.id)}">
+    <tbody>${rows.map(r => `<tr class="${fonteId(r.id)}${OVL.has(r) ? ' ovl' : ''}">
       <td class="c-day"><span class="day">${esc(fmtDay(r.data))}</span>${r.data === today ? '<span class="today">Oggi</span>' : ''}</td>
       <td class="c-gara">${r.gara ? `<span class="gl">Gara </span>${esc(r.gara)}` : '<span class="muted">—</span>'}</td>
       <td class="c-team"><div class="team-cell"><span class="dot" style="background:${colorOf(r.id)}"></span><span>${esc(r.squadra)} <small>${esc(r.serie)}</small></span></div></td>
       <td class="c-opp opp"><span class="vs">vs</span> ${esc(titleCase(r.avversario))}${r.casa_trasferta ? `<span class="ha">${esc(r.casa_trasferta)}</span>` : ''}</td>
       <td class="c-res">${r.risultato ? `<span class="res">${esc(r.risultato)}</span>` : '<span class="muted">—</span>'}</td>
-      <td class="c-time"><span class="time">${r.ora ? esc(r.ora) : '<span class="muted">—</span>'}</span></td>
+      <td class="c-time"><span class="time">${r.ora ? esc(r.ora) : '<span class="muted">—</span>'}</span>${OVL.has(r) ? `<span class="ovl-b">⚠ Sovrapposta: ${esc(ovlTesto(r))}</span>` : ''}</td>
       <td class="c-loc loc">${r.campo || r.indirizzo ? `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([r.campo, r.indirizzo].filter(Boolean).join(', '))}" target="_blank" rel="noopener">${esc(titleCase(r.campo || r.indirizzo))}</a>${r.campo && r.indirizzo ? `<small>${esc(titleCase(r.indirizzo))}</small>` : ''}` : '<span class="muted">—</span>'}</td>
     </tr>`).join('')}</tbody></table></div>`;
 }
@@ -298,7 +334,7 @@ function renderTeams(){
 document.addEventListener('click', e => {
   const q = e.target.closest('[data-q]'); if (q) return setQuick(q.dataset.q);
   const ct = e.target.closest('[data-ct]');
-  if (ct) { F.ct = ct.dataset.ct; document.querySelectorAll('[data-ct]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ct === F.ct))); return renderResults(); }
+  if (ct) { F.ct = ct.dataset.ct; const tl = $('#campotools'); if (tl) tl.hidden = F.ct !== 'Casa'; document.querySelectorAll('[data-ct]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ct === F.ct))); return renderResults(); }
   if (e.target.closest('#stampa')) { renderResults(); return window.print(); }
   const tc = e.target.closest('[data-team]');
   if (tc) {
@@ -308,6 +344,10 @@ document.addEventListener('click', e => {
   }
 });
 document.addEventListener('toggle', e => { if (e.target.matches && e.target.matches('details.teams')) F.open = e.target.open; }, true);
+document.addEventListener('change', e => {
+  if (e.target.id === 'f-campo') { F.campo = e.target.value; renderResults(); }
+  if (e.target.id === 'f-solo') { F.solo = e.target.checked; renderResults(); }
+});
 document.addEventListener('input', e => {
   const el = e.target;
   if (el.id !== 'f-from' && el.id !== 'f-to') return;
