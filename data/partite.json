@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-11-30T12:33:06+00:00",
+ "aggiornato": "2026-11-30T14:28:28+00:00",
  "problemi": [],
  "squadre": [
   {
@@ -56,6 +56,24 @@
    "nome": "Under 13 oro",
    "serie": "",
    "url": "https://www.sol.milano.federvolley.it/calendarioris/1001247/2026"
+  },
+  {
+   "id": "arcus-2jf",
+   "nome": "Arcus Volley",
+   "serie": "2JF",
+   "url": "https://www.sol.milano.federvolley.it/calendarioris/1001229/2026"
+  },
+  {
+   "id": "arcus-20f",
+   "nome": "Under 20",
+   "serie": "",
+   "url": "https://www.sol.milano.federvolley.it/calendarioris/1001231/2026"
+  },
+  {
+   "id": "frecce-2dm",
+   "nome": "Frecce d'Arcus",
+   "serie": "2DM",
+   "url": "https://www.sol.milano.federvolley.it/calendarioris/1001227/2026"
   },
   {
    "id": "pgs-u11-oro",
@@ -1977,6 +1995,19 @@
    "indirizzo": "ARLUNO - VIA ENRICO TOTI 4"
   },
   {
+   "id": "arcus-2jf",
+   "squadra": "Arcus Volley",
+   "serie": "2JF",
+   "gara": "21091",
+   "risultato": "",
+   "data": "2027-01-15",
+   "ora": "21:00",
+   "casa_trasferta": "Casa",
+   "avversario": "GEAS VOLLEY",
+   "campo": "PALAZZETTO",
+   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
+  },
+  {
    "id": "arcus-1jf",
    "squadra": "Arcus Volley",
    "serie": "1JF",
@@ -1988,6 +2019,19 @@
    "avversario": "PQS PALLAVOLO GSA",
    "campo": "ITIS LEONARDO DA VINCI",
    "indirizzo": "CARATE BRIANZA - VIA DE GASPERI 2"
+  },
+  {
+   "id": "frecce-2dm",
+   "squadra": "Frecce d'Arcus",
+   "serie": "2DM",
+   "gara": "24182",
+   "risultato": "",
+   "data": "2027-01-15",
+   "ora": "21:15",
+   "casa_trasferta": "Trasferta",
+   "avversario": "A.S.D. SAMZ MILANO MASCHILE",
+   "campo": "PALESTRA ORATORIO S.A.M.Z.",
+   "indirizzo": "MILANO - VIA SAN GIACOMO 9"
   },
   {
    "id": "garbagnate-1df",
@@ -2093,6 +2137,19 @@
    "indirizzo": "ARLUNO - VIA ENRICO TOTI 4"
   },
   {
+   "id": "arcus-2jf",
+   "squadra": "Arcus Volley",
+   "serie": "2JF",
+   "gara": "21098",
+   "risultato": "",
+   "data": "2027-01-19",
+   "ora": "21:15",
+   "casa_trasferta": "Trasferta",
+   "avversario": "VOLLEY SEGRATE U21 BLU",
+   "campo": "PALAZZETTO SPORT SEGRATE",
+   "indirizzo": "SEGRATE - VIA XXV APRILE"
+  },
+  {
    "id": "arcus-19f",
    "squadra": "Under 19",
    "serie": "",
@@ -2117,6 +2174,19 @@
    "avversario": "TECNOCASA NOVATE",
    "campo": "SCUOLA ELEMENTARE ITALO CALVINO",
    "indirizzo": "NOVATE MILANESE - VIA BRODOLINI 45"
+  },
+  {
+   "id": "frecce-2dm",
+   "squadra": "Frecce d'Arcus",
+   "serie": "2DM",
+   "gara": "24186",
+   "risultato": "",
+   "data": "2027-01-22",
+   "ora": "21:15",
+   "casa_trasferta": "Casa",
+   "avversario": "ASD SAN LUIGI SAN GIULIANO",
+   "campo": "PALAZZETTO",
+   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
   },
   {
    "id": "garbagnate-1df",
@@ -2196,6 +2266,19 @@
    "indirizzo": "ARLUNO - VIA E. TOTI"
   },
   {
+   "id": "arcus-20f",
+   "squadra": "Under 20",
+   "serie": "",
+   "gara": "20275",
+   "risultato": "",
+   "data": "2027-01-24",
+   "ora": "15:30",
+   "casa_trasferta": "Trasferta",
+   "avversario": "OLYMPIA BUCCINASCO",
+   "campo": "SCUOLA ELEM. I MAGGIO",
+   "indirizzo": "BUCCINASCO - VIA LIGURIA 2"
+  },
+  {
    "id": "arcus-13f-oro",
    "squadra": "Under 13 oro",
    "serie": "",
@@ -2248,6 +2331,19 @@
    "indirizzo": "CORMANO - BRUSUGLIO - VIA BIZZOZZERO 14"
   },
   {
+   "id": "arcus-2jf",
+   "squadra": "Arcus Volley",
+   "serie": "2JF",
+   "gara": "21100",
+   "risultato": "",
+   "data": "2027-01-29",
+   "ora": "21:00",
+   "casa_trasferta": "Casa",
+   "avversario": "SISTEMI OPEN NET VOLLEY",
+   "campo": "PALAZZETTO",
+   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
+  },
+  {
    "id": "usob-2df",
    "squadra": "Usob Sinergy",
    "serie": "2DF",
@@ -2285,6 +2381,19 @@
    "avversario": "VOMIEN SS MARTIRI",
    "campo": "PALA ARLUNO",
    "indirizzo": "ARLUNO - VIA ENRICO TOTI 4"
+  },
+  {
+   "id": "frecce-2dm",
+   "squadra": "Frecce d'Arcus",
+   "serie": "2DM",
+   "gara": "24193",
+   "risultato": "",
+   "data": "2027-01-30",
+   "ora": "20:30",
+   "casa_trasferta": "Trasferta",
+   "avversario": "A.S.D. POL. SAN MATRONIANO 92",
+   "campo": "SCUOLA MEDIA L. MILANI",
+   "indirizzo": "SAN GIULIANO MILANESE - VIA CAVOUR 32/A"
   },
   {
    "id": "lombardia-dfg",
@@ -2325,6 +2434,19 @@
    "indirizzo": "MILANO - VIA UGO PISA 3"
   },
   {
+   "id": "arcus-20f",
+   "squadra": "Under 20",
+   "serie": "",
+   "gara": "20283",
+   "risultato": "",
+   "data": "2027-01-31",
+   "ora": "18:00",
+   "casa_trasferta": "Casa",
+   "avversario": "NUMIA VISCONTINI MILANO",
+   "campo": "PALAZZETTO",
+   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
+  },
+  {
    "id": "arcus-17f",
    "squadra": "Under 17",
    "serie": "",
@@ -2362,6 +2484,19 @@
    "avversario": "ANECO VISETTE VOLLEY",
    "campo": "SCUOLA ELEMENTARE DI VIGHIGNOLO",
    "indirizzo": "SETTIMO MILANESE - VIGHIGNOLO - VIA AIRAGHI 3/1"
+  },
+  {
+   "id": "arcus-2jf",
+   "squadra": "Arcus Volley",
+   "serie": "2JF",
+   "gara": "21109",
+   "risultato": "",
+   "data": "2027-02-02",
+   "ora": "21:00",
+   "casa_trasferta": "Trasferta",
+   "avversario": "JPM PALAZZOLO MIL.SE",
+   "campo": "PALESTRA OPM",
+   "indirizzo": "PALAZZOLO MILANESE - VIA BAGATTI 3"
   },
   {
    "id": "usob-2df",
@@ -2428,6 +2563,19 @@
    "indirizzo": "ARLUNO - VIA E. TOTI"
   },
   {
+   "id": "arcus-20f",
+   "squadra": "Under 20",
+   "serie": "",
+   "gara": "20286",
+   "risultato": "",
+   "data": "2027-02-07",
+   "ora": "19:00",
+   "casa_trasferta": "Trasferta",
+   "avversario": "ROZZANO MI3",
+   "campo": "PALESTRA SCUOLE MEDIE",
+   "indirizzo": "ROZZANO - VIALE LIGURIA"
+  },
+  {
    "id": "usob-2df",
    "squadra": "Usob Sinergy",
    "serie": "2DF",
@@ -2452,6 +2600,19 @@
    "avversario": "DESIO VOLLEY BRIANZA",
    "campo": "SCUOLE MEDIE \"PERTINI\" 2",
    "indirizzo": "DESIO - Via Milano 345"
+  },
+  {
+   "id": "frecce-2dm",
+   "squadra": "Frecce d'Arcus",
+   "serie": "2DM",
+   "gara": "24204",
+   "risultato": "",
+   "data": "2027-02-12",
+   "ora": "21:15",
+   "casa_trasferta": "Casa",
+   "avversario": "ASD USK2",
+   "campo": "PALAZZETTO",
+   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
   },
   {
    "id": "garbagnate-1df",
@@ -2492,6 +2653,19 @@
    "indirizzo": "LEGNANO - VIA ABRUZZI 23"
   },
   {
+   "id": "arcus-20f",
+   "squadra": "Under 20",
+   "serie": "",
+   "gara": "20292",
+   "risultato": "",
+   "data": "2027-02-14",
+   "ora": "18:00",
+   "casa_trasferta": "Casa",
+   "avversario": "ASD SGEAM ROZZANO",
+   "campo": "PALAZZETTO",
+   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
+  },
+  {
    "id": "usob-2df",
    "squadra": "Usob Sinergy",
    "serie": "2DF",
@@ -2503,6 +2677,19 @@
    "avversario": "POSC GIO...ISSA RHO",
    "campo": "PALA ARLUNO",
    "indirizzo": "ARLUNO - VIA ENRICO TOTI 4"
+  },
+  {
+   "id": "arcus-2jf",
+   "squadra": "Arcus Volley",
+   "serie": "2JF",
+   "gara": "21118",
+   "risultato": "",
+   "data": "2027-02-19",
+   "ora": "21:00",
+   "casa_trasferta": "Casa",
+   "avversario": "AUDAX VOLLEY CORSICO 2DIV - AOSOM",
+   "campo": "PALAZZETTO",
+   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
   },
   {
    "id": "arcus-1jf",
@@ -2531,6 +2718,19 @@
    "indirizzo": "TREZZANO SUL NAVIGLIO - VIA MORONA ANG. TINTORETTO 6"
   },
   {
+   "id": "arcus-20f",
+   "squadra": "Under 20",
+   "serie": "",
+   "gara": "20297",
+   "risultato": "",
+   "data": "2027-02-20",
+   "ora": "18:00",
+   "casa_trasferta": "Trasferta",
+   "avversario": "A.S.D. AURORA OSGB",
+   "campo": "PALESTRA GARGHETTI",
+   "indirizzo": "ABBIATEGRASSO - VIA SAN GIOVANNI BOSCO 21"
+  },
+  {
    "id": "lombardia-dfg",
    "squadra": "Landoil Arcus Volley",
    "serie": "Serie DF",
@@ -2541,6 +2741,19 @@
    "avversario": "BANCA CREMASCA E MANTOVANA (PG)",
    "campo": "PALAZZETTO DELLO SPORT P. BERTONI",
    "indirizzo": "CREMA - VIA SINIGAGLIA 6"
+  },
+  {
+   "id": "frecce-2dm",
+   "squadra": "Frecce d'Arcus",
+   "serie": "2DM",
+   "gara": "24205",
+   "risultato": "",
+   "data": "2027-02-20",
+   "ora": "21:00",
+   "casa_trasferta": "Trasferta",
+   "avversario": "ROMANA VOLLEY ASD",
+   "campo": "TENSOSTRUTTURA POWERVOLLEY ACCADEMY",
+   "indirizzo": "MILANO - PIAZZALE LOTTO ANG. VIA ENRICO ELIA"
   },
   {
    "id": "arcus-13f-oro",
@@ -2556,6 +2769,19 @@
    "indirizzo": "NOVATE MILANESE - VIA PRAMPOLINI 13"
   },
   {
+   "id": "arcus-2jf",
+   "squadra": "Arcus Volley",
+   "serie": "2JF",
+   "gara": "21121",
+   "risultato": "",
+   "data": "2027-02-25",
+   "ora": "21:15",
+   "casa_trasferta": "Trasferta",
+   "avversario": "MARSINA POLISPORTIVA SAN GIULIANO",
+   "campo": "SCUOLA MEDIA E.FERMI",
+   "indirizzo": "SAN GIULIANO MILANESE - VIA SESTO GALLO 1"
+  },
+  {
    "id": "arcus-1jf",
    "squadra": "Arcus Volley",
    "serie": "1JF",
@@ -2567,6 +2793,19 @@
    "avversario": "PIZZAUT PALLAVOLO CASSINA",
    "campo": "SCUOLA ELEMENTARE TRENTO",
    "indirizzo": "CASSINA DE' PECCHI - VIA TRENTO"
+  },
+  {
+   "id": "frecce-2dm",
+   "squadra": "Frecce d'Arcus",
+   "serie": "2DM",
+   "gara": "24213",
+   "risultato": "",
+   "data": "2027-02-26",
+   "ora": "21:15",
+   "casa_trasferta": "Casa",
+   "avversario": "OLYMPIA BUCCINASCO",
+   "campo": "PALAZZETTO",
+   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
   },
   {
    "id": "garbagnate-1df",
@@ -2620,6 +2859,19 @@
    "indirizzo": "ARLUNO - VIA ENRICO TOTI 4"
   },
   {
+   "id": "arcus-2jf",
+   "squadra": "Arcus Volley",
+   "serie": "2JF",
+   "gara": "21127",
+   "risultato": "",
+   "data": "2027-03-05",
+   "ora": "21:00",
+   "casa_trasferta": "Casa",
+   "avversario": "ASD SGEAM ROZZANO",
+   "campo": "PALAZZETTO",
+   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
+  },
+  {
    "id": "arcus-1jf",
    "squadra": "Arcus Volley",
    "serie": "1JF",
@@ -2658,6 +2910,32 @@
    "indirizzo": "ASSAGO - VIA DI VITTORIO"
   },
   {
+   "id": "arcus-20f",
+   "squadra": "Under 20",
+   "serie": "",
+   "gara": "20308",
+   "risultato": "",
+   "data": "2027-03-07",
+   "ora": "12:00",
+   "casa_trasferta": "Trasferta",
+   "avversario": "ALLIANZ MILANO",
+   "campo": "TENSOSTRUTTURA POWERVOLLEY ACCADEMY",
+   "indirizzo": "MILANO - PIAZZALE LOTTO ANG. VIA ENRICO ELIA"
+  },
+  {
+   "id": "frecce-2dm",
+   "squadra": "Frecce d'Arcus",
+   "serie": "2DM",
+   "gara": "24216",
+   "risultato": "",
+   "data": "2027-03-07",
+   "ora": "19:30",
+   "casa_trasferta": "Trasferta",
+   "avversario": "ASD MI3 VOLLEY",
+   "campo": "SCUOLA PRIMARIA ELEMENTARE BASIGLIO",
+   "indirizzo": "BASIGLIO - MILANO 3 - PIAZZA L. DA VINCI 1"
+  },
+  {
    "id": "arcus-1jf",
    "squadra": "Arcus Volley",
    "serie": "1JF",
@@ -2669,6 +2947,32 @@
    "avversario": "A.S.D. SANDA VOLLEY",
    "campo": "PALESTRA S.ALBINO",
    "indirizzo": "MONZA - S. ALBINO - VIA MAMELI"
+  },
+  {
+   "id": "arcus-2jf",
+   "squadra": "Arcus Volley",
+   "serie": "2JF",
+   "gara": "21132",
+   "risultato": "",
+   "data": "2027-03-10",
+   "ora": "21:15",
+   "casa_trasferta": "Trasferta",
+   "avversario": "BILLA VOLLEY MILANO BIANCA",
+   "campo": "I.I.S. V.F. PARETO - CAMPO 1",
+   "indirizzo": "MILANO - VIA LITTA MODIGNANI 55"
+  },
+  {
+   "id": "frecce-2dm",
+   "squadra": "Frecce d'Arcus",
+   "serie": "2DM",
+   "gara": "24222",
+   "risultato": "",
+   "data": "2027-03-12",
+   "ora": "21:15",
+   "casa_trasferta": "Casa",
+   "avversario": "S.G.M. FORZA E CORAGGIO A.S.D. VERRI",
+   "campo": "PALAZZETTO",
+   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
   },
   {
    "id": "garbagnate-1df",
@@ -2696,6 +3000,19 @@
    "indirizzo": "ARLUNO - VIA E. TOTI"
   },
   {
+   "id": "arcus-20f",
+   "squadra": "Under 20",
+   "serie": "",
+   "gara": "20310",
+   "risultato": "",
+   "data": "2027-03-14",
+   "ora": "18:00",
+   "casa_trasferta": "Casa",
+   "avversario": "S.S.D. BASIGLIO VOLLEY MI3 SRL",
+   "campo": "PALAZZETTO",
+   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
+  },
+  {
    "id": "usob-2df",
    "squadra": "Usob Sinergy",
    "serie": "2DF",
@@ -2707,6 +3024,19 @@
    "avversario": "PROGETTO VOLLEY LAINATE",
    "campo": "PALESTRA S.E. VIA SICILIA",
    "indirizzo": "LAINATE - VIA SICILIA"
+  },
+  {
+   "id": "arcus-2jf",
+   "squadra": "Arcus Volley",
+   "serie": "2JF",
+   "gara": "21136",
+   "risultato": "",
+   "data": "2027-03-19",
+   "ora": "21:00",
+   "casa_trasferta": "Trasferta",
+   "avversario": "GEAS VOLLEY",
+   "campo": "SCUOLA EL. MARTIRI DELLA LIBERTA''",
+   "indirizzo": "SESTO SAN GIOVANNI - VIA FIORANI (DI FRONTE AL CIVICO 93)"
   },
   {
    "id": "arcus-1jf",
@@ -2722,6 +3052,19 @@
    "indirizzo": "ARLUNO - VIA ENRICO TOTI 4"
   },
   {
+   "id": "frecce-2dm",
+   "squadra": "Frecce d'Arcus",
+   "serie": "2DM",
+   "gara": "24227",
+   "risultato": "",
+   "data": "2027-03-19",
+   "ora": "21:15",
+   "casa_trasferta": "Casa",
+   "avversario": "A.S.D. SAMZ MILANO MASCHILE",
+   "campo": "PALAZZETTO",
+   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
+  },
+  {
    "id": "garbagnate-1df",
    "squadra": "O.s.l. Volley Garbagnate",
    "serie": "1DF",
@@ -2735,6 +3078,19 @@
    "indirizzo": "MAGENTA - FRAZ PONTE NUOVO - VIA ALLA CHIESA"
   },
   {
+   "id": "arcus-20f",
+   "squadra": "Under 20",
+   "serie": "",
+   "gara": "20319",
+   "risultato": "",
+   "data": "2027-03-20",
+   "ora": "18:30",
+   "casa_trasferta": "Trasferta",
+   "avversario": "AUDAX VOLLEY CORSICO U20 - AMP SYSTEM FAAC",
+   "campo": "PALAZZETTO TRAVAGLIA",
+   "indirizzo": "CORSICO - VIA CABOTO 1/E"
+  },
+  {
    "id": "lombardia-dfg",
    "squadra": "Landoil Arcus Volley",
    "serie": "Serie DF",
@@ -2745,6 +3101,19 @@
    "avversario": "MARSINA POLISPORTIVA SAN GIULIANO",
    "campo": "PALESTRA SCUOLA ELEMENTARE RODARI",
    "indirizzo": "SAN GIULIANO MILANESE - VIA GOGOL"
+  },
+  {
+   "id": "frecce-2dm",
+   "squadra": "Frecce d'Arcus",
+   "serie": "2DM",
+   "gara": "24231",
+   "risultato": "",
+   "data": "2027-03-24",
+   "ora": "21:15",
+   "casa_trasferta": "Trasferta",
+   "avversario": "ASD SAN LUIGI SAN GIULIANO",
+   "campo": "PALAZZETTO DON BOSCO SAN GIULIANO MILANESE",
+   "indirizzo": "SAN GIULIANO MILANESE - VIA DON BOSCO 5"
   },
   {
    "id": "usob-2df",
@@ -2799,6 +3168,32 @@
    "indirizzo": "ARLUNO - VIA ENRICO TOTI 4"
   },
   {
+   "id": "arcus-2jf",
+   "squadra": "Arcus Volley",
+   "serie": "2JF",
+   "gara": "21145",
+   "risultato": "",
+   "data": "2027-04-02",
+   "ora": "21:15",
+   "casa_trasferta": "Trasferta",
+   "avversario": "SISTEMI OPEN NET VOLLEY",
+   "campo": "PALACOOPER",
+   "indirizzo": "CINISELLO BALSAMO - VIA DIAZ 39/41"
+  },
+  {
+   "id": "frecce-2dm",
+   "squadra": "Frecce d'Arcus",
+   "serie": "2DM",
+   "gara": "24238",
+   "risultato": "",
+   "data": "2027-04-02",
+   "ora": "21:15",
+   "casa_trasferta": "Casa",
+   "avversario": "A.S.D. POL. SAN MATRONIANO 92",
+   "campo": "PALAZZETTO",
+   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
+  },
+  {
    "id": "garbagnate-1df",
    "squadra": "O.s.l. Volley Garbagnate",
    "serie": "1DF",
@@ -2837,6 +3232,19 @@
    "indirizzo": "ARLUNO - VIA E. TOTI"
   },
   {
+   "id": "arcus-20f",
+   "squadra": "Under 20",
+   "serie": "",
+   "gara": "20328",
+   "risultato": "",
+   "data": "2027-04-04",
+   "ora": "18:30",
+   "casa_trasferta": "Trasferta",
+   "avversario": "NUMIA VISCONTINI MILANO",
+   "campo": "SCUOLA ELEMENTARE PISA",
+   "indirizzo": "MILANO - VIA UGO PISA 3"
+  },
+  {
    "id": "usob-2df",
    "squadra": "Usob Sinergy",
    "serie": "2DF",
@@ -2848,6 +3256,19 @@
    "avversario": "CENTRO SPORTIVO GIOVANILE",
    "campo": "PALA ARLUNO",
    "indirizzo": "ARLUNO - VIA ENRICO TOTI 4"
+  },
+  {
+   "id": "arcus-2jf",
+   "squadra": "Arcus Volley",
+   "serie": "2JF",
+   "gara": "21154",
+   "risultato": "",
+   "data": "2027-04-09",
+   "ora": "21:00",
+   "casa_trasferta": "Casa",
+   "avversario": "JPM PALAZZOLO MIL.SE",
+   "campo": "PALAZZETTO",
+   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
   },
   {
    "id": "arcus-1jf",
@@ -2886,6 +3307,32 @@
    "avversario": "MC TERMOELETTRICA",
    "campo": "PALAZZETTO DELLO SPORT PICCOLE PAVESI.",
    "indirizzo": "PAVIA - VIA TREVES 24"
+  },
+  {
+   "id": "arcus-20f",
+   "squadra": "Under 20",
+   "serie": "",
+   "gara": "20331",
+   "risultato": "",
+   "data": "2027-04-11",
+   "ora": "18:00",
+   "casa_trasferta": "Casa",
+   "avversario": "ROZZANO MI3",
+   "campo": "PALAZZETTO",
+   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
+  },
+  {
+   "id": "arcus-2jf",
+   "squadra": "Arcus Volley",
+   "serie": "2JF",
+   "gara": "21155",
+   "risultato": "",
+   "data": "2027-04-16",
+   "ora": "21:00",
+   "casa_trasferta": "Casa",
+   "avversario": "A.S.D CITTA' DI OPERA",
+   "campo": "PALAZZETTO",
+   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
   },
   {
    "id": "arcus-1jf",
@@ -2939,6 +3386,32 @@
    "indirizzo": "ARLUNO - VIA E. TOTI"
   },
   {
+   "id": "arcus-20f",
+   "squadra": "Under 20",
+   "serie": "",
+   "gara": "20337",
+   "risultato": "",
+   "data": "2027-04-18",
+   "ora": "10:30",
+   "casa_trasferta": "Trasferta",
+   "avversario": "ASD SGEAM ROZZANO",
+   "campo": "ICS ORCHIDEE-ROZZANO",
+   "indirizzo": "ROZZANO - VIA  ASPROMONTE (ANGOLO VIA MONTE PENICE)"
+  },
+  {
+   "id": "frecce-2dm",
+   "squadra": "Frecce d'Arcus",
+   "serie": "2DM",
+   "gara": "24249",
+   "risultato": "",
+   "data": "2027-04-18",
+   "ora": "18:00",
+   "casa_trasferta": "Trasferta",
+   "avversario": "ASD USK2",
+   "campo": "PALAZZETTO",
+   "indirizzo": "SAN DONATO MILANESE - Via Agadir"
+  },
+  {
    "id": "usob-2df",
    "squadra": "Usob Sinergy",
    "serie": "2DF",
@@ -2952,6 +3425,19 @@
    "indirizzo": "ARLUNO - VIA ENRICO TOTI 4"
   },
   {
+   "id": "arcus-2jf",
+   "squadra": "Arcus Volley",
+   "serie": "2JF",
+   "gara": "21163",
+   "risultato": "",
+   "data": "2027-04-23",
+   "ora": "20:45",
+   "casa_trasferta": "Trasferta",
+   "avversario": "AUDAX VOLLEY CORSICO 2DIV - AOSOM",
+   "campo": "PALAZZETTO TRAVAGLIA",
+   "indirizzo": "CORSICO - VIA CABOTO 1/E"
+  },
+  {
    "id": "arcus-1jf",
    "squadra": "Arcus Volley",
    "serie": "1JF",
@@ -2963,6 +3449,19 @@
    "avversario": "ANECO VISETTE VOLLEY",
    "campo": "PALA ARLUNO",
    "indirizzo": "ARLUNO - VIA ENRICO TOTI 4"
+  },
+  {
+   "id": "frecce-2dm",
+   "squadra": "Frecce d'Arcus",
+   "serie": "2DM",
+   "gara": "24250",
+   "risultato": "",
+   "data": "2027-04-23",
+   "ora": "21:15",
+   "casa_trasferta": "Casa",
+   "avversario": "ROMANA VOLLEY ASD",
+   "campo": "PALAZZETTO",
+   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
   },
   {
    "id": "garbagnate-1df",
@@ -2988,6 +3487,19 @@
    "avversario": "PGC CILAVEGNA",
    "campo": "PALASPORT",
    "indirizzo": "CILAVEGNA - VIA GIOVANNI FALZONI"
+  },
+  {
+   "id": "arcus-2jf",
+   "squadra": "Arcus Volley",
+   "serie": "2JF",
+   "gara": "21166",
+   "risultato": "",
+   "data": "2027-04-30",
+   "ora": "21:00",
+   "casa_trasferta": "Casa",
+   "avversario": "MARSINA POLISPORTIVA SAN GIULIANO",
+   "campo": "PALAZZETTO",
+   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
   },
   {
    "id": "garbagnate-1df",
@@ -3028,6 +3540,19 @@
    "indirizzo": "ARLUNO - VIA E. TOTI"
   },
   {
+   "id": "frecce-2dm",
+   "squadra": "Frecce d'Arcus",
+   "serie": "2DM",
+   "gara": "24258",
+   "risultato": "",
+   "data": "2027-05-02",
+   "ora": "19:00",
+   "casa_trasferta": "Trasferta",
+   "avversario": "OLYMPIA BUCCINASCO",
+   "campo": "SCUOLA ELEM. I MAGGIO",
+   "indirizzo": "BUCCINASCO - VIA LIGURIA 2"
+  },
+  {
    "id": "garbagnate-1df",
    "squadra": "O.s.l. Volley Garbagnate",
    "serie": "1DF",
@@ -3039,6 +3564,32 @@
    "avversario": "GSO VILLA CORTESE VOLLEY ASD",
    "campo": "SCUOLA ELEMENTARE PINCIROLI",
    "indirizzo": "VILLA CORTESE - Via Speroni 1"
+  },
+  {
+   "id": "arcus-2jf",
+   "squadra": "Arcus Volley",
+   "serie": "2JF",
+   "gara": "21172",
+   "risultato": "",
+   "data": "2027-05-06",
+   "ora": "20:30",
+   "casa_trasferta": "Trasferta",
+   "avversario": "ASD SGEAM ROZZANO",
+   "campo": "PALESTRA SCUOLE MEDIE",
+   "indirizzo": "ROZZANO - VIALE LIGURIA"
+  },
+  {
+   "id": "frecce-2dm",
+   "squadra": "Frecce d'Arcus",
+   "serie": "2DM",
+   "gara": "24261",
+   "risultato": "",
+   "data": "2027-05-07",
+   "ora": "21:15",
+   "casa_trasferta": "Casa",
+   "avversario": "ASD MI3 VOLLEY",
+   "campo": "PALAZZETTO",
+   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
   },
   {
    "id": "usob-2df",
@@ -3054,6 +3605,32 @@
    "indirizzo": "RHO - VIA ALESSANDRIA 2"
   },
   {
+   "id": "arcus-20f",
+   "squadra": "Under 20",
+   "serie": "",
+   "gara": "20353",
+   "risultato": "",
+   "data": "2027-05-09",
+   "ora": "18:00",
+   "casa_trasferta": "Casa",
+   "avversario": "ALLIANZ MILANO",
+   "campo": "PALAZZETTO",
+   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
+  },
+  {
+   "id": "frecce-2dm",
+   "squadra": "Frecce d'Arcus",
+   "serie": "2DM",
+   "gara": "24267",
+   "risultato": "",
+   "data": "2027-05-11",
+   "ora": "21:00",
+   "casa_trasferta": "Trasferta",
+   "avversario": "S.G.M. FORZA E CORAGGIO A.S.D. VERRI",
+   "campo": "ITC VERRI 1'' PIANO",
+   "indirizzo": "MILANO - VIA LATTANZIO 38"
+  },
+  {
    "id": "usob-2df",
    "squadra": "Usob Sinergy",
    "serie": "2DF",
@@ -3065,6 +3642,32 @@
    "avversario": "IQUEL  SANGIORGESE",
    "campo": "PALA ARLUNO",
    "indirizzo": "ARLUNO - VIA ENRICO TOTI 4"
+  },
+  {
+   "id": "arcus-2jf",
+   "squadra": "Arcus Volley",
+   "serie": "2JF",
+   "gara": "21177",
+   "risultato": "",
+   "data": "2027-05-14",
+   "ora": "21:00",
+   "casa_trasferta": "Casa",
+   "avversario": "BILLA VOLLEY MILANO BIANCA",
+   "campo": "PALAZZETTO",
+   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
+  },
+  {
+   "id": "arcus-20f",
+   "squadra": "Under 20",
+   "serie": "",
+   "gara": "20355",
+   "risultato": "",
+   "data": "2027-05-14",
+   "ora": "21:00",
+   "casa_trasferta": "Trasferta",
+   "avversario": "S.S.D. BASIGLIO VOLLEY MI3 SRL",
+   "campo": "PALAZZETTO OASI",
+   "indirizzo": "LACCHIARELLA - S.P. 40 per Melegnano /Binasco"
   },
   {
    "id": "lombardia-dfg",
