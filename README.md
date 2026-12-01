@@ -1,7 +1,7 @@
 # Calendario partite
 
 App per vedere le partite delle proprie squadre, cercando per data. I calendari vengono letti
-dal sito della federazione (sol.milano.federvolley.it) tre volte al giorno.
+dal sito della federazione (sol.milano.federvolley.it) una volta al giorno, al mattino.
 
 ## Come funziona
 - `squadre.json`: l'elenco delle squadre (nome, serie, link del calendario).
