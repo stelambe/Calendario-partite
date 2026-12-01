@@ -141,6 +141,12 @@ tr.ovl td:first-child{box-shadow:inset 4px 0 0 var(--warn)}
 .campo-tools select{flex:1 1 100%;width:100%;min-width:0;max-width:100%;box-sizing:border-box;font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 .campo-tools label{display:inline-flex;align-items:center;gap:6px;font-size:14px}
 .cl-tools{margin:0 0 12px}
+select.sq.f-fipav,select.sq option.f-fipav{background:var(--f-fipav)}
+select.sq.f-pgs,select.sq option.f-pgs{background:var(--f-pgs)}
+select.sq.f-reg,select.sq option.f-reg{background:var(--f-reg)}
+.cl-wrap.f-fipav tr.nostra td{background:var(--f-fipav)}
+.cl-wrap.f-pgs tr.nostra td{background:var(--f-pgs)}
+.cl-wrap.f-reg tr.nostra td{background:var(--f-reg)}
 .cl-tools select{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 .cl-title{margin:0 0 4px;font-size:15px;font-weight:700}
 .cl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
@@ -150,7 +156,7 @@ tr.ovl td:first-child{box-shadow:inset 4px 0 0 var(--warn)}
 .cl td.n,.cl th.n{text-align:left;white-space:normal;min-width:150px}
 .cl td.n small{display:block;color:var(--muted);font-size:11px}
 .cl td.pt{font-weight:800;font-size:16px}
-.cl tr.nostra td{background:var(--f-reg);font-weight:700}
+.cl tr.nostra td{font-weight:700}
 .cl tr:last-child td{border-bottom:0}
 .tbl-wrap tr.next td:first-child{box-shadow:inset 4px 0 0 var(--accent)}
 .meta a{color:var(--accent)}
@@ -369,10 +375,10 @@ function renderClassifiche(){
   const c = CL.squadre[F.cl], t = D.squadre.find(s => s.id === F.cl);
   const d = CL.aggiornato ? new Date(CL.aggiornato) : null;
   $('#view').innerHTML = `
-    <div class="cl-tools"><select id="f-cl" aria-label="Squadra">${con.map(s => `<option value="${esc(s.id)}" ${s.id === F.cl ? 'selected' : ''}>${esc(s.nome)} ${esc(s.serie)}</option>`).join('')}</select></div>
+    <div class="cl-tools"><select id="f-cl" class="sq ${fonteDi(t)}" aria-label="Squadra">${con.map(s => `<option class="${fonteDi(s)}" value="${esc(s.id)}" ${s.id === F.cl ? 'selected' : ''}>${esc(s.nome)} ${esc(s.serie)}</option>`).join('')}</select></div>
     <p class="cl-title">${esc(c.titolo || (t.nome + ' ' + t.serie))}</p>
     <p class="meta"><span>${d ? 'Classifica del ' + esc(d.toLocaleDateString('it-IT', {day:'numeric', month:'short'})) + ' alle ' + esc(d.toLocaleTimeString('it-IT', {hour:'2-digit', minute:'2-digit'})) : ''}</span></p>
-    <div class="cl-wrap"><table class="cl"><thead><tr><th>#</th><th class="n">Squadra</th><th>Pt</th><th>G</th><th>V</th><th>P</th><th>SV</th><th>SP</th><th>Q.set</th><th>PF</th><th>PS</th><th>Q.pnt</th></tr></thead>
+    <div class="cl-wrap ${fonteDi(t)}"><table class="cl"><thead><tr><th>#</th><th class="n">Squadra</th><th>Pt</th><th>G</th><th>V</th><th>P</th><th>SV</th><th>SP</th><th>Q.set</th><th>PF</th><th>PS</th><th>Q.pnt</th></tr></thead>
     <tbody>${c.righe.map((r, i) => `<tr class="${r.nostra ? 'nostra' : ''}"><td>${i + 1}</td><td class="n">${esc(titleCase(r.squadra))}${r.societa && r.societa !== r.squadra ? `<small>${esc(titleCase(r.societa))}</small>` : ''}</td><td class="pt">${esc(r.punti)}</td><td>${esc(r.g)}</td><td>${esc(r.v)}</td><td>${esc(r.p)}</td><td>${esc(r.sv)}</td><td>${esc(r.sp)}</td><td>${esc(r.qs)}</td><td>${esc(r.pf)}</td><td>${esc(r.ps)}</td><td>${esc(r.qp)}</td></tr>`).join('')}</tbody></table></div>
     <p class="hint" style="margin-top:10px">Pt punti · G gare · V vinte · P perse · SV/SP set vinti/persi · PF/PS punti fatti/subiti · Q. quozienti.</p>`;
 }
@@ -383,7 +389,7 @@ function renderTeams(){
   const rows = D.partite.filter(p => p.id === F.cal).sort((a, b) => a.data.localeCompare(b.data) || (a.ora || '').localeCompare(b.ora || ''));
   const gia = rows.filter(r => r.risultato).length;
   $('#view').innerHTML = `
-    <div class="cl-tools"><select id="f-cal" aria-label="Squadra">${D.squadre.map(s => `<option value="${esc(s.id)}" ${s.id === F.cal ? 'selected' : ''}>${esc(s.nome)} ${esc(s.serie)}</option>`).join('')}</select></div>
+    <div class="cl-tools"><select id="f-cal" class="sq ${fonteDi(t)}" aria-label="Squadra">${D.squadre.map(s => `<option class="${fonteDi(s)}" value="${esc(s.id)}" ${s.id === F.cal ? 'selected' : ''}>${esc(s.nome)} ${esc(s.serie)}</option>`).join('')}</select></div>
     <p class="cl-title">${esc(t.nome)} ${esc(t.serie)}</p>
     <p class="meta"><span>${rows.length} partite${gia ? ` · ${gia} giocate` : ''} · <a href="#classifiche" data-cl="${esc(t.id)}">Classifica</a> · <a href="${esc(t.url)}" target="_blank" rel="noopener">Sito della federazione</a></span><span>${esc(updated())}</span></p>
     ${rows.length ? tabellaPartite(rows, false, todayStr()) : '<div class="panel empty"><h2>Nessuna partita</h2><p>Nessuna partita in calendario per questa squadra.</p></div>'}
