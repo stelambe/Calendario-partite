@@ -500,9 +500,14 @@ def pgs_una_volta(page, squadra, info, classifica=False):
             chiudi_lista(page)
             continue
         clicca_opzione(page, j)
-        if classifica:  # prova: salva la pagina delle classifiche cosi com'e dopo la scelta della squadra
-            page.wait_for_timeout(6000)
-            salva_debug(page, f"{squadra['id']}-classifica")
+        if classifica:  # pagina /classifiche: legge la tabella del girone della squadra
+            page.wait_for_selector("th >> text=Punti", timeout=30000)
+            page.wait_for_timeout(500)
+            cl = page.evaluate(JS_CLASSIFICA_PGS)
+            if not cl or not cl["righe"]:
+                raise ErrorePgs("tabella classifica PGS vuota", info)
+            CLASSIFICHE[squadra["id"]] = cl
+            print(f"  classifica PGS: {len(cl['righe'])} squadre")
             return []
         fine = time.time() + 30
         while time.time() < fine:
@@ -517,8 +522,27 @@ def pgs_una_volta(page, squadra, info, classifica=False):
     raise ErrorePgs(f"squadra '{squadra['nome']}' non trovata nelle categorie {[opz_cat[i] for i in candidate]}", info)
 
 
+JS_CLASSIFICA_PGS = """
+() => {
+  const tab = [...document.querySelectorAll('table')].find(t => /Punti/.test(t.innerText) && /Quoziente/.test(t.innerText));
+  if (!tab) return null;
+  const txt = el => el ? el.textContent.replace(/\\s+/g, ' ').trim() : '';
+  const righe = [...tab.querySelectorAll('tbody tr')].map(tr => {
+    const td = [...tr.querySelectorAll('td')];
+    if (td.length < 8) return null;
+    const g = txt(td[2]), v = txt(td[3]);
+    return {squadra: txt(td[0]), societa: td[0].querySelector('svg') ? 'fuori classifica' : '', punti: txt(td[1]), g, v,
+            p: String(Math.max(0, (parseInt(g) || 0) - (parseInt(v) || 0))), sv: txt(td[4]), sp: txt(td[5]), qs: txt(td[6]), pf: '', ps: '',
+            qp: txt(td[7]), pen: td[8] ? txt(td[8]) : '', nostra: !!td[0].querySelector('b')};
+  }).filter(Boolean);
+  const m = document.body.innerText.match(/Categoria [^\\n]*Girone [^\\n]*/);
+  return {titolo: m ? m[0].trim() : '', righe};
+}
+"""
+
+
 def sonda_pgs_classifica(ctx, squadra):
-    """Prova: stessa selezione dei calendari (campionato, categoria, squadra) ma nella pagina /classifiche."""
+    """Stessa selezione dei calendari (campionato, categoria, squadra) ma nella pagina /classifiche."""
     global PGS_URL
     vecchio = PGS_URL
     page = ctx.new_page()
@@ -687,8 +711,7 @@ def main():
             elif s.get("fonte") == "pgs":
                 tutte, info = leggi_pgs(RUNTIME["ctx"], s, s["id"], url=s["url"])
                 unisci_info(pgs_info, info)
-                if s["id"] in ("pgs-u13-blu", "pgs-u11-oro"):
-                    sonda_pgs_classifica(RUNTIME["ctx"], s)
+                sonda_pgs_classifica(RUNTIME["ctx"], s)
             else:
                 tutte, elenco = leggi_squadra(RUNTIME["ctx"], s["url"], s, f"{s['id']}")
                 nomi[codice] = elenco
