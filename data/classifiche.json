@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-01T10:38:45+00:00",
+ "aggiornato": "2026-12-01T11:19:00+00:00",
  "squadre": {
   "arcus-1jf": {
    "titolo": "Classifica 1^ Divisione Under 21 - Femminile - PRIMA FASE - Girone G",
@@ -1405,6 +1405,21 @@
    "titolo": "Classifica Under 13 - Femminile - PRIMA FASE - Girone I",
    "righe": [
     {
+     "squadra": "BILLA VOLLEY MILANO BLU",
+     "societa": "BILLA VOLLEY TEAM",
+     "punti": "9",
+     "g": "3",
+     "v": "3",
+     "p": "0",
+     "sv": "9",
+     "sp": "1",
+     "qs": "9,000",
+     "pf": "246",
+     "ps": "163",
+     "qp": "1,51",
+     "nostra": false
+    },
+    {
      "squadra": "U.S.D VISCONTINI",
      "societa": "U.S.D VISCONTINI",
      "punti": "8",
@@ -1435,21 +1450,6 @@
      "nostra": false
     },
     {
-     "squadra": "BILLA VOLLEY MILANO BLU",
-     "societa": "BILLA VOLLEY TEAM",
-     "punti": "6",
-     "g": "2",
-     "v": "2",
-     "p": "0",
-     "sv": "6",
-     "sp": "0",
-     "qs": "MAX",
-     "pf": "150",
-     "ps": "78",
-     "qp": "1,92",
-     "nostra": false
-    },
-    {
      "squadra": "ASD PALLAVOLO RHO GIORGIUTTI & DI BARBARA",
      "societa": "ASD PALLAVOLO RHO",
      "punti": "6",
@@ -1468,15 +1468,15 @@
      "squadra": "ARCUS VOLLEY BLU",
      "societa": "ASD VOLLEY ARLUNO",
      "punti": "0",
-     "g": "2",
+     "g": "3",
      "v": "0",
-     "p": "2",
-     "sv": "1",
-     "sp": "6",
-     "qs": "0,167",
-     "pf": "122",
-     "ps": "170",
-     "qp": "0,72",
+     "p": "3",
+     "sv": "2",
+     "sp": "9",
+     "qs": "0,222",
+     "pf": "207",
+     "ps": "266",
+     "qp": "0,78",
      "nostra": true
     },
     {
