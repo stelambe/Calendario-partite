@@ -685,7 +685,7 @@ def applica_comunicati(s, trovate):
     """Classifica e risultati dai Comunicati Ufficiali (PDF caricati a mano in data/comunicati/)."""
     import comunicati as cu
     try:
-        classifica, risultati, usato = cu.leggi_cartella(s["campionato"], COMUNICATI)
+        classifica, risultati, usato, calendario = cu.leggi_cartella(s["campionato"], COMUNICATI)
     except Exception as e:
         print(f"  comunicati: errore {e}")
         return trovate
@@ -693,6 +693,10 @@ def applica_comunicati(s, trovate):
     if classifica:
         CLASSIFICHE[s["id"]] = cu.in_formato_app(classifica, nostra, s["campionato"])
         print(f"  comunicati: classifica da {usato[0]} (CU {usato[1][3]} del {usato[1][2]:02d}/{usato[1][1]:02d})")
+    if calendario:
+        base = {"id": s["id"], "squadra": s["etichetta"], "serie": s["serie"]}
+        trovate, mod, nuove = cu.aggiorna_partite(trovate, calendario, nostra, base)
+        print(f"  comunicati: calendario, {mod} gare aggiornate, {nuove} nuove")
     n = 0
     for p in trovate:
         r = risultati.get(str(p.get("gara")))
