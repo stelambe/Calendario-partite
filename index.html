@@ -169,9 +169,9 @@ select.sq.f-reg,select.sq option.f-reg{background:var(--f-reg)}
 .xy .grid{stroke:var(--line);stroke-width:1}
 .xy .zero{stroke:var(--ink);stroke-width:1.5;opacity:.55}
 .xy .neg{fill:var(--bad);opacity:.08} .xy .pos{fill:var(--good);opacity:.08}
-.xy .sA{stroke:var(--muted);fill:none;stroke-width:2} .xy .sR{stroke:var(--accent);fill:none;stroke-width:2.5}
-.xy .dA{fill:var(--surface);stroke:var(--muted);stroke-width:2.5} .xy .dR{fill:var(--accent)}
-.xy .mA{stroke:var(--muted);stroke-dasharray:6 4;stroke-width:1.5} .xy .mR{stroke:var(--accent);stroke-dasharray:6 4;stroke-width:1.5}
+.xy .trend{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:7 5}
+.xy .pt{stroke:var(--surface);stroke-width:2}
+.xy .pt.up{fill:var(--good)} .xy .pt.down{fill:var(--bad)} .xy .pt.eq{fill:var(--muted)}
 .lgR{color:var(--accent);font-weight:700}
 .st-verdict{margin:12px 0;padding:10px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--line);border-left-width:5px}
 .st-verdict b{font-size:17px;margin-right:6px}
@@ -437,55 +437,57 @@ const TUTTE = '__tutte';
 const segno = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
 const f1 = n => (Math.abs(n) < 0.05 ? '' : n > 0 ? '+' : '−') + Math.abs(n).toFixed(1).replace('.', ',');
 const media = a => a.reduce((n, x) => n + x, 0) / a.length;
-// grafico xy: ascisse = sfide (stesso avversario sovrapposto fra andata e ritorno), ordinate = differenza set
-function grafico(punti){
+// grafico xy: ascisse = sfide gia rigiocate (nell'ordine in cui si giocano i ritorni),
+// ordinate = ritorno meno andata in set (sopra lo zero e andata meglio, sotto peggio).
+// I punti non sono uniti; la linea tratteggiata e la retta di tendenza (minimi quadrati, come in Excel).
+function retta(ys){
+  const n = ys.length, mx = (n - 1) / 2, my = media(ys);
+  let num = 0, den = 0;
+  ys.forEach((y, i) => { num += (i - mx) * (y - my); den += (i - mx) ** 2; });
+  const m = den ? num / den : 0;
+  return {m, q: my - m * mx};
+}
+function grafico(punti, conTendenza){
   const n = punti.length, W = Math.max(300, Math.min(640, ($('#view').clientWidth || 640) - 22)), H = W < 450 ? 300 : 290, ml = 34, mr = 12, mt = 12, mb = 26;
-  const M = Math.max(3, Math.ceil(Math.max(...punti.map(x => Math.max(Math.abs(x.A), x.R === null ? 0 : Math.abs(x.R))))));
+  const M = Math.max(3, Math.ceil(Math.max(...punti.map(x => Math.abs(x)))));
   const pw = W - ml - mr, ph = H - mt - mb;
   const X = i => ml + (i + 0.5) * pw / n, Y = v => mt + (M - v) / (2 * M) * ph;
   const passo = Math.max(1, Math.ceil(M / 4));
-  let g = `<svg class="xy" viewBox="0 0 ${W} ${H}" role="img" aria-label="Differenza set: andata e ritorno per sfida">`;
+  let g = `<svg class="xy" viewBox="0 0 ${W} ${H}" role="img" aria-label="Differenza di set fra ritorno e andata per sfida">`;
   g += `<rect class="pos" x="${ml}" y="${mt}" width="${pw}" height="${Y(0) - mt}"/><rect class="neg" x="${ml}" y="${Y(0)}" width="${pw}" height="${mt + ph - Y(0)}"/>`;
   for (let v = -Math.floor(M / passo) * passo; v <= M; v += passo) {
     g += `<line class="${v === 0 ? 'zero' : 'grid'}" x1="${ml}" x2="${W - mr}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${ml - 6}" y="${Y(v) + 4}" text-anchor="end">${v > 0 ? '+' + v : v < 0 ? '−' + Math.abs(v) : '0'}</text>`;
   }
   punti.forEach((x, i) => { g += `<text x="${X(i)}" y="${H - 8}" text-anchor="middle">${i + 1}</text>`; });
-  const coppie = punti.map((x, i) => ({x, i})).filter(o => o.x.R !== null);
-  // la linea si interrompe dove manca un ritorno (non si uniscono sfide non consecutive)
-  const tratti = (arr, k) => { const out = []; let cur = []; arr.forEach(o => { if (cur.length && o.i !== cur[cur.length - 1].i + 1) { out.push(cur); cur = []; } cur.push(o); }); if (cur.length) out.push(cur); return out; };
-  const linea = (cls, arr, k) => tratti(arr, k).filter(t => t.length > 1).map(t => `<polyline class="${cls}" points="${t.map(o => X(o.i) + ',' + Y(o.x[k])).join(' ')}"/>`).join('');
-  g += linea('sA', punti.map((x, i) => ({x, i})), 'A') + linea('sR', coppie, 'R');
-  if (coppie.length) {
-    const mA = media(coppie.map(o => o.x.A)), mR = media(coppie.map(o => o.x.R));
-    g += `<line class="mA" x1="${ml}" x2="${W - mr}" y1="${Y(mA)}" y2="${Y(mA)}"/><line class="mR" x1="${ml}" x2="${W - mr}" y1="${Y(mR)}" y2="${Y(mR)}"/>`;
+  let r = null;
+  if (conTendenza && n >= 2) {
+    r = retta(punti);
+    g += `<line class="trend" x1="${X(0)}" x2="${X(n - 1)}" y1="${Y(r.q)}" y2="${Y(r.q + r.m * (n - 1))}"/>`;
   }
-  punti.forEach((x, i) => { g += `<circle class="dA" cx="${X(i)}" cy="${Y(x.A)}" r="5.5"/>`; });
-  coppie.forEach(o => { g += `<circle class="dR" cx="${X(o.i)}" cy="${Y(o.x.R)}" r="5"/>`; });
+  punti.forEach((x, i) => { g += `<circle class="pt ${x > 0 ? 'up' : x < 0 ? 'down' : 'eq'}" cx="${X(i)}" cy="${Y(x)}" r="6"/>`; });
   g += '</svg>';
-  const mA = coppie.length ? media(coppie.map(o => o.x.A)) : null, mR = coppie.length ? media(coppie.map(o => o.x.R)) : null;
-  let verdetto = '';
-  if (coppie.length) {
-    const dl = mR - mA, c = Math.abs(dl) < 0.05 ? 'eq' : dl > 0 ? 'up' : 'down';
-    verdetto = `<p class="st-verdict ${c}"><b>${c === 'up' ? '▲ In miglioramento' : c === 'down' ? '▼ In peggioramento' : '= Stabile'}</b> <span>media da ${f1(mA) || '0,0'} a ${f1(mR) || '0,0'} set per sfida${c === 'eq' ? '' : ' (' + f1(dl) + ')'}</span></p>`;
-  }
-  const legenda = `<p class="st-legend" style="margin:0 0 6px"><span class="lgA">○ andata</span> · <span class="lgR">● ritorno</span> · tratteggio = media delle sfide già rigiocate · sopra lo zero si vince, sotto si perde</p>`;
-  return {svg: legenda + g, verdetto, coppie: coppie.length};
+  return {svg: g, r};
 }
+const verdetto = (punti, r, soggetto) => {
+  const mm = media(punti);
+  const c = r ? (Math.abs(r.m) < 0.05 ? 'eq' : r.m > 0 ? 'up' : 'down') : (Math.abs(mm) < 0.05 ? 'eq' : mm > 0 ? 'up' : 'down');
+  const titolo = c === 'up' ? (r ? '▲ Tendenza in miglioramento' : '▲ Migliorata') : c === 'down' ? (r ? '▼ Tendenza in peggioramento' : '▼ Peggiorata') : (r ? '= Tendenza stabile' : '= Uguale');
+  const coda = `${soggetto} ${Math.abs(mm) < 0.05 ? 'come all’andata' : 'in media ' + f1(mm) + ' set rispetto all’andata'}${r ? ` · la retta cambia di ${f1(r.m) || '0,0'} set a ogni sfida` : ''}`;
+  return `<p class="st-verdict ${c}"><b>${titolo}</b> <span>${esc(coda)}</span></p>`;
+};
+const legendaXY = '<p class="st-legend" style="margin:0 0 6px">Ogni punto: set di differenza fra ritorno e andata · sopra lo zero è andata meglio, sotto peggio · <span class="lgR">tratteggio = linea di tendenza</span></p>';
 function renderStatisticheTutte(){
   const dati = D.squadre.map(t => {
     const gio = confronti(t.id).filter(x => x.R);
     if (!gio.length) return null;
-    return {t, n: gio.length, A: media(gio.map(x => x.dA)), R: media(gio.map(x => x.dR)),
-      su: gio.filter(x => x.dR > x.dA).length, giu: gio.filter(x => x.dR < x.dA).length};
-  }).filter(Boolean).sort((a, b) => (b.R - b.A) - (a.R - a.A));
+    const d = gio.map(x => x.dR - x.dA);
+    return {t, n: gio.length, d: media(d), su: d.filter(v => v > 0).length, giu: d.filter(v => v < 0).length};
+  }).filter(Boolean).sort((a, b) => b.d - a.d);
   if (!dati.length) return '<div class="panel empty"><h2>Ancora nessun ritorno giocato</h2><p>Il confronto compare appena una squadra rigioca contro un avversario già incontrato.</p></div>';
-  const gr = grafico(dati.map(x => ({A: x.A, R: x.R})));
-  const lista = dati.map((x, i) => {
-    const dl = x.R - x.A, c = Math.abs(dl) < 0.05 ? 'eq' : dl > 0 ? 'up' : 'down';
-    return `<li><span class="nn">${i + 1}</span><span class="nm">${esc(x.t.nome)} ${esc(x.t.serie)}</span><span class="dl ${c}">${c === 'up' ? '▲' : c === 'down' ? '▼' : '='} ${f1(dl) || '0,0'} <small>${f1(x.A) || '0,0'} → ${f1(x.R) || '0,0'} · ${x.su}▲ ${x.n - x.su - x.giu}= ${x.giu}▼</small></span></li>`;
-  }).join('');
-  return `${gr.verdetto}<div class="st-chart">${gr.svg}</div><ol class="st-list">${lista}</ol>
-    <p class="st-legend">Ogni punto è una squadra (numeri in elenco, ordinate da chi è migliorato di più). Valori: differenza set media per sfida già rigiocata.</p>`;
+  const ys = dati.map(x => x.d), gr = grafico(ys, false);
+  const lista = dati.map((x, i) => `<li><span class="nn">${i + 1}</span><span class="nm">${esc(x.t.nome)} ${esc(x.t.serie)}</span><span class="dl ${x.d > 0.05 ? 'up' : x.d < -0.05 ? 'down' : 'eq'}">${x.d > 0.05 ? '▲' : x.d < -0.05 ? '▼' : '='} ${f1(x.d) || '0,0'} <small>${x.su}▲ ${x.n - x.su - x.giu}= ${x.giu}▼</small></span></li>`).join('');
+  return `${verdetto(ys, null, 'Nel complesso le squadre sono andate')}<div class="st-chart">${legendaXY.replace(/ · <span class="lgR">.*<\/span>/, '')}${gr.svg}</div><ol class="st-list">${lista}</ol>
+    <p class="st-legend">Un punto per squadra, dalla più migliorata alla più peggiorata: media di set (ritorno meno andata) sulle sfide già rigiocate.</p>`;
 }
 function renderStatistiche(){
   if (F.st !== TUTTE && (!F.st || !D.squadre.some(t => t.id === F.st))) F.st = TUTTE;
@@ -494,17 +496,18 @@ function renderStatistiche(){
   const piede = `<p class="meta" style="margin-top:12px"><span>${esc(updated())}</span></p>`;
   if (!t) { $('#view').innerHTML = `${menu}<p class="cl-title">Tutte le squadre · chi va meglio al ritorno</p>${renderStatisticheTutte()}${piede}`; return; }
   const righe = confronti(t.id);
-  if (!righe.length) { $('#view').innerHTML = `${menu}<p class="cl-title">${esc(t.nome)} ${esc(t.serie)}</p><div class="panel empty"><h2>Ancora nessun confronto</h2><p>Servono le gare giocate dell’andata: compariranno dopo il prossimo aggiornamento.</p></div>${piede}`; return; }
-  const gr = grafico(righe.map(x => ({A: x.dA, R: x.R ? x.dR : null})));
-  const lista = righe.map((x, i) => {
-    let dx;
-    if (x.R) { const dl = x.dR - x.dA, c = dl > 0 ? 'up' : dl < 0 ? 'down' : 'eq'; dx = `<span class="dl ${c}">${dl > 0 ? '▲' : dl < 0 ? '▼' : '='} ${segno(dl)} <small>${esc(x.A.join('-'))} → ${esc(x.R.join('-'))}</small></span>`; }
-    else dx = `<span class="dl eq"><small>${esc(x.A.join('-'))} · ${x.r ? 'ritorno ' + esc(fmtDay(x.r.data)) : 'ritorno non in calendario'}</small></span>`;
-    return `<li><span class="nn">${i + 1}</span><span class="nm">${esc(x.nome)}</span>${dx}</li>`;
-  }).join('');
+  const gio = righe.filter(x => x.R).sort((x, y) => x.r.data.localeCompare(y.r.data) || (x.r.ora || '').localeCompare(y.r.ora || ''));
+  const attesa = righe.filter(x => !x.R);
+  if (!gio.length) {
+    $('#view').innerHTML = `${menu}<p class="cl-title">${esc(t.nome)} ${esc(t.serie)} · andata contro ritorno</p><div class="panel empty"><h2>Nessun ritorno ancora giocato</h2><p>Il grafico compare appena si rigioca contro un avversario già incontrato${attesa.length ? ` (${attesa.length} ${attesa.length === 1 ? 'sfida in programma' : 'sfide in programma'})` : ''}.</p></div>${piede}`;
+    return;
+  }
+  const ys = gio.map(x => x.dR - x.dA), gr = grafico(ys, true);
+  const lista = gio.map((x, i) => { const dl = ys[i], c = dl > 0 ? 'up' : dl < 0 ? 'down' : 'eq'; return `<li><span class="nn">${i + 1}</span><span class="nm">${esc(x.nome)}</span><span class="dl ${c}">${dl > 0 ? '▲' : dl < 0 ? '▼' : '='} ${segno(dl)} <small>${esc(x.A.join('-'))} → ${esc(x.R.join('-'))}</small></span></li>`; }).join('')
+    + attesa.map(x => `<li class="att"><span class="nn">·</span><span class="nm">${esc(x.nome)}</span><span class="dl eq"><small>${esc(x.A.join('-'))} · ${x.r ? 'ritorno ' + esc(fmtDay(x.r.data)) : 'ritorno non in calendario'}</small></span></li>`).join('');
   $('#view').innerHTML = `${menu}<p class="cl-title">${esc(t.nome)} ${esc(t.serie)} · andata contro ritorno</p>
-    ${gr.verdetto}<div class="st-chart">${gr.svg}</div><ol class="st-list">${lista}</ol>
-    <p class="st-legend">Ogni numero è un avversario: il pallino vuoto è l’andata, quello pieno il ritorno. Valore: set vinti meno set persi.${gr.coppie ? '' : ' I ritorni compariranno man mano che vengono giocati.'}</p>${piede}`;
+    ${verdetto(ys, gr.r, 'Sulle sfide rigiocate siamo andati')}<div class="st-chart">${legendaXY}${gr.svg}</div><ol class="st-list">${lista}</ol>
+    <p class="st-legend">I numeri sono le sfide già rigiocate, nell’ordine del ritorno: ▲ risultato migliore dell’andata, ▼ peggiore. ${gio.length < 3 ? 'Con pochi punti la retta è poco affidabile: si assesta man mano che si giocano i ritorni.' : ''}</p>${piede}`;
 }
 
 function renderTeams(){
