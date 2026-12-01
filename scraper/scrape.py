@@ -460,7 +460,7 @@ def pgs_righe(tab):
     return partite
 
 
-def pgs_una_volta(page, squadra, info):
+def pgs_una_volta(page, squadra, info, classifica=False):
     page.goto(PGS_URL, wait_until="domcontentloaded", timeout=60000)
     box = menu(page, "available-campionati")
     box.wait_for(timeout=45000)
@@ -500,6 +500,10 @@ def pgs_una_volta(page, squadra, info):
             chiudi_lista(page)
             continue
         clicca_opzione(page, j)
+        if classifica:  # prova: salva la pagina delle classifiche cosi com'e dopo la scelta della squadra
+            page.wait_for_timeout(6000)
+            salva_debug(page, f"{squadra['id']}-classifica")
+            return []
         fine = time.time() + 30
         while time.time() < fine:
             tab = page.evaluate(JS_TAB_PGS)
@@ -511,6 +515,22 @@ def pgs_una_volta(page, squadra, info):
             page.wait_for_timeout(1000)
         raise ErrorePgs("la tabella delle partite non e comparsa dopo la scelta della squadra", info)
     raise ErrorePgs(f"squadra '{squadra['nome']}' non trovata nelle categorie {[opz_cat[i] for i in candidate]}", info)
+
+
+def sonda_pgs_classifica(ctx, squadra):
+    """Prova: stessa selezione dei calendari (campionato, categoria, squadra) ma nella pagina /classifiche."""
+    global PGS_URL
+    vecchio = PGS_URL
+    page = ctx.new_page()
+    try:
+        PGS_URL = "https://volley.pgsmilano.org/classifiche"
+        pgs_una_volta(page, squadra, {}, classifica=True)
+    except Exception as e:
+        print(f"  (sonda classifica PGS non riuscita: {str(e)[:120]})")
+        salva_debug(page, f"{squadra['id']}-classifica-errore")
+    finally:
+        PGS_URL = vecchio
+        page.close()
 
 
 def leggi_pgs(ctx, squadra, nome_debug, url=None):
@@ -667,6 +687,8 @@ def main():
             elif s.get("fonte") == "pgs":
                 tutte, info = leggi_pgs(RUNTIME["ctx"], s, s["id"], url=s["url"])
                 unisci_info(pgs_info, info)
+                if s["id"] in ("pgs-u13-blu", "pgs-u11-oro"):
+                    sonda_pgs_classifica(RUNTIME["ctx"], s)
             else:
                 tutte, elenco = leggi_squadra(RUNTIME["ctx"], s["url"], s, f"{s['id']}")
                 nomi[codice] = elenco
