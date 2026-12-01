@@ -246,12 +246,12 @@ const ovlTesto = p => (OVL.get(p) || []).map(q => `${q.squadra} ${q.ora}`).join(
 function render(){
   if (!D) return;
   const squadre = location.hash === '#squadre';
-  $('#tab-partite').toggleAttribute('aria-current', !squadre);
-  $('#tab-squadre').toggleAttribute('aria-current', squadre);
-  if (!squadre) $('#tab-partite').setAttribute('aria-current', 'page'); else $('#tab-squadre').setAttribute('aria-current', 'page');
   const cl = location.hash === '#classifiche';
-  $('#tab-classifiche').toggleAttribute('aria-current', cl);
-  if (cl) $('#tab-classifiche').setAttribute('aria-current', 'page');
+  const attiva = cl ? 'classifiche' : squadre ? 'squadre' : 'partite';
+  ['partite', 'squadre', 'classifiche'].forEach(n => {
+    const el = $('#tab-' + n);
+    if (n === attiva) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
+  });
   cl ? renderClassifiche() : squadre ? renderTeams() : renderMatches();
 }
 
