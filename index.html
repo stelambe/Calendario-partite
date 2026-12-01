@@ -486,7 +486,7 @@ const verdetto = (punti, r, soggetto) => {
   const mm = media(punti);
   const c = r ? (Math.abs(r.m) < 0.05 ? 'eq' : r.m > 0 ? 'up' : 'down') : (Math.abs(mm) < 0.05 ? 'eq' : mm > 0 ? 'up' : 'down');
   const titolo = c === 'up' ? (r ? '▲ Tendenza in miglioramento' : '▲ Migliorata') : c === 'down' ? (r ? '▼ Tendenza in peggioramento' : '▼ Peggiorata') : (r ? '= Tendenza stabile' : '= Uguale');
-  const coda = `${soggetto} ${Math.abs(mm) < 0.05 ? 'come all’andata' : 'in media ' + f1(mm) + ' set rispetto all’andata'}${r ? ` · la retta cambia di ${f1(r.m) || '0,0'} set a ogni sfida` : ''}`;
+  const coda = `${soggetto} ${Math.abs(mm) < 0.05 ? 'come all’andata' : 'in media ' + f1(mm) + ' set rispetto all’andata'}${r ? ` · la tendenza del ritorno cambia di ${f1(r.m) || '0,0'} set a ogni sfida` : ''}`;
   return `<p class="st-verdict ${c}"><b>${titolo}</b> <span>${esc(coda)}</span></p>`;
 };
 const legendaXY = '<p class="st-legend" style="margin:0 0 6px">Ogni punto: set di differenza fra ritorno e andata · sopra lo zero è andata meglio, sotto peggio · <span class="lgR">tratteggio = linea di tendenza</span></p>';
@@ -521,11 +521,12 @@ function renderStatistiche(){
   const tel = telaio(righe.length, Math.max(3, Math.ceil(M)), 'Differenza set: andata e ritorno per sfida');
   const ptA = righe.map((x, i) => ({i, y: x.dA})), ptR = righe.map((x, i) => ({i, y: x.R ? x.dR : null})).filter(o => o.y !== null);
   const pol = (cls, pt) => tratti(pt).filter(tr => tr.length > 1).map(tr => `<polyline class="${cls}" points="${tr.map(o => tel.X(o.i) + ',' + tel.Y(o.y)).join(' ')}"/>`).join('');
-  const svgAR = tel.g + pol('sA', ptA) + pol('sR', ptR)
+  const rr = ptR.length >= 2 ? retta(ptR) : null;
+  const trend = rr ? `<line class="trend" x1="${tel.X(ptR[0].i)}" x2="${tel.X(ptR[ptR.length - 1].i)}" y1="${tel.Y(rr.q + rr.m * ptR[0].i)}" y2="${tel.Y(rr.q + rr.m * ptR[ptR.length - 1].i)}"/>` : '';
+  const svgAR = tel.g + pol('sA', ptA) + pol('sR', ptR) + trend
     + ptA.map(o => `<circle class="dA" cx="${tel.X(o.i)}" cy="${tel.Y(o.y)}" r="5.5"/>`).join('')
     + ptR.map(o => `<circle class="dR" cx="${tel.X(o.i)}" cy="${tel.Y(o.y)}" r="5"/>`).join('') + '</svg>';
   const ys = righe.map(x => x.R ? x.dR - x.dA : null);
-  const dl = grafico(ys, {stile: 'segno', conTendenza: true, etichetta: 'Differenza di set fra ritorno e andata per sfida'});
   const valori = ys.filter(v => v !== null);
   const lista = righe.map((x, i) => {
     if (!x.R) return `<li class="att"><span class="nn">${i + 1}</span><span class="nm">${esc(x.nome)}</span><span class="dl eq"><small>${esc(x.A.join('-'))} · ${x.r ? 'ritorno ' + esc(fmtDay(x.r.data)) : 'ritorno non in calendario'}</small></span></li>`;
@@ -533,13 +534,10 @@ function renderStatistiche(){
     return `<li><span class="nn">${i + 1}</span><span class="nm">${esc(x.nome)}</span><span class="dl ${c}">${d > 0 ? '▲' : d < 0 ? '▼' : '='} ${segno(d)} <small>${esc(x.A.join('-'))} → ${esc(x.R.join('-'))}</small></span></li>`;
   }).join('');
   $('#view').innerHTML = `${menu}<p class="cl-title">${esc(t.nome)} ${esc(t.serie)} · andata contro ritorno</p>
-    ${verdetto(valori, dl.r, 'Sulle sfide rigiocate siamo andati')}
-    <p class="st-sub">1 · Andata e ritorno, avversario per avversario</p>
-    <div class="st-chart"><p class="st-legend" style="margin:0 0 6px"><span>○ andata (grigio)</span> · <span class="lgR">● ritorno (blu)</span> · valore = set vinti meno set persi · sopra lo zero si vince, sotto si perde</p>${svgAR}</div>
-    <p class="st-sub">2 · Quanto siamo cambiati rispetto all’andata</p>
-    <div class="st-chart"><p class="st-legend" style="margin:0 0 6px">Ritorno meno andata, in set · sopra lo zero è andata meglio, sotto peggio · <span class="lgR">tratteggio = linea di tendenza</span></p>${dl.svg}</div>
+    ${verdetto(valori, rr, 'Sulle sfide rigiocate siamo andati')}
+    <div class="st-chart"><p class="st-legend" style="margin:0 0 6px">○ andata (grigio) · <span class="lgR">● ritorno (blu)</span> · <span class="lgR">tratteggio = linea di tendenza del ritorno</span> · valore = set vinti meno set persi</p>${svgAR}</div>
     <ol class="st-list">${lista}</ol>
-    <p class="st-legend">I numeri sono gli avversari, nell’ordine dell’andata, uguali nei due grafici. ${gio.length < 3 ? 'Con pochi punti la retta è poco affidabile: si assesta man mano che si giocano i ritorni.' : ''}</p>${piede}`;
+    <p class="st-legend">I numeri sono gli avversari, nell’ordine dell’andata. ${gio.length < 3 ? 'Con pochi punti la retta è poco affidabile: si assesta man mano che si giocano i ritorni.' : ''}</p>${piede}`;
 }
 
 function renderTeams(){
