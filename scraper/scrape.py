@@ -176,6 +176,20 @@ def leggi_tabella_partite(page):
     return partite
 
 
+def sonda_classifica(page, id_squadra):
+    """Prova: apre la scheda 'Classifica Gir. X' e ne salva la pagina in debug/ (non blocca mai il resto)."""
+    try:
+        schede = page.locator('li[role="tab"]')
+        titoli = [x.strip() for x in schede.all_inner_texts()]
+        (DEBUG / f"{id_squadra}-schede.txt").write_text("\n".join(titoli), encoding="utf-8")
+        scheda = page.locator('li[role="tab"]').filter(has_text=re.compile("classifica", re.I)).first
+        scheda.click(timeout=8000)
+        page.wait_for_timeout(4000)
+        salva_debug(page, f"{id_squadra}-classifica")
+    except Exception as e:
+        print(f"  (sonda classifica non riuscita: {str(e)[:100]})")
+
+
 def leggi_squadra(ctx, url, squadra, nome_debug):
     """Apre l'elenco del campionato, clicca sulla squadra e legge la tabella delle partite.
     Restituisce (partite_del_girone, nomi_dell_elenco)."""
@@ -196,6 +210,7 @@ def leggi_squadra(ctx, url, squadra, nome_debug):
             esito = leggi_tabella_partite(page), elenco
             if squadra.get("id") in ("arcus-17f", "garbagnate-1df"):
                 salva_debug(page, f"{squadra['id']}-tabella")
+                sonda_classifica(page, squadra["id"])
             return esito
         except SquadraNonTrovata as e:
             print(f"  {e}")
