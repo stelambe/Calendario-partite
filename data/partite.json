@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-01T10:24:51+00:00",
+ "aggiornato": "2026-12-01T10:38:45+00:00",
  "problemi": [],
  "squadre": [
   {
@@ -34,8 +34,8 @@
   },
   {
    "id": "arcus-20f",
-   "nome": "20F",
-   "serie": "",
+   "nome": "Arcus Volley",
+   "serie": "20F",
    "url": "https://www.sol.milano.federvolley.it/calendarioris/1001231/2026"
   },
   {
@@ -2267,8 +2267,8 @@
   },
   {
    "id": "arcus-20f",
-   "squadra": "20F",
-   "serie": "",
+   "squadra": "Arcus Volley",
+   "serie": "20F",
    "gara": "20275",
    "risultato": "",
    "data": "2027-01-24",
@@ -2435,8 +2435,8 @@
   },
   {
    "id": "arcus-20f",
-   "squadra": "20F",
-   "serie": "",
+   "squadra": "Arcus Volley",
+   "serie": "20F",
    "gara": "20283",
    "risultato": "",
    "data": "2027-01-31",
@@ -2564,8 +2564,8 @@
   },
   {
    "id": "arcus-20f",
-   "squadra": "20F",
-   "serie": "",
+   "squadra": "Arcus Volley",
+   "serie": "20F",
    "gara": "20286",
    "risultato": "",
    "data": "2027-02-07",
@@ -2654,8 +2654,8 @@
   },
   {
    "id": "arcus-20f",
-   "squadra": "20F",
-   "serie": "",
+   "squadra": "Arcus Volley",
+   "serie": "20F",
    "gara": "20292",
    "risultato": "",
    "data": "2027-02-14",
@@ -2719,8 +2719,8 @@
   },
   {
    "id": "arcus-20f",
-   "squadra": "20F",
-   "serie": "",
+   "squadra": "Arcus Volley",
+   "serie": "20F",
    "gara": "20297",
    "risultato": "",
    "data": "2027-02-20",
@@ -2911,8 +2911,8 @@
   },
   {
    "id": "arcus-20f",
-   "squadra": "20F",
-   "serie": "",
+   "squadra": "Arcus Volley",
+   "serie": "20F",
    "gara": "20308",
    "risultato": "",
    "data": "2027-03-07",
@@ -3001,8 +3001,8 @@
   },
   {
    "id": "arcus-20f",
-   "squadra": "20F",
-   "serie": "",
+   "squadra": "Arcus Volley",
+   "serie": "20F",
    "gara": "20310",
    "risultato": "",
    "data": "2027-03-14",
@@ -3079,8 +3079,8 @@
   },
   {
    "id": "arcus-20f",
-   "squadra": "20F",
-   "serie": "",
+   "squadra": "Arcus Volley",
+   "serie": "20F",
    "gara": "20319",
    "risultato": "",
    "data": "2027-03-20",
@@ -3233,8 +3233,8 @@
   },
   {
    "id": "arcus-20f",
-   "squadra": "20F",
-   "serie": "",
+   "squadra": "Arcus Volley",
+   "serie": "20F",
    "gara": "20328",
    "risultato": "",
    "data": "2027-04-04",
@@ -3310,8 +3310,8 @@
   },
   {
    "id": "arcus-20f",
-   "squadra": "20F",
-   "serie": "",
+   "squadra": "Arcus Volley",
+   "serie": "20F",
    "gara": "20331",
    "risultato": "",
    "data": "2027-04-11",
@@ -3387,8 +3387,8 @@
   },
   {
    "id": "arcus-20f",
-   "squadra": "20F",
-   "serie": "",
+   "squadra": "Arcus Volley",
+   "serie": "20F",
    "gara": "20337",
    "risultato": "",
    "data": "2027-04-18",
@@ -3606,8 +3606,8 @@
   },
   {
    "id": "arcus-20f",
-   "squadra": "20F",
-   "serie": "",
+   "squadra": "Arcus Volley",
+   "serie": "20F",
    "gara": "20353",
    "risultato": "",
    "data": "2027-05-09",
@@ -3644,19 +3644,6 @@
    "indirizzo": "ARLUNO - VIA ENRICO TOTI 4"
   },
   {
-   "id": "arcus-20f",
-   "squadra": "20F",
-   "serie": "",
-   "gara": "20355",
-   "risultato": "",
-   "data": "2027-05-14",
-   "ora": "21:00",
-   "casa_trasferta": "Trasferta",
-   "avversario": "S.S.D. BASIGLIO VOLLEY MI3 SRL",
-   "campo": "PALAZZETTO OASI",
-   "indirizzo": "LACCHIARELLA - S.P. 40 per Melegnano /Binasco"
-  },
-  {
    "id": "arcus-2jf",
    "squadra": "Arcus Volley",
    "serie": "2JF",
@@ -3668,6 +3655,19 @@
    "avversario": "BILLA VOLLEY MILANO BIANCA",
    "campo": "PALAZZETTO",
    "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
+  },
+  {
+   "id": "arcus-20f",
+   "squadra": "Arcus Volley",
+   "serie": "20F",
+   "gara": "20355",
+   "risultato": "",
+   "data": "2027-05-14",
+   "ora": "21:00",
+   "casa_trasferta": "Trasferta",
+   "avversario": "S.S.D. BASIGLIO VOLLEY MI3 SRL",
+   "campo": "PALAZZETTO OASI",
+   "indirizzo": "LACCHIARELLA - S.P. 40 per Melegnano /Binasco"
   },
   {
    "id": "lombardia-dfg",
