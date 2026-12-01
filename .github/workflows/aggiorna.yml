@@ -25,6 +25,8 @@ jobs:
         run: |
           pip install playwright
           playwright install --with-deps chromium
+      - name: Installa pdftotext (lettura comunicati)
+        run: sudo apt-get install -y poppler-utils
       - name: Leggi i calendari
         run: python scraper/scrape.py
       - name: Salva i dati
