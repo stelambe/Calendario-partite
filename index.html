@@ -374,13 +374,14 @@ function renderClassifiche(){
   if (!F.cl || !con.some(t => t.id === F.cl)) F.cl = con[0].id;
   const c = CL.squadre[F.cl], t = D.squadre.find(s => s.id === F.cl);
   const d = CL.aggiornato ? new Date(CL.aggiornato) : null;
+  const pf = c.righe.some(r => r.pf), pen = c.righe.some(r => r.pen);
   $('#view').innerHTML = `
     <div class="cl-tools"><select id="f-cl" class="sq ${fonteDi(t)}" aria-label="Squadra">${con.map(s => `<option class="${fonteDi(s)}" value="${esc(s.id)}" ${s.id === F.cl ? 'selected' : ''}>${esc(s.nome)} ${esc(s.serie)}</option>`).join('')}</select></div>
     <p class="cl-title">${esc(c.titolo || (t.nome + ' ' + t.serie))}</p>
     <p class="meta"><span>${d ? 'Classifica del ' + esc(d.toLocaleDateString('it-IT', {day:'numeric', month:'short'})) + ' alle ' + esc(d.toLocaleTimeString('it-IT', {hour:'2-digit', minute:'2-digit'})) : ''}</span></p>
-    <div class="cl-wrap ${fonteDi(t)}"><table class="cl"><thead><tr><th>#</th><th class="n">Squadra</th><th>Pt</th><th>G</th><th>V</th><th>P</th><th>SV</th><th>SP</th><th>Q.set</th><th>PF</th><th>PS</th><th>Q.pnt</th></tr></thead>
-    <tbody>${c.righe.map((r, i) => `<tr class="${r.nostra ? 'nostra' : ''}"><td>${i + 1}</td><td class="n">${esc(titleCase(r.squadra))}${r.societa && r.societa !== r.squadra ? `<small>${esc(titleCase(r.societa))}</small>` : ''}</td><td class="pt">${esc(r.punti)}</td><td>${esc(r.g)}</td><td>${esc(r.v)}</td><td>${esc(r.p)}</td><td>${esc(r.sv)}</td><td>${esc(r.sp)}</td><td>${esc(r.qs)}</td><td>${esc(r.pf)}</td><td>${esc(r.ps)}</td><td>${esc(r.qp)}</td></tr>`).join('')}</tbody></table></div>
-    <p class="hint" style="margin-top:10px">Pt punti · G gare · V vinte · P perse · SV/SP set vinti/persi · PF/PS punti fatti/subiti · Q. quozienti.</p>`;
+    <div class="cl-wrap ${fonteDi(t)}"><table class="cl"><thead><tr><th>#</th><th class="n">Squadra</th><th>Pt</th><th>G</th><th>V</th><th>P</th><th>SV</th><th>SP</th><th>Q.set</th>${pf ? '<th>PF</th><th>PS</th>' : ''}<th>Q.pnt</th>${pen ? '<th>Pen</th>' : ''}</tr></thead>
+    <tbody>${c.righe.map((r, i) => `<tr class="${r.nostra ? 'nostra' : ''}"><td>${i + 1}</td><td class="n">${esc(titleCase(r.squadra))}${r.societa && r.societa !== r.squadra ? `<small>${esc(titleCase(r.societa))}</small>` : ''}</td><td class="pt">${esc(r.punti)}</td><td>${esc(r.g)}</td><td>${esc(r.v)}</td><td>${esc(r.p)}</td><td>${esc(r.sv)}</td><td>${esc(r.sp)}</td><td>${esc(r.qs)}</td>${pf ? `<td>${esc(r.pf)}</td><td>${esc(r.ps)}</td>` : ''}<td>${esc(r.qp)}</td>${pen ? `<td>${esc(r.pen)}</td>` : ''}</tr>`).join('')}</tbody></table></div>
+    <p class="hint" style="margin-top:10px">Pt punti · G gare · V vinte · P perse · SV/SP set vinti/persi · PF/PS punti fatti/subiti · Q. quozienti · Pen penalità.</p>`;
 }
 
 function renderTeams(){
