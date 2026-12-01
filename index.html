@@ -163,28 +163,30 @@ select.sq.f-reg,select.sq option.f-reg{background:var(--f-reg)}
 
 .tabs a{white-space:nowrap}
 @media (max-width:480px){.tabs a{padding:7px 10px}}
-.st-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.st-sum div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
-.st-sum b{display:block;font:700 26px/1 var(--display)}
-.st-sum span{color:var(--muted);font-size:13px}
-.st-sum .up b{color:var(--good)} .st-sum .down b{color:var(--bad)}
-.st-chart{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.st-axis{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:6px}
-.st-row{padding:9px 0;border-top:1px solid var(--line)}
-.st-row:first-of-type{border-top:0}
-.st-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap;min-width:0}
-.st-top .nm{font-weight:600;min-width:0;overflow-wrap:anywhere}
-.st-top .dl{font-size:13px;font-weight:700;white-space:nowrap}
-.st-top .dl small{font-weight:400;color:var(--muted)}
+.st-chart{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 10px 8px}
+.xy{display:block;width:100%;height:auto;overflow:visible}
+.xy text{fill:var(--muted);font:11px var(--body)}
+.xy .grid{stroke:var(--line);stroke-width:1}
+.xy .zero{stroke:var(--ink);stroke-width:1.5;opacity:.55}
+.xy .neg{fill:var(--bad);opacity:.08} .xy .pos{fill:var(--good);opacity:.08}
+.xy .sA{stroke:var(--muted);fill:none;stroke-width:2} .xy .sR{stroke:var(--accent);fill:none;stroke-width:2.5}
+.xy .dA{fill:var(--surface);stroke:var(--muted);stroke-width:2.5} .xy .dR{fill:var(--accent)}
+.xy .mA{stroke:var(--muted);stroke-dasharray:6 4;stroke-width:1.5} .xy .mR{stroke:var(--accent);stroke-dasharray:6 4;stroke-width:1.5}
+.lgR{color:var(--accent);font-weight:700}
+.st-verdict{margin:12px 0;padding:10px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--line);border-left-width:5px}
+.st-verdict b{font-size:17px;margin-right:6px}
+.st-verdict.up{border-left-color:var(--good)} .st-verdict.up b{color:var(--good)}
+.st-verdict.down{border-left-color:var(--bad)} .st-verdict.down b{color:var(--bad)}
+.st-verdict.eq{border-left-color:var(--muted)}
+.st-verdict span{color:var(--muted)}
+.st-list{list-style:none;margin:12px 0 0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.st-list li{display:flex;gap:10px;align-items:baseline;padding:8px 12px;border-top:1px solid var(--line);min-width:0}
+.st-list li:first-child{border-top:0}
+.st-list .nn{flex:none;width:22px;font-weight:700;color:var(--muted)}
+.st-list .nm{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600}
+.st-list .dl{flex:none;font-size:13px;font-weight:700;text-align:right}
+.st-list .dl small{font-weight:400;color:var(--muted)}
 .dl.up{color:var(--good)} .dl.down{color:var(--bad)} .dl.eq{color:var(--muted)}
-.st-track{position:relative;height:22px;margin-top:4px}
-.st-track::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--soft);transform:translateY(-50%)}
-.st-zero{position:absolute;left:50%;top:2px;bottom:2px;width:2px;background:var(--line)}
-.st-line{position:absolute;top:50%;height:4px;transform:translateY(-50%);border-radius:2px;background:var(--muted)}
-.st-line.up{background:var(--good)} .st-line.down{background:var(--bad)}
-.st-dot{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;box-sizing:border-box}
-.st-dot.a{background:var(--surface);border:2px solid var(--muted)}
-.st-dot.r{background:var(--muted)} .st-dot.r.up{background:var(--good)} .st-dot.r.down{background:var(--bad)}
 .st-legend{margin:10px 0 0;color:var(--muted);font-size:13px}
 </style>
 </head>
@@ -196,7 +198,7 @@ select.sq.f-reg,select.sq option.f-reg{background:var(--f-reg)}
       <a href="#partite" id="tab-partite">Home</a>
       <a href="#squadre" id="tab-squadre">Calendari</a>
       <a href="#classifiche" id="tab-classifiche">Classifiche</a>
-      <a href="#statistiche" id="tab-statistiche">Statistiche</a>
+      <a href="#statistiche" id="tab-statistiche" hidden>Statistiche</a>
     </nav>
   </div>
   <main id="view"><div class="panel empty"><h2>Caricamento</h2><p>Leggo i calendari aggiornati.</p></div></main>
@@ -216,6 +218,7 @@ const todayStr = () => iso(new Date());
 const titleCase = s => s.toLowerCase().replace(/(^|[\s\-(\/])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
 
 let D = null;                       // dati caricati
+let TUO = false;                    // modalita ?tuo: mostra squadre nascoste e scheda Statistiche
 let F = {cal: '', cl: '', st: '', from: todayStr(), to: addDays(todayStr(), 6), off: new Set(), ct: '', open: false, campo: '', solo: false};
 try { const o = JSON.parse(localStorage.getItem('partite-off')); if (Array.isArray(o)) F.off = new Set(o); } catch (e) {}
 const saveOff = () => { try { localStorage.setItem('partite-off', JSON.stringify([...F.off])); } catch (e) {} };
@@ -238,6 +241,7 @@ async function load(){
       if (qs.has('base')) localStorage.removeItem('tuo');
       tuo = tuo || (!qs.has('base') && localStorage.getItem('tuo') === '1');
     } catch (e) {}
+    TUO = tuo;
     if (!tuo) {
       const nasc = new Set(D.squadre.filter(s => s.nascosta).map(s => s.id));
       D.squadre = D.squadre.filter(s => !nasc.has(s.id));
@@ -280,7 +284,8 @@ function render(){
   if (!D) return;
   const squadre = location.hash === '#squadre';
   const cl = location.hash === '#classifiche';
-  const st = location.hash === '#statistiche';
+  const st = TUO && location.hash === '#statistiche';
+  $('#tab-statistiche').hidden = !TUO;
   const attiva = st ? 'statistiche' : cl ? 'classifiche' : squadre ? 'squadre' : 'partite';
   ['partite', 'squadre', 'classifiche', 'statistiche'].forEach(n => {
     const el = $('#tab-' + n);
@@ -428,38 +433,78 @@ function confronti(id){
   });
   return out.sort((x, y) => x.a.data.localeCompare(y.a.data));
 }
+const TUTTE = '__tutte';
 const segno = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
+const f1 = n => (Math.abs(n) < 0.05 ? '' : n > 0 ? '+' : '−') + Math.abs(n).toFixed(1).replace('.', ',');
+const media = a => a.reduce((n, x) => n + x, 0) / a.length;
+// grafico xy: ascisse = sfide (stesso avversario sovrapposto fra andata e ritorno), ordinate = differenza set
+function grafico(punti){
+  const n = punti.length, W = Math.max(300, Math.min(640, ($('#view').clientWidth || 640) - 22)), H = W < 450 ? 300 : 290, ml = 34, mr = 12, mt = 12, mb = 26;
+  const M = Math.max(3, Math.ceil(Math.max(...punti.map(x => Math.max(Math.abs(x.A), x.R === null ? 0 : Math.abs(x.R))))));
+  const pw = W - ml - mr, ph = H - mt - mb;
+  const X = i => ml + (i + 0.5) * pw / n, Y = v => mt + (M - v) / (2 * M) * ph;
+  const passo = Math.max(1, Math.ceil(M / 4));
+  let g = `<svg class="xy" viewBox="0 0 ${W} ${H}" role="img" aria-label="Differenza set: andata e ritorno per sfida">`;
+  g += `<rect class="pos" x="${ml}" y="${mt}" width="${pw}" height="${Y(0) - mt}"/><rect class="neg" x="${ml}" y="${Y(0)}" width="${pw}" height="${mt + ph - Y(0)}"/>`;
+  for (let v = -Math.floor(M / passo) * passo; v <= M; v += passo) {
+    g += `<line class="${v === 0 ? 'zero' : 'grid'}" x1="${ml}" x2="${W - mr}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${ml - 6}" y="${Y(v) + 4}" text-anchor="end">${v > 0 ? '+' + v : v < 0 ? '−' + Math.abs(v) : '0'}</text>`;
+  }
+  punti.forEach((x, i) => { g += `<text x="${X(i)}" y="${H - 8}" text-anchor="middle">${i + 1}</text>`; });
+  const coppie = punti.map((x, i) => ({x, i})).filter(o => o.x.R !== null);
+  // la linea si interrompe dove manca un ritorno (non si uniscono sfide non consecutive)
+  const tratti = (arr, k) => { const out = []; let cur = []; arr.forEach(o => { if (cur.length && o.i !== cur[cur.length - 1].i + 1) { out.push(cur); cur = []; } cur.push(o); }); if (cur.length) out.push(cur); return out; };
+  const linea = (cls, arr, k) => tratti(arr, k).filter(t => t.length > 1).map(t => `<polyline class="${cls}" points="${t.map(o => X(o.i) + ',' + Y(o.x[k])).join(' ')}"/>`).join('');
+  g += linea('sA', punti.map((x, i) => ({x, i})), 'A') + linea('sR', coppie, 'R');
+  if (coppie.length) {
+    const mA = media(coppie.map(o => o.x.A)), mR = media(coppie.map(o => o.x.R));
+    g += `<line class="mA" x1="${ml}" x2="${W - mr}" y1="${Y(mA)}" y2="${Y(mA)}"/><line class="mR" x1="${ml}" x2="${W - mr}" y1="${Y(mR)}" y2="${Y(mR)}"/>`;
+  }
+  punti.forEach((x, i) => { g += `<circle class="dA" cx="${X(i)}" cy="${Y(x.A)}" r="5.5"/>`; });
+  coppie.forEach(o => { g += `<circle class="dR" cx="${X(o.i)}" cy="${Y(o.x.R)}" r="5"/>`; });
+  g += '</svg>';
+  const mA = coppie.length ? media(coppie.map(o => o.x.A)) : null, mR = coppie.length ? media(coppie.map(o => o.x.R)) : null;
+  let verdetto = '';
+  if (coppie.length) {
+    const dl = mR - mA, c = Math.abs(dl) < 0.05 ? 'eq' : dl > 0 ? 'up' : 'down';
+    verdetto = `<p class="st-verdict ${c}"><b>${c === 'up' ? '▲ In miglioramento' : c === 'down' ? '▼ In peggioramento' : '= Stabile'}</b> <span>media da ${f1(mA) || '0,0'} a ${f1(mR) || '0,0'} set per sfida${c === 'eq' ? '' : ' (' + f1(dl) + ')'}</span></p>`;
+  }
+  const legenda = `<p class="st-legend" style="margin:0 0 6px"><span class="lgA">○ andata</span> · <span class="lgR">● ritorno</span> · tratteggio = media delle sfide già rigiocate · sopra lo zero si vince, sotto si perde</p>`;
+  return {svg: legenda + g, verdetto, coppie: coppie.length};
+}
+function renderStatisticheTutte(){
+  const dati = D.squadre.map(t => {
+    const gio = confronti(t.id).filter(x => x.R);
+    if (!gio.length) return null;
+    return {t, n: gio.length, A: media(gio.map(x => x.dA)), R: media(gio.map(x => x.dR)),
+      su: gio.filter(x => x.dR > x.dA).length, giu: gio.filter(x => x.dR < x.dA).length};
+  }).filter(Boolean).sort((a, b) => (b.R - b.A) - (a.R - a.A));
+  if (!dati.length) return '<div class="panel empty"><h2>Ancora nessun ritorno giocato</h2><p>Il confronto compare appena una squadra rigioca contro un avversario già incontrato.</p></div>';
+  const gr = grafico(dati.map(x => ({A: x.A, R: x.R})));
+  const lista = dati.map((x, i) => {
+    const dl = x.R - x.A, c = Math.abs(dl) < 0.05 ? 'eq' : dl > 0 ? 'up' : 'down';
+    return `<li><span class="nn">${i + 1}</span><span class="nm">${esc(x.t.nome)} ${esc(x.t.serie)}</span><span class="dl ${c}">${c === 'up' ? '▲' : c === 'down' ? '▼' : '='} ${f1(dl) || '0,0'} <small>${f1(x.A) || '0,0'} → ${f1(x.R) || '0,0'} · ${x.su}▲ ${x.n - x.su - x.giu}= ${x.giu}▼</small></span></li>`;
+  }).join('');
+  return `${gr.verdetto}<div class="st-chart">${gr.svg}</div><ol class="st-list">${lista}</ol>
+    <p class="st-legend">Ogni punto è una squadra (numeri in elenco, ordinate da chi è migliorato di più). Valori: differenza set media per sfida già rigiocata.</p>`;
+}
 function renderStatistiche(){
-  if (!F.st || !D.squadre.some(t => t.id === F.st)) F.st = D.squadre[0].id;
-  const t = D.squadre.find(s => s.id === F.st);
-  const righe = confronti(F.st);
-  const gio = righe.filter(x => x.R);
-  const su = gio.filter(x => x.dR > x.dA).length, giu = gio.filter(x => x.dR < x.dA).length, pari = gio.length - su - giu;
-  const M = Math.max(3, ...righe.map(x => Math.abs(x.dA)), ...gio.map(x => Math.abs(x.dR)));
-  const pos = d => (4 + (50 + d / M * 50) * 0.92).toFixed(1);
-  const totA = gio.reduce((n, x) => n + x.dA, 0), totR = gio.reduce((n, x) => n + x.dR, 0);
-  const riga = x => {
-    if (!x.R) {
-      const nota = x.r ? `ritorno ${esc(fmtDay(x.r.data))}` : 'ritorno non in calendario';
-      return `<div class="st-row"><div class="st-top"><span class="nm">${esc(x.nome)}</span><span class="dl eq"><small>${esc(x.A.join('-'))} · ${nota}</small></span></div>
-        <div class="st-track"><i class="st-zero"></i><b class="st-dot a" style="left:${pos(x.dA)}%"></b></div></div>`;
-    }
-    const dl = x.dR - x.dA, c = dl > 0 ? 'up' : dl < 0 ? 'down' : 'eq';
-    const l = Math.min(pos(x.dA), pos(x.dR)), w = Math.abs(pos(x.dR) - pos(x.dA));
-    return `<div class="st-row"><div class="st-top"><span class="nm">${esc(x.nome)}</span>
-      <span class="dl ${c}">${dl > 0 ? '▲ ' : dl < 0 ? '▼ ' : '= '}${segno(dl)} <small>${esc(x.A.join('-'))} → ${esc(x.R.join('-'))}</small></span></div>
-      <div class="st-track"><i class="st-zero"></i><i class="st-line ${c}" style="left:${l}%;width:${w}%"></i>
-      <b class="st-dot a" style="left:${pos(x.dA)}%"></b><b class="st-dot r ${c}" style="left:${pos(x.dR)}%"></b></div></div>`;
-  };
-  $('#view').innerHTML = `
-    <div class="cl-tools"><select id="f-st" class="sq ${fonteDi(t)}" aria-label="Squadra">${D.squadre.map(s => `<option class="${fonteDi(s)}" value="${esc(s.id)}" ${s.id === F.st ? 'selected' : ''}>${esc(s.nome)} ${esc(s.serie)}</option>`).join('')}</select></div>
-    <p class="cl-title">${esc(t.nome)} ${esc(t.serie)} · andata contro ritorno</p>
-    ${gio.length ? `<div class="st-sum"><div class="up"><b>${su}</b><span>${su === 1 ? 'gara migliorata' : 'gare migliorate'}</span></div><div><b>${pari}</b><span>${pari === 1 ? 'uguale' : 'uguali'}</span></div><div class="down"><b>${giu}</b><span>${giu === 1 ? 'peggiorata' : 'peggiorate'}</span></div></div>
-    <p class="meta"><span>Differenza set ${gio.length === 1 ? 'sull’unica sfida già rigiocata' : 'sulle ' + gio.length + ' sfide già rigiocate'}: andata ${esc(segno(totA))} → ritorno ${esc(segno(totR))}</span></p>` : ''}
-    ${righe.length ? `<div class="st-chart"><div class="st-axis"><span>◀ sconfitta</span><span>differenza set</span><span>vittoria ▶</span></div>${righe.map(riga).join('')}</div>
-      <p class="st-legend">○ andata · ● ritorno · verde = risultato migliore dell’andata, rosso = peggiore. Il numero è la differenza di set guadagnata o persa. ${gio.length ? '' : 'I ritorni compariranno man mano che vengono giocati.'}</p>`
-      : '<div class="panel empty"><h2>Ancora nessun confronto</h2><p>Servono le gare giocate dell’andata: compariranno dopo il prossimo aggiornamento.</p></div>'}
-    <p class="meta" style="margin-top:12px"><span>${esc(updated())}</span></p>`;
+  if (F.st !== TUTTE && (!F.st || !D.squadre.some(t => t.id === F.st))) F.st = TUTTE;
+  const t = F.st === TUTTE ? null : D.squadre.find(s => s.id === F.st);
+  const menu = `<div class="cl-tools"><select id="f-st" class="sq ${t ? fonteDi(t) : ''}" aria-label="Squadra"><option value="${TUTTE}" ${t ? '' : 'selected'}>Tutte le squadre</option>${D.squadre.map(s => `<option class="${fonteDi(s)}" value="${esc(s.id)}" ${t && s.id === t.id ? 'selected' : ''}>${esc(s.nome)} ${esc(s.serie)}</option>`).join('')}</select></div>`;
+  const piede = `<p class="meta" style="margin-top:12px"><span>${esc(updated())}</span></p>`;
+  if (!t) { $('#view').innerHTML = `${menu}<p class="cl-title">Tutte le squadre · chi va meglio al ritorno</p>${renderStatisticheTutte()}${piede}`; return; }
+  const righe = confronti(t.id);
+  if (!righe.length) { $('#view').innerHTML = `${menu}<p class="cl-title">${esc(t.nome)} ${esc(t.serie)}</p><div class="panel empty"><h2>Ancora nessun confronto</h2><p>Servono le gare giocate dell’andata: compariranno dopo il prossimo aggiornamento.</p></div>${piede}`; return; }
+  const gr = grafico(righe.map(x => ({A: x.dA, R: x.R ? x.dR : null})));
+  const lista = righe.map((x, i) => {
+    let dx;
+    if (x.R) { const dl = x.dR - x.dA, c = dl > 0 ? 'up' : dl < 0 ? 'down' : 'eq'; dx = `<span class="dl ${c}">${dl > 0 ? '▲' : dl < 0 ? '▼' : '='} ${segno(dl)} <small>${esc(x.A.join('-'))} → ${esc(x.R.join('-'))}</small></span>`; }
+    else dx = `<span class="dl eq"><small>${esc(x.A.join('-'))} · ${x.r ? 'ritorno ' + esc(fmtDay(x.r.data)) : 'ritorno non in calendario'}</small></span>`;
+    return `<li><span class="nn">${i + 1}</span><span class="nm">${esc(x.nome)}</span>${dx}</li>`;
+  }).join('');
+  $('#view').innerHTML = `${menu}<p class="cl-title">${esc(t.nome)} ${esc(t.serie)} · andata contro ritorno</p>
+    ${gr.verdetto}<div class="st-chart">${gr.svg}</div><ol class="st-list">${lista}</ol>
+    <p class="st-legend">Ogni numero è un avversario: il pallino vuoto è l’andata, quello pieno il ritorno. Valore: set vinti meno set persi.${gr.coppie ? '' : ' I ritorni compariranno man mano che vengono giocati.'}</p>${piede}`;
 }
 
 function renderTeams(){
