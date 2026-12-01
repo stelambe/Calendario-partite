@@ -18,6 +18,7 @@ RADICE = pathlib.Path(__file__).resolve().parent.parent
 SQUADRE = RADICE / "squadre.json"
 DATI = RADICE / "data" / "partite.json"
 NOMI = RADICE / "data" / "nomi_squadre.json"
+CLASSIFICHE_FILE = RADICE / "data" / "classifiche.json"
 DEBUG = RADICE / "debug"
 
 SELETTORE = "table.rz-grid-table tbody tr"
@@ -176,18 +177,41 @@ def leggi_tabella_partite(page):
     return partite
 
 
-def sonda_classifica(page, id_squadra):
-    """Prova: apre la scheda 'Classifica Gir. X' e ne salva la pagina in debug/ (non blocca mai il resto)."""
+JS_CLASSIFICA = """
+() => {
+  const tab = [...document.querySelectorAll('table.rz-grid-table')].find(t => /Punti/.test(t.innerText) && /Quoz/.test(t.innerText));
+  if (!tab) return null;
+  const txt = el => el ? el.textContent.replace(/\\s+/g, ' ').trim() : '';
+  const righe = [...tab.querySelectorAll('tbody tr')].map(tr => {
+    const td = [...tr.querySelectorAll('td')];
+    if (td.length < 11) return null;
+    const v = i => txt(td[i]);
+    return {squadra: txt(td[0].querySelector('.rid-09')) || v(0), societa: txt(td[0].querySelector('.rid-07')),
+            punti: v(1), g: v(2), v: v(3), p: v(4), sv: v(5), sp: v(6), qs: v(7), pf: v(8), ps: v(9), qp: v(10),
+            nostra: tr.classList.contains('row-highlight')};
+  }).filter(Boolean);
+  const m = document.body.innerText.match(/Classifica [^\\n]*Girone [A-Z0-9]+/i);
+  const titolo = m ? m[0].trim() : '';
+  return {titolo, righe};
+}
+"""
+CLASSIFICHE = {}
+
+
+def leggi_classifica(page, id_squadra):
+    """Apre la scheda 'Classifica Gir. X' e legge la tabella. Non blocca mai il resto: in caso di errore resta vuota."""
     try:
-        schede = page.locator('li[role="tab"]')
-        titoli = [x.strip() for x in schede.all_inner_texts()]
-        (DEBUG / f"{id_squadra}-schede.txt").write_text("\n".join(titoli), encoding="utf-8")
-        scheda = page.locator('li[role="tab"]').filter(has_text=re.compile("classifica", re.I)).first
-        scheda.click(timeout=8000)
-        page.wait_for_timeout(4000)
-        salva_debug(page, f"{id_squadra}-classifica")
+        page.locator('li[role="tab"]').filter(has_text=re.compile("classifica", re.I)).first.click(timeout=8000)
+        page.wait_for_selector("text=Quoz. pnt", timeout=15000)
+        page.wait_for_timeout(500)
+        cl = page.evaluate(JS_CLASSIFICA)
+        if cl and cl["righe"]:
+            CLASSIFICHE[id_squadra] = cl
+            print(f"  classifica: {len(cl['righe'])} squadre")
+        else:
+            print("  classifica: tabella vuota")
     except Exception as e:
-        print(f"  (sonda classifica non riuscita: {str(e)[:100]})")
+        print(f"  (classifica non letta: {str(e)[:100]})")
 
 
 def leggi_squadra(ctx, url, squadra, nome_debug):
@@ -208,9 +232,9 @@ def leggi_squadra(ctx, url, squadra, nome_debug):
                 raise SquadraNonTrovata(f"squadra '{squadra['nome']}' non trovata nell'elenco del campionato", elenco)
             page.locator(RIGHE_ELENCO).nth(i).locator("td").nth(2).locator("div.fw-bold").click()
             esito = leggi_tabella_partite(page), elenco
+            leggi_classifica(page, squadra["id"])
             if squadra.get("id") in ("arcus-17f", "garbagnate-1df"):
                 salva_debug(page, f"{squadra['id']}-tabella")
-                sonda_classifica(page, squadra["id"])
             return esito
         except SquadraNonTrovata as e:
             print(f"  {e}")
@@ -662,6 +686,14 @@ def main():
             partite += [p for p in vecchie_partite if p.get("id") == s["id"]]
         if i < len(squadre) - 1:
             time.sleep(2)
+
+    # classifiche: quelle non lette questa volta restano quelle dell'ultima lettura
+    vecchie_cl = json.loads(CLASSIFICHE_FILE.read_text(encoding="utf-8")).get("squadre", {}) if CLASSIFICHE_FILE.exists() else {}
+    cl_finali = {s["id"]: CLASSIFICHE.get(s["id"]) or vecchie_cl.get(s["id"]) for s in squadre}
+    CLASSIFICHE_FILE.write_text(json.dumps({
+        "aggiornato": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "squadre": {k: v for k, v in cl_finali.items() if v},
+    }, ensure_ascii=False, indent=1), encoding="utf-8")
 
     partite.sort(key=lambda p: (p["data"], p["ora"], p["squadra"]))
     DATI.parent.mkdir(exist_ok=True)

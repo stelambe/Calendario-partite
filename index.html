@@ -102,6 +102,12 @@ td.c-res{text-align:center}
 .seg button{font:inherit;font-weight:600;border:0;background:transparent;color:var(--muted);border-radius:8px;padding:7px 14px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
 .print-head{display:none}
+@media screen and (max-width:640px){
+  .cl{display:table}.cl thead{display:table-header-group}.cl tbody{display:table-row-group}
+  .cl tr{display:table-row;padding:0;border:0}
+  .cl th,.cl td{display:table-cell;padding:8px 7px;border-bottom:1px solid var(--line)}
+  .cl td.n{min-width:130px}
+}
 @media print{
   :root:root{--bg:#fff;--surface:#fff;--soft:#f0f0f0;--ink:#000;--muted:#444;--line:#999;--accent:#000;--accent-ink:#fff;--f-fipav:#E4EDFB;--f-pgs:#E3F3E8;--f-reg:#FBEFD9;--d-fipav:#6E9BE8;--d-pgs:#5DBB84;--d-reg:#E3A84A;color-scheme:light}
   @page{margin:12mm}
@@ -134,6 +140,18 @@ tr.ovl td:first-child{box-shadow:inset 4px 0 0 var(--warn)}
 .campo-tools{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:10px}
 .campo-tools select{flex:1 1 100%;width:100%;min-width:0;max-width:100%;box-sizing:border-box;font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 .campo-tools label{display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.cl-tools{margin:0 0 12px}
+.cl-tools select{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.cl-title{margin:0 0 4px;font-size:15px;font-weight:700}
+.cl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.cl{border-collapse:collapse;width:100%;font-size:14px}
+.cl th,.cl td{padding:8px 8px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--line)}
+.cl th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:var(--soft)}
+.cl td.n,.cl th.n{text-align:left;white-space:normal;min-width:150px}
+.cl td.n small{display:block;color:var(--muted);font-size:11px}
+.cl td.pt{font-weight:800;font-size:16px}
+.cl tr.nostra td{background:var(--f-reg);font-weight:700}
+.cl tr:last-child td{border-bottom:0}
 </style>
 </head>
 <body>
@@ -143,6 +161,7 @@ tr.ovl td:first-child{box-shadow:inset 4px 0 0 var(--warn)}
     <nav class="tabs" aria-label="Sezioni">
       <a href="#partite" id="tab-partite">Partite</a>
       <a href="#squadre" id="tab-squadre">Squadre</a>
+      <a href="#classifiche" id="tab-classifiche">Classifiche</a>
     </nav>
   </div>
   <main id="view"><div class="panel empty"><h2>Caricamento</h2><p>Leggo i calendari aggiornati.</p></div></main>
@@ -162,7 +181,7 @@ const todayStr = () => iso(new Date());
 const titleCase = s => s.toLowerCase().replace(/(^|[\s\-(\/])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
 
 let D = null;                       // dati caricati
-let F = {from: todayStr(), to: addDays(todayStr(), 6), off: new Set(), ct: '', open: false, campo: '', solo: false};
+let F = {cl: '', from: todayStr(), to: addDays(todayStr(), 6), off: new Set(), ct: '', open: false, campo: '', solo: false};
 try { const o = JSON.parse(localStorage.getItem('partite-off')); if (Array.isArray(o)) F.off = new Set(o); } catch (e) {}
 const saveOff = () => { try { localStorage.setItem('partite-off', JSON.stringify([...F.off])); } catch (e) {} };
 const FONTI = {'f-fipav': 'FIPAV', 'f-pgs': 'PGS', 'f-reg': 'Regionale'};
@@ -228,7 +247,10 @@ function render(){
   $('#tab-partite').toggleAttribute('aria-current', !squadre);
   $('#tab-squadre').toggleAttribute('aria-current', squadre);
   if (!squadre) $('#tab-partite').setAttribute('aria-current', 'page'); else $('#tab-squadre').setAttribute('aria-current', 'page');
-  squadre ? renderTeams() : renderMatches();
+  const cl = location.hash === '#classifiche';
+  $('#tab-classifiche').toggleAttribute('aria-current', cl);
+  if (cl) $('#tab-classifiche').setAttribute('aria-current', 'page');
+  cl ? renderClassifiche() : squadre ? renderTeams() : renderMatches();
 }
 
 function updated(){
@@ -323,19 +345,45 @@ function setQuick(q){
   renderResults();
 }
 
+let CL = null, CLERR = false;
+async function caricaClassifiche(){
+  try {
+    const r = await fetch('data/classifiche.json?t=' + Date.now(), {cache: 'no-store'});
+    if (!r.ok) throw new Error(r.status);
+    CL = await r.json();
+  } catch (e) { CL = {squadre: {}}; CLERR = true; }
+  if (location.hash === '#classifiche') render();
+}
+function renderClassifiche(){
+  if (!CL) { $('#view').innerHTML = '<p class="hint">Carico le classifiche…</p>'; caricaClassifiche(); return; }
+  const con = D.squadre.filter(t => CL.squadre && CL.squadre[t.id]);
+  if (!con.length) { $('#view').innerHTML = `<div class="panel empty"><h2>Classifiche non ancora disponibili</h2><p>Compariranno dopo il prossimo aggiornamento automatico.</p></div>`; return; }
+  if (!F.cl || !con.some(t => t.id === F.cl)) F.cl = con[0].id;
+  const c = CL.squadre[F.cl], t = D.squadre.find(s => s.id === F.cl);
+  const d = CL.aggiornato ? new Date(CL.aggiornato) : null;
+  $('#view').innerHTML = `
+    <div class="cl-tools"><select id="f-cl" aria-label="Squadra">${con.map(s => `<option value="${esc(s.id)}" ${s.id === F.cl ? 'selected' : ''}>${esc(s.nome)} ${esc(s.serie)}</option>`).join('')}</select></div>
+    <p class="cl-title">${esc(c.titolo || (t.nome + ' ' + t.serie))}</p>
+    <p class="meta"><span>${d ? 'Classifica del ' + esc(d.toLocaleDateString('it-IT', {day:'numeric', month:'short'})) + ' alle ' + esc(d.toLocaleTimeString('it-IT', {hour:'2-digit', minute:'2-digit'})) : ''}</span></p>
+    <div class="cl-wrap"><table class="cl"><thead><tr><th>#</th><th class="n">Squadra</th><th>Pt</th><th>G</th><th>V</th><th>P</th><th>SV</th><th>SP</th><th>Q.set</th><th>PF</th><th>PS</th><th>Q.pnt</th></tr></thead>
+    <tbody>${c.righe.map((r, i) => `<tr class="${r.nostra ? 'nostra' : ''}"><td>${i + 1}</td><td class="n">${esc(titleCase(r.squadra))}${r.societa && r.societa !== r.squadra ? `<small>${esc(titleCase(r.societa))}</small>` : ''}</td><td class="pt">${esc(r.punti)}</td><td>${esc(r.g)}</td><td>${esc(r.v)}</td><td>${esc(r.p)}</td><td>${esc(r.sv)}</td><td>${esc(r.sp)}</td><td>${esc(r.qs)}</td><td>${esc(r.pf)}</td><td>${esc(r.ps)}</td><td>${esc(r.qp)}</td></tr>`).join('')}</tbody></table></div>
+    <p class="hint" style="margin-top:10px">Pt punti · G gare · V vinte · P perse · SV/SP set vinti/persi · PF/PS punti fatti/subiti · Q. quozienti.</p>`;
+}
+
 function renderTeams(){
   const n = id => D.partite.filter(p => p.id === id).length;
   $('#view').innerHTML = `
-    <p class="hint">I calendari vengono letti dai siti delle federazioni tre volte al giorno. ${esc(updated())}.</p>
+    <p class="hint">I calendari vengono letti dai siti delle federazioni una volta al giorno, al mattino. ${esc(updated())}.</p>
     <div class="list">${D.squadre.map(t => `
       <article class="panel team"><header><span class="dot" style="background:${colorOf(t.id)}"></span><strong>${esc(t.nome)}</strong><span class="muted">${esc(t.serie)}</span></header>
-      <p>${n(t.id)} partite in calendario · <a href="${esc(t.url)}" target="_blank" rel="noopener">Apri il calendario sul sito</a></p></article>`).join('')}</div>
+      <p>${n(t.id)} partite in calendario · <a href="#classifiche" data-cl="${esc(t.id)}">Classifica</a> · <a href="${esc(t.url)}" target="_blank" rel="noopener">Apri il calendario sul sito</a></p></article>`).join('')}</div>
     <p class="hint" style="margin-top:16px">Per aggiungere o cambiare una squadra modifica il file <a href="${REPO}/edit/main/squadre.json" target="_blank" rel="noopener">squadre.json</a>.
     Per aggiornare subito i dati apri <a href="${REPO}/actions/workflows/aggiorna.yml" target="_blank" rel="noopener">Aggiorna calendari</a> e premi Run workflow.</p>`;
 }
 
 document.addEventListener('click', e => {
   const q = e.target.closest('[data-q]'); if (q) return setQuick(q.dataset.q);
+  const cl = e.target.closest('[data-cl]'); if (cl) { F.cl = cl.dataset.cl; return; }
   const ct = e.target.closest('[data-ct]');
   if (ct) { F.ct = ct.dataset.ct; const tl = $('#campotools'); if (tl) tl.hidden = F.ct !== 'Casa'; document.querySelectorAll('[data-ct]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ct === F.ct))); return renderResults(); }
   if (e.target.closest('#stampa')) { renderResults(); return window.print(); }
@@ -348,6 +396,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('toggle', e => { if (e.target.matches && e.target.matches('details.teams')) F.open = e.target.open; }, true);
 document.addEventListener('change', e => {
+  if (e.target.id === 'f-cl') { F.cl = e.target.value; renderClassifiche(); }
   if (e.target.id === 'f-campo') { F.campo = e.target.value; renderResults(); }
   if (e.target.id === 'f-solo') { F.solo = e.target.checked; renderResults(); }
 });
