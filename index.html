@@ -152,6 +152,8 @@ tr.ovl td:first-child{box-shadow:inset 4px 0 0 var(--warn)}
 .cl td.pt{font-weight:800;font-size:16px}
 .cl tr.nostra td{background:var(--f-reg);font-weight:700}
 .cl tr:last-child td{border-bottom:0}
+.tbl-wrap tr.next td:first-child{box-shadow:inset 4px 0 0 var(--accent)}
+.meta a{color:var(--accent)}
 </style>
 </head>
 <body>
@@ -181,7 +183,7 @@ const todayStr = () => iso(new Date());
 const titleCase = s => s.toLowerCase().replace(/(^|[\s\-(\/])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
 
 let D = null;                       // dati caricati
-let F = {cl: '', from: todayStr(), to: addDays(todayStr(), 6), off: new Set(), ct: '', open: false, campo: '', solo: false};
+let F = {cal: '', cl: '', from: todayStr(), to: addDays(todayStr(), 6), off: new Set(), ct: '', open: false, campo: '', solo: false};
 try { const o = JSON.parse(localStorage.getItem('partite-off')); if (Array.isArray(o)) F.off = new Set(o); } catch (e) {}
 const saveOff = () => { try { localStorage.setItem('partite-off', JSON.stringify([...F.off])); } catch (e) {} };
 const FONTI = {'f-fipav': 'FIPAV', 'f-pgs': 'PGS', 'f-reg': 'Regionale'};
@@ -301,6 +303,21 @@ function renderMatches(){
   renderResults();
 }
 
+function tabellaPartite(rows, conSq, today){
+  const prossima = rows.find(r => r.data >= today);
+  return `<div class="tbl-wrap"><table>
+    <thead><tr><th>Data</th><th>Gara</th>${conSq ? '<th>Squadra</th>' : ''}<th>Avversario</th><th>Ris.</th><th>Ora</th><th>Luogo</th></tr></thead>
+    <tbody>${rows.map(r => `<tr class="${fonteId(r.id)}${OVL.has(r) ? ' ovl' : ''}${!conSq && r === prossima ? ' next' : ''}">
+      <td class="c-day"><span class="day">${esc(fmtDay(r.data))}</span>${r.data === today ? '<span class="today">Oggi</span>' : ''}${!conSq && r === prossima && r.data !== today ? '<span class="today">Prossima</span>' : ''}</td>
+      <td class="c-gara">${r.gara ? `<span class="gl">Gara </span>${esc(r.gara)}` : '<span class="muted">—</span>'}</td>
+${conSq ? `<td class="c-team"><div class="team-cell"><span class="dot" style="background:${colorOf(r.id)}"></span><span>${esc(r.squadra)} <small>${esc(r.serie)}</small></span></div></td>` : ''}
+      <td class="c-opp opp"><span class="vs">vs</span> ${esc(titleCase(r.avversario))}${r.casa_trasferta ? `<span class="ha">${esc(r.casa_trasferta)}</span>` : ''}</td>
+      <td class="c-res">${r.risultato ? `<span class="res">${esc(r.risultato)}</span>` : '<span class="muted">—</span>'}</td>
+      <td class="c-time"><span class="time">${r.ora ? esc(r.ora) : '<span class="muted">—</span>'}</span>${OVL.has(r) ? `<span class="ovl-b">⚠ Sovrapposta: ${esc(ovlTesto(r))}</span>` : ''}</td>
+      <td class="c-loc loc">${r.campo || r.indirizzo ? `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([r.campo, r.indirizzo].filter(Boolean).join(', '))}" target="_blank" rel="noopener">${esc(titleCase(r.campo || r.indirizzo))}</a>${r.campo && r.indirizzo ? `<small>${esc(titleCase(r.indirizzo))}</small>` : ''}` : '<span class="muted">—</span>'}</td>
+    </tr>`).join('')}</tbody></table></div>`;
+}
+
 function renderResults(){
   const ord = id => D.squadre.findIndex(s => s.id === id);
   const rows = D.partite.filter(p => !F.off.has(p.id) && (!F.ct || p.casa_trasferta === F.ct) && (!F.from || p.data >= F.from) && (!F.to || p.data <= F.to)
@@ -317,17 +334,7 @@ function renderResults(){
     <p>${attive.length === D.squadre.length ? 'Tutte le squadre' : esc(attive.map(t => t.nome + ' ' + t.serie).join(', '))}</p>
     <p>Stampato il ${esc(new Date().toLocaleDateString('it-IT', {day:'numeric', month:'long', year:'numeric'}))}</p>`;
   if (!rows.length) { $('#results').innerHTML = `<div class="panel empty"><h2>Nessuna partita</h2><p>Nessuna partita ${esc(range)} per le squadre selezionate.</p></div>`; return; }
-  $('#results').innerHTML = `<div class="tbl-wrap"><table>
-    <thead><tr><th>Data</th><th>Gara</th><th>Squadra</th><th>Avversario</th><th>Ris.</th><th>Ora</th><th>Luogo</th></tr></thead>
-    <tbody>${rows.map(r => `<tr class="${fonteId(r.id)}${OVL.has(r) ? ' ovl' : ''}">
-      <td class="c-day"><span class="day">${esc(fmtDay(r.data))}</span>${r.data === today ? '<span class="today">Oggi</span>' : ''}</td>
-      <td class="c-gara">${r.gara ? `<span class="gl">Gara </span>${esc(r.gara)}` : '<span class="muted">—</span>'}</td>
-      <td class="c-team"><div class="team-cell"><span class="dot" style="background:${colorOf(r.id)}"></span><span>${esc(r.squadra)} <small>${esc(r.serie)}</small></span></div></td>
-      <td class="c-opp opp"><span class="vs">vs</span> ${esc(titleCase(r.avversario))}${r.casa_trasferta ? `<span class="ha">${esc(r.casa_trasferta)}</span>` : ''}</td>
-      <td class="c-res">${r.risultato ? `<span class="res">${esc(r.risultato)}</span>` : '<span class="muted">—</span>'}</td>
-      <td class="c-time"><span class="time">${r.ora ? esc(r.ora) : '<span class="muted">—</span>'}</span>${OVL.has(r) ? `<span class="ovl-b">⚠ Sovrapposta: ${esc(ovlTesto(r))}</span>` : ''}</td>
-      <td class="c-loc loc">${r.campo || r.indirizzo ? `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([r.campo, r.indirizzo].filter(Boolean).join(', '))}" target="_blank" rel="noopener">${esc(titleCase(r.campo || r.indirizzo))}</a>${r.campo && r.indirizzo ? `<small>${esc(titleCase(r.indirizzo))}</small>` : ''}` : '<span class="muted">—</span>'}</td>
-    </tr>`).join('')}</tbody></table></div>`;
+  $('#results').innerHTML = tabellaPartite(rows, true, today);
 }
 
 function setQuick(q){
@@ -371,12 +378,15 @@ function renderClassifiche(){
 }
 
 function renderTeams(){
-  const n = id => D.partite.filter(p => p.id === id).length;
+  if (!F.cal || !D.squadre.some(t => t.id === F.cal)) F.cal = D.squadre[0].id;
+  const t = D.squadre.find(s => s.id === F.cal);
+  const rows = D.partite.filter(p => p.id === F.cal).sort((a, b) => a.data.localeCompare(b.data) || (a.ora || '').localeCompare(b.ora || ''));
+  const gia = rows.filter(r => r.risultato).length;
   $('#view').innerHTML = `
-    <p class="hint">I calendari vengono letti dai siti delle federazioni una volta al giorno, al mattino. ${esc(updated())}.</p>
-    <div class="list">${D.squadre.map(t => `
-      <article class="panel team"><header><span class="dot" style="background:${colorOf(t.id)}"></span><strong>${esc(t.nome)}</strong><span class="muted">${esc(t.serie)}</span></header>
-      <p>${n(t.id)} partite in calendario · <a href="#classifiche" data-cl="${esc(t.id)}">Classifica</a> · <a href="${esc(t.url)}" target="_blank" rel="noopener">Apri il calendario sul sito</a></p></article>`).join('')}</div>
+    <div class="cl-tools"><select id="f-cal" aria-label="Squadra">${D.squadre.map(s => `<option value="${esc(s.id)}" ${s.id === F.cal ? 'selected' : ''}>${esc(s.nome)} ${esc(s.serie)}</option>`).join('')}</select></div>
+    <p class="cl-title">${esc(t.nome)} ${esc(t.serie)}</p>
+    <p class="meta"><span>${rows.length} partite${gia ? ` · ${gia} giocate` : ''} · <a href="#classifiche" data-cl="${esc(t.id)}">Classifica</a> · <a href="${esc(t.url)}" target="_blank" rel="noopener">Sito della federazione</a></span><span>${esc(updated())}</span></p>
+    ${rows.length ? tabellaPartite(rows, false, todayStr()) : '<div class="panel empty"><h2>Nessuna partita</h2><p>Nessuna partita in calendario per questa squadra.</p></div>'}
     <p class="hint" style="margin-top:16px">Per aggiungere o cambiare una squadra modifica il file <a href="${REPO}/edit/main/squadre.json" target="_blank" rel="noopener">squadre.json</a>.
     Per aggiornare subito i dati apri <a href="${REPO}/actions/workflows/aggiorna.yml" target="_blank" rel="noopener">Aggiorna calendari</a> e premi Run workflow.</p>`;
 }
@@ -396,6 +406,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('toggle', e => { if (e.target.matches && e.target.matches('details.teams')) F.open = e.target.open; }, true);
 document.addEventListener('change', e => {
+  if (e.target.id === 'f-cal') { F.cal = e.target.value; renderTeams(); }
   if (e.target.id === 'f-cl') { F.cl = e.target.value; renderClassifiche(); }
   if (e.target.id === 'f-campo') { F.campo = e.target.value; renderResults(); }
   if (e.target.id === 'f-solo') { F.solo = e.target.checked; renderResults(); }
