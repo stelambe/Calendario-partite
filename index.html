@@ -169,6 +169,9 @@ select.sq.f-reg,select.sq option.f-reg{background:var(--f-reg)}
 .xy .grid{stroke:var(--line);stroke-width:1}
 .xy .zero{stroke:var(--ink);stroke-width:1.5;opacity:.55}
 .xy .neg{fill:var(--bad);opacity:.08} .xy .pos{fill:var(--good);opacity:.08}
+.xy .sA{stroke:var(--muted);fill:none;stroke-width:2} .xy .sR{stroke:var(--accent);fill:none;stroke-width:2.5}
+.xy .dA{fill:var(--surface);stroke:var(--muted);stroke-width:2.5} .xy .dR{fill:var(--accent)}
+.st-sub{margin:16px 0 6px;font-weight:700}
 .xy .trend{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:7 5}
 .xy .pt{stroke:var(--surface);stroke-width:2}
 .xy .pt.up{fill:var(--good)} .xy .pt.down{fill:var(--bad)} .xy .pt.eq{fill:var(--muted)}
@@ -440,33 +443,44 @@ const media = a => a.reduce((n, x) => n + x, 0) / a.length;
 // grafico xy: ascisse = sfide gia rigiocate (nell'ordine in cui si giocano i ritorni),
 // ordinate = ritorno meno andata in set (sopra lo zero e andata meglio, sotto peggio).
 // I punti non sono uniti; la linea tratteggiata e la retta di tendenza (minimi quadrati, come in Excel).
-function retta(ys){
-  const n = ys.length, mx = (n - 1) / 2, my = media(ys);
+function retta(pt){            // pt: [{i, y}] ; minimi quadrati
+  const mx = media(pt.map(o => o.i)), my = media(pt.map(o => o.y));
   let num = 0, den = 0;
-  ys.forEach((y, i) => { num += (i - mx) * (y - my); den += (i - mx) ** 2; });
+  pt.forEach(o => { num += (o.i - mx) * (o.y - my); den += (o.i - mx) ** 2; });
   const m = den ? num / den : 0;
   return {m, q: my - m * mx};
 }
-function grafico(punti, conTendenza){
-  const n = punti.length, W = Math.max(300, Math.min(640, ($('#view').clientWidth || 640) - 22)), H = W < 450 ? 300 : 290, ml = 34, mr = 12, mt = 12, mb = 26;
-  const M = Math.max(3, Math.ceil(Math.max(...punti.map(x => Math.abs(x)))));
+// telaio comune dei grafici: fasce verde/rosso, griglia, numeri delle sfide sulle ascisse
+function telaio(n, M, etichetta){
+  const W = Math.max(300, Math.min(640, ($('#view').clientWidth || 640) - 22)), H = W < 450 ? 300 : 290, ml = 34, mr = 12, mt = 12, mb = 26;
   const pw = W - ml - mr, ph = H - mt - mb;
   const X = i => ml + (i + 0.5) * pw / n, Y = v => mt + (M - v) / (2 * M) * ph;
   const passo = Math.max(1, Math.ceil(M / 4));
-  let g = `<svg class="xy" viewBox="0 0 ${W} ${H}" role="img" aria-label="Differenza di set fra ritorno e andata per sfida">`;
+  let g = `<svg class="xy" viewBox="0 0 ${W} ${H}" role="img" aria-label="${etichetta}">`;
   g += `<rect class="pos" x="${ml}" y="${mt}" width="${pw}" height="${Y(0) - mt}"/><rect class="neg" x="${ml}" y="${Y(0)}" width="${pw}" height="${mt + ph - Y(0)}"/>`;
   for (let v = -Math.floor(M / passo) * passo; v <= M; v += passo) {
     g += `<line class="${v === 0 ? 'zero' : 'grid'}" x1="${ml}" x2="${W - mr}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${ml - 6}" y="${Y(v) + 4}" text-anchor="end">${v > 0 ? '+' + v : v < 0 ? '−' + Math.abs(v) : '0'}</text>`;
   }
-  punti.forEach((x, i) => { g += `<text x="${X(i)}" y="${H - 8}" text-anchor="middle">${i + 1}</text>`; });
-  let r = null;
-  if (conTendenza && n >= 2) {
-    r = retta(punti);
-    g += `<line class="trend" x1="${X(0)}" x2="${X(n - 1)}" y1="${Y(r.q)}" y2="${Y(r.q + r.m * (n - 1))}"/>`;
+  for (let i = 0; i < n; i++) g += `<text x="${X(i)}" y="${H - 8}" text-anchor="middle">${i + 1}</text>`;
+  return {g, X, Y};
+}
+const tratti = arr => { const out = []; let cur = []; arr.forEach(o => { if (cur.length && o.i !== cur[cur.length - 1].i + 1) { out.push(cur); cur = []; } cur.push(o); }); if (cur.length) out.push(cur); return out; };
+// punti: valori (o null se manca); congiunti = unisce i punti consecutivi con una linea; conTendenza = retta di regressione
+function grafico(punti, opz){
+  const n = punti.length, M = Math.max(3, Math.ceil(Math.max(...punti.filter(x => x !== null).map(x => Math.abs(x)))));
+  const t = telaio(n, M, opz.etichetta);
+  const pt = punti.map((y, i) => ({i, y})).filter(o => o.y !== null);
+  let g = t.g, r = null;
+  if (opz.congiunti) g += tratti(pt).filter(tr => tr.length > 1).map(tr => `<polyline class="${opz.classe}" points="${tr.map(o => t.X(o.i) + ',' + t.Y(o.y)).join(' ')}"/>`).join('');
+  if (opz.conTendenza && pt.length >= 2) {
+    r = retta(pt);
+    const i0 = pt[0].i, i1 = pt[pt.length - 1].i;
+    g += `<line class="trend" x1="${t.X(i0)}" x2="${t.X(i1)}" y1="${t.Y(r.q + r.m * i0)}" y2="${t.Y(r.q + r.m * i1)}"/>`;
   }
-  punti.forEach((x, i) => { g += `<circle class="pt ${x > 0 ? 'up' : x < 0 ? 'down' : 'eq'}" cx="${X(i)}" cy="${Y(x)}" r="6"/>`; });
-  g += '</svg>';
-  return {svg: g, r};
+  pt.forEach(o => { g += opz.stile === 'segno'
+      ? `<circle class="pt ${o.y > 0 ? 'up' : o.y < 0 ? 'down' : 'eq'}" cx="${t.X(o.i)}" cy="${t.Y(o.y)}" r="6"/>`
+      : `<circle class="${opz.punto}" cx="${t.X(o.i)}" cy="${t.Y(o.y)}" r="${opz.punto === 'dA' ? 5.5 : 5}"/>`; });
+  return {svg: g + '</svg>', r};
 }
 const verdetto = (punti, r, soggetto) => {
   const mm = media(punti);
@@ -484,7 +498,7 @@ function renderStatisticheTutte(){
     return {t, n: gio.length, d: media(d), su: d.filter(v => v > 0).length, giu: d.filter(v => v < 0).length};
   }).filter(Boolean).sort((a, b) => b.d - a.d);
   if (!dati.length) return '<div class="panel empty"><h2>Ancora nessun ritorno giocato</h2><p>Il confronto compare appena una squadra rigioca contro un avversario già incontrato.</p></div>';
-  const ys = dati.map(x => x.d), gr = grafico(ys, false);
+  const ys = dati.map(x => x.d), gr = grafico(ys, {stile: 'segno', etichetta: 'Differenza media ritorno meno andata per squadra'});
   const lista = dati.map((x, i) => `<li><span class="nn">${i + 1}</span><span class="nm">${esc(x.t.nome)} ${esc(x.t.serie)}</span><span class="dl ${x.d > 0.05 ? 'up' : x.d < -0.05 ? 'down' : 'eq'}">${x.d > 0.05 ? '▲' : x.d < -0.05 ? '▼' : '='} ${f1(x.d) || '0,0'} <small>${x.su}▲ ${x.n - x.su - x.giu}= ${x.giu}▼</small></span></li>`).join('');
   return `${verdetto(ys, null, 'Nel complesso le squadre sono andate')}<div class="st-chart">${legendaXY.replace(/ · <span class="lgR">.*<\/span>/, '')}${gr.svg}</div><ol class="st-list">${lista}</ol>
     <p class="st-legend">Un punto per squadra, dalla più migliorata alla più peggiorata: media di set (ritorno meno andata) sulle sfide già rigiocate.</p>`;
@@ -496,18 +510,36 @@ function renderStatistiche(){
   const piede = `<p class="meta" style="margin-top:12px"><span>${esc(updated())}</span></p>`;
   if (!t) { $('#view').innerHTML = `${menu}<p class="cl-title">Tutte le squadre · chi va meglio al ritorno</p>${renderStatisticheTutte()}${piede}`; return; }
   const righe = confronti(t.id);
-  const gio = righe.filter(x => x.R).sort((x, y) => x.r.data.localeCompare(y.r.data) || (x.r.ora || '').localeCompare(y.r.ora || ''));
-  const attesa = righe.filter(x => !x.R);
+  const gio = righe.filter(x => x.R);
   if (!gio.length) {
-    $('#view').innerHTML = `${menu}<p class="cl-title">${esc(t.nome)} ${esc(t.serie)} · andata contro ritorno</p><div class="panel empty"><h2>Nessun ritorno ancora giocato</h2><p>Il grafico compare appena si rigioca contro un avversario già incontrato${attesa.length ? ` (${attesa.length} ${attesa.length === 1 ? 'sfida in programma' : 'sfide in programma'})` : ''}.</p></div>${piede}`;
+    const attesa = righe.length;
+    $('#view').innerHTML = `${menu}<p class="cl-title">${esc(t.nome)} ${esc(t.serie)} · andata contro ritorno</p><div class="panel empty"><h2>Nessun ritorno ancora giocato</h2><p>Il grafico compare appena si rigioca contro un avversario già incontrato${attesa ? ` (${attesa} ${attesa === 1 ? 'sfida in programma' : 'sfide in programma'})` : ''}.</p></div>${piede}`;
     return;
   }
-  const ys = gio.map(x => x.dR - x.dA), gr = grafico(ys, true);
-  const lista = gio.map((x, i) => { const dl = ys[i], c = dl > 0 ? 'up' : dl < 0 ? 'down' : 'eq'; return `<li><span class="nn">${i + 1}</span><span class="nm">${esc(x.nome)}</span><span class="dl ${c}">${dl > 0 ? '▲' : dl < 0 ? '▼' : '='} ${segno(dl)} <small>${esc(x.A.join('-'))} → ${esc(x.R.join('-'))}</small></span></li>`; }).join('')
-    + attesa.map(x => `<li class="att"><span class="nn">·</span><span class="nm">${esc(x.nome)}</span><span class="dl eq"><small>${esc(x.A.join('-'))} · ${x.r ? 'ritorno ' + esc(fmtDay(x.r.data)) : 'ritorno non in calendario'}</small></span></li>`).join('');
+  // stesso ordine (quello dell'andata) e stessi numeri in tutti e due i grafici
+  const M = Math.max(...righe.map(x => Math.abs(x.dA)), ...gio.map(x => Math.abs(x.dR)));
+  const tel = telaio(righe.length, Math.max(3, Math.ceil(M)), 'Differenza set: andata e ritorno per sfida');
+  const ptA = righe.map((x, i) => ({i, y: x.dA})), ptR = righe.map((x, i) => ({i, y: x.R ? x.dR : null})).filter(o => o.y !== null);
+  const pol = (cls, pt) => tratti(pt).filter(tr => tr.length > 1).map(tr => `<polyline class="${cls}" points="${tr.map(o => tel.X(o.i) + ',' + tel.Y(o.y)).join(' ')}"/>`).join('');
+  const svgAR = tel.g + pol('sA', ptA) + pol('sR', ptR)
+    + ptA.map(o => `<circle class="dA" cx="${tel.X(o.i)}" cy="${tel.Y(o.y)}" r="5.5"/>`).join('')
+    + ptR.map(o => `<circle class="dR" cx="${tel.X(o.i)}" cy="${tel.Y(o.y)}" r="5"/>`).join('') + '</svg>';
+  const ys = righe.map(x => x.R ? x.dR - x.dA : null);
+  const dl = grafico(ys, {stile: 'segno', conTendenza: true, etichetta: 'Differenza di set fra ritorno e andata per sfida'});
+  const valori = ys.filter(v => v !== null);
+  const lista = righe.map((x, i) => {
+    if (!x.R) return `<li class="att"><span class="nn">${i + 1}</span><span class="nm">${esc(x.nome)}</span><span class="dl eq"><small>${esc(x.A.join('-'))} · ${x.r ? 'ritorno ' + esc(fmtDay(x.r.data)) : 'ritorno non in calendario'}</small></span></li>`;
+    const d = ys[i], c = d > 0 ? 'up' : d < 0 ? 'down' : 'eq';
+    return `<li><span class="nn">${i + 1}</span><span class="nm">${esc(x.nome)}</span><span class="dl ${c}">${d > 0 ? '▲' : d < 0 ? '▼' : '='} ${segno(d)} <small>${esc(x.A.join('-'))} → ${esc(x.R.join('-'))}</small></span></li>`;
+  }).join('');
   $('#view').innerHTML = `${menu}<p class="cl-title">${esc(t.nome)} ${esc(t.serie)} · andata contro ritorno</p>
-    ${verdetto(ys, gr.r, 'Sulle sfide rigiocate siamo andati')}<div class="st-chart">${legendaXY}${gr.svg}</div><ol class="st-list">${lista}</ol>
-    <p class="st-legend">I numeri sono le sfide già rigiocate, nell’ordine del ritorno: ▲ risultato migliore dell’andata, ▼ peggiore. ${gio.length < 3 ? 'Con pochi punti la retta è poco affidabile: si assesta man mano che si giocano i ritorni.' : ''}</p>${piede}`;
+    ${verdetto(valori, dl.r, 'Sulle sfide rigiocate siamo andati')}
+    <p class="st-sub">1 · Andata e ritorno, avversario per avversario</p>
+    <div class="st-chart"><p class="st-legend" style="margin:0 0 6px"><span>○ andata (grigio)</span> · <span class="lgR">● ritorno (blu)</span> · valore = set vinti meno set persi · sopra lo zero si vince, sotto si perde</p>${svgAR}</div>
+    <p class="st-sub">2 · Quanto siamo cambiati rispetto all’andata</p>
+    <div class="st-chart"><p class="st-legend" style="margin:0 0 6px">Ritorno meno andata, in set · sopra lo zero è andata meglio, sotto peggio · <span class="lgR">tratteggio = linea di tendenza</span></p>${dl.svg}</div>
+    <ol class="st-list">${lista}</ol>
+    <p class="st-legend">I numeri sono gli avversari, nell’ordine dell’andata, uguali nei due grafici. ${gio.length < 3 ? 'Con pochi punti la retta è poco affidabile: si assesta man mano che si giocano i ritorni.' : ''}</p>${piede}`;
 }
 
 function renderTeams(){
