@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-01T18:22:38+00:00",
+ "aggiornato": "2026-12-01T18:40:19+00:00",
  "problemi": [],
  "squadre": [
   {
@@ -1421,19 +1421,6 @@
    "indirizzo": "ARLUNO - VIA ENRICO TOTI 4"
   },
   {
-   "id": "arcus-13f-oro",
-   "squadra": "Under 13 oro",
-   "serie": "",
-   "gara": "30411",
-   "risultato": "",
-   "data": "2026-12-06",
-   "ora": "15:00",
-   "casa_trasferta": "Casa",
-   "avversario": "MEEV JPM",
-   "campo": "PALAZZETTO",
-   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
-  },
-  {
    "id": "arcus-14f",
    "squadra": "Under 14",
    "serie": "",
@@ -1445,19 +1432,6 @@
    "avversario": "NOVATE VOLLEY V7 ACADEMY",
    "campo": "SCUOLA ELEMENTARE ITALO CALVINO",
    "indirizzo": "NOVATE MILANESE - VIA BRODOLINI 45"
-  },
-  {
-   "id": "arcus-15f",
-   "squadra": "Under 15",
-   "serie": "",
-   "gara": "50364",
-   "risultato": "",
-   "data": "2026-12-06",
-   "ora": "18:00",
-   "casa_trasferta": "Casa",
-   "avversario": "ALVOLLEY ASD",
-   "campo": "PALAZZETTO",
-   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
   },
   {
    "id": "arcus-1jf",
@@ -1600,6 +1574,19 @@
    "avversario": "OLYMPIA BUCCINASCO",
    "campo": "PALESTRA SCUOLA PRIMARIA I MAGGIO",
    "indirizzo": "BUCCINASCO - VIA LIGURIA 2"
+  },
+  {
+   "id": "arcus-13f-oro",
+   "squadra": "Under 13 oro",
+   "serie": "",
+   "gara": "30411",
+   "risultato": "",
+   "data": "2026-12-13",
+   "ora": "15:00",
+   "casa_trasferta": "Casa",
+   "avversario": "MEEV JPM",
+   "campo": "PALAZZETTO",
+   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
   },
   {
    "id": "arcus-19f",
@@ -1975,6 +1962,19 @@
    "avversario": "GSO OSSONA",
    "campo": "PALESTRA COMUNALE",
    "indirizzo": "CASOREZZO - P.ZZA SALVO D'ACQUISTO"
+  },
+  {
+   "id": "arcus-15f",
+   "squadra": "Under 15",
+   "serie": "",
+   "gara": "50364",
+   "risultato": "",
+   "data": "2027-01-11",
+   "ora": "20:45",
+   "casa_trasferta": "Casa",
+   "avversario": "ALVOLLEY ASD",
+   "campo": "PALAZZETTO",
+   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
   },
   {
    "id": "garbagnate-1df",
