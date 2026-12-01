@@ -13,7 +13,7 @@
 /* Layout: tabellone orari. Intestazione con due schede (Partite / Squadre), filtri, poi tabella a righe piene. */
 :root{
   --bg:#EDF0F3; --surface:#FFFFFF; --soft:#E4E9F0; --ink:#121B24; --muted:#586575; --line:#D3DAE2;
-  --accent:#1B4FD8; --accent-ink:#FFFFFF; --warn:#A8402A;
+  --accent:#1B4FD8; --accent-ink:#FFFFFF; --warn:#A8402A; --good:#1E8A57; --bad:#C0432F;
   --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
   --body:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --f-fipav:#E4EDFB; --f-pgs:#E3F3E8; --f-reg:#FBEFD9;
@@ -22,7 +22,7 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0E141B; --surface:#151D26; --soft:#1C2632; --ink:#E8EDF2; --muted:#94A1B0; --line:#28333F;
-  --accent:#7FA0FF; --accent-ink:#0E141B; --warn:#F09A84; --f-fipav:#1B2A44; --f-pgs:#173125; --f-reg:#3A2E18; --d-fipav:#5B88D6; --d-pgs:#4AA774; --d-reg:#CC9338; color-scheme:dark}}
+  --accent:#7FA0FF; --accent-ink:#0E141B; --warn:#F09A84; --good:#4CC38A; --bad:#F0806A; --f-fipav:#1B2A44; --f-pgs:#173125; --f-reg:#3A2E18; --d-fipav:#5B88D6; --d-pgs:#4AA774; --d-reg:#CC9338; color-scheme:dark}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--body);
@@ -109,7 +109,7 @@ td.c-res{text-align:center}
   .cl td.n{min-width:130px}
 }
 @media print{
-  :root:root{--bg:#fff;--surface:#fff;--soft:#f0f0f0;--ink:#000;--muted:#444;--line:#999;--accent:#000;--accent-ink:#fff;--f-fipav:#E4EDFB;--f-pgs:#E3F3E8;--f-reg:#FBEFD9;--d-fipav:#6E9BE8;--d-pgs:#5DBB84;--d-reg:#E3A84A;color-scheme:light}
+  :root:root{--bg:#fff;--surface:#fff;--soft:#f0f0f0;--ink:#000;--muted:#444;--line:#999;--accent:#000;--accent-ink:#fff;--good:#1E8A57;--bad:#C0432F;--f-fipav:#E4EDFB;--f-pgs:#E3F3E8;--f-reg:#FBEFD9;--d-fipav:#6E9BE8;--d-pgs:#5DBB84;--d-reg:#E3A84A;color-scheme:light}
   @page{margin:12mm}
   body{padding:0;font-size:11pt;background:#fff;color:#000}
   .top,.filters,.note,.meta,.tabs{display:none!important}
@@ -160,6 +160,32 @@ select.sq.f-reg,select.sq option.f-reg{background:var(--f-reg)}
 .cl tr:last-child td{border-bottom:0}
 .tbl-wrap tr.next td:first-child{box-shadow:inset 4px 0 0 var(--accent)}
 .meta a{color:var(--accent)}
+
+.tabs a{white-space:nowrap}
+@media (max-width:480px){.tabs a{padding:7px 10px}}
+.st-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.st-sum div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.st-sum b{display:block;font:700 26px/1 var(--display)}
+.st-sum span{color:var(--muted);font-size:13px}
+.st-sum .up b{color:var(--good)} .st-sum .down b{color:var(--bad)}
+.st-chart{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.st-axis{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:6px}
+.st-row{padding:9px 0;border-top:1px solid var(--line)}
+.st-row:first-of-type{border-top:0}
+.st-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap;min-width:0}
+.st-top .nm{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.st-top .dl{font-size:13px;font-weight:700;white-space:nowrap}
+.st-top .dl small{font-weight:400;color:var(--muted)}
+.dl.up{color:var(--good)} .dl.down{color:var(--bad)} .dl.eq{color:var(--muted)}
+.st-track{position:relative;height:22px;margin-top:4px}
+.st-track::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--soft);transform:translateY(-50%)}
+.st-zero{position:absolute;left:50%;top:2px;bottom:2px;width:2px;background:var(--line)}
+.st-line{position:absolute;top:50%;height:4px;transform:translateY(-50%);border-radius:2px;background:var(--muted)}
+.st-line.up{background:var(--good)} .st-line.down{background:var(--bad)}
+.st-dot{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;box-sizing:border-box}
+.st-dot.a{background:var(--surface);border:2px solid var(--muted)}
+.st-dot.r{background:var(--muted)} .st-dot.r.up{background:var(--good)} .st-dot.r.down{background:var(--bad)}
+.st-legend{margin:10px 0 0;color:var(--muted);font-size:13px}
 </style>
 </head>
 <body>
@@ -170,6 +196,7 @@ select.sq.f-reg,select.sq option.f-reg{background:var(--f-reg)}
       <a href="#partite" id="tab-partite">Home</a>
       <a href="#squadre" id="tab-squadre">Calendari</a>
       <a href="#classifiche" id="tab-classifiche">Classifiche</a>
+      <a href="#statistiche" id="tab-statistiche">Statistiche</a>
     </nav>
   </div>
   <main id="view"><div class="panel empty"><h2>Caricamento</h2><p>Leggo i calendari aggiornati.</p></div></main>
@@ -189,7 +216,7 @@ const todayStr = () => iso(new Date());
 const titleCase = s => s.toLowerCase().replace(/(^|[\s\-(\/])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
 
 let D = null;                       // dati caricati
-let F = {cal: '', cl: '', from: todayStr(), to: addDays(todayStr(), 6), off: new Set(), ct: '', open: false, campo: '', solo: false};
+let F = {cal: '', cl: '', st: '', from: todayStr(), to: addDays(todayStr(), 6), off: new Set(), ct: '', open: false, campo: '', solo: false};
 try { const o = JSON.parse(localStorage.getItem('partite-off')); if (Array.isArray(o)) F.off = new Set(o); } catch (e) {}
 const saveOff = () => { try { localStorage.setItem('partite-off', JSON.stringify([...F.off])); } catch (e) {} };
 const FONTI = {'f-fipav': 'FIPAV', 'f-pgs': 'PGS', 'f-reg': 'Regionale'};
@@ -253,12 +280,13 @@ function render(){
   if (!D) return;
   const squadre = location.hash === '#squadre';
   const cl = location.hash === '#classifiche';
-  const attiva = cl ? 'classifiche' : squadre ? 'squadre' : 'partite';
-  ['partite', 'squadre', 'classifiche'].forEach(n => {
+  const st = location.hash === '#statistiche';
+  const attiva = st ? 'statistiche' : cl ? 'classifiche' : squadre ? 'squadre' : 'partite';
+  ['partite', 'squadre', 'classifiche', 'statistiche'].forEach(n => {
     const el = $('#tab-' + n);
     if (n === attiva) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
   });
-  cl ? renderClassifiche() : squadre ? renderTeams() : renderMatches();
+  st ? renderStatistiche() : cl ? renderClassifiche() : squadre ? renderTeams() : renderMatches();
 }
 
 function updated(){
@@ -384,6 +412,56 @@ function renderClassifiche(){
     <p class="hint" style="margin-top:10px">Pt punti · G gare · V vinte · P perse · SV/SP set vinti/persi · PF/PS punti fatti/subiti · Q. quozienti · Pen penalità.</p>`;
 }
 
+// ---- statistiche: andata contro ritorno ----
+const parseRis = r => { const m = /^(\d+)-(\d+)$/.exec(String(r || '').trim()); return m ? [+m[1], +m[2]] : null; };
+const oppKey = s => String(s || '').toUpperCase().replace(/\([^)]*\)/g, '').replace(/[^A-Z0-9]/g, '');
+function confronti(id){
+  const by = new Map();
+  D.partite.filter(p => p.id === id).sort((a, b) => a.data.localeCompare(b.data) || (a.ora || '').localeCompare(b.ora || ''))
+    .forEach(p => { const k = oppKey(p.avversario); (by.get(k) || by.set(k, []).get(k)).push(p); });
+  const out = [];
+  by.forEach(g => {
+    const A = parseRis(g[0].risultato); if (!A) return;          // andata non giocata: niente da confrontare
+    const R = g[1] ? parseRis(g[1].risultato) : null;
+    out.push({nome: titleCase(g[0].avversario.replace(/\s*\((PG|SU)\)\s*$/i, '')), a: g[0], r: g[1] || null, A, R,
+      dA: A[0] - A[1], dR: R ? R[0] - R[1] : null});
+  });
+  return out.sort((x, y) => x.a.data.localeCompare(y.a.data));
+}
+const segno = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
+function renderStatistiche(){
+  if (!F.st || !D.squadre.some(t => t.id === F.st)) F.st = D.squadre[0].id;
+  const t = D.squadre.find(s => s.id === F.st);
+  const righe = confronti(F.st);
+  const gio = righe.filter(x => x.R);
+  const su = gio.filter(x => x.dR > x.dA).length, giu = gio.filter(x => x.dR < x.dA).length, pari = gio.length - su - giu;
+  const M = Math.max(3, ...righe.map(x => Math.abs(x.dA)), ...gio.map(x => Math.abs(x.dR)));
+  const pos = d => (4 + (50 + d / M * 50) * 0.92).toFixed(1);
+  const totA = gio.reduce((n, x) => n + x.dA, 0), totR = gio.reduce((n, x) => n + x.dR, 0);
+  const riga = x => {
+    if (!x.R) {
+      const nota = x.r ? `ritorno ${esc(fmtDay(x.r.data))}` : 'ritorno non in calendario';
+      return `<div class="st-row"><div class="st-top"><span class="nm">${esc(x.nome)}</span><span class="dl eq"><small>${esc(x.A.join('-'))} · ${nota}</small></span></div>
+        <div class="st-track"><i class="st-zero"></i><b class="st-dot a" style="left:${pos(x.dA)}%"></b></div></div>`;
+    }
+    const dl = x.dR - x.dA, c = dl > 0 ? 'up' : dl < 0 ? 'down' : 'eq';
+    const l = Math.min(pos(x.dA), pos(x.dR)), w = Math.abs(pos(x.dR) - pos(x.dA));
+    return `<div class="st-row"><div class="st-top"><span class="nm">${esc(x.nome)}</span>
+      <span class="dl ${c}">${dl > 0 ? '▲ ' : dl < 0 ? '▼ ' : '= '}${segno(dl)} <small>${esc(x.A.join('-'))} → ${esc(x.R.join('-'))}</small></span></div>
+      <div class="st-track"><i class="st-zero"></i><i class="st-line ${c}" style="left:${l}%;width:${w}%"></i>
+      <b class="st-dot a" style="left:${pos(x.dA)}%"></b><b class="st-dot r ${c}" style="left:${pos(x.dR)}%"></b></div></div>`;
+  };
+  $('#view').innerHTML = `
+    <div class="cl-tools"><select id="f-st" class="sq ${fonteDi(t)}" aria-label="Squadra">${D.squadre.map(s => `<option class="${fonteDi(s)}" value="${esc(s.id)}" ${s.id === F.st ? 'selected' : ''}>${esc(s.nome)} ${esc(s.serie)}</option>`).join('')}</select></div>
+    <p class="cl-title">${esc(t.nome)} ${esc(t.serie)} · andata contro ritorno</p>
+    ${gio.length ? `<div class="st-sum"><div class="up"><b>${su}</b><span>${su === 1 ? 'gara migliorata' : 'gare migliorate'}</span></div><div><b>${pari}</b><span>${pari === 1 ? 'uguale' : 'uguali'}</span></div><div class="down"><b>${giu}</b><span>${giu === 1 ? 'peggiorata' : 'peggiorate'}</span></div></div>
+    <p class="meta"><span>Differenza set ${gio.length === 1 ? 'sull’unica sfida già rigiocata' : 'sulle ' + gio.length + ' sfide già rigiocate'}: andata ${esc(segno(totA))} → ritorno ${esc(segno(totR))}</span></p>` : ''}
+    ${righe.length ? `<div class="st-chart"><div class="st-axis"><span>◀ sconfitta</span><span>differenza set</span><span>vittoria ▶</span></div>${righe.map(riga).join('')}</div>
+      <p class="st-legend">○ andata · ● ritorno · verde = risultato migliore dell’andata, rosso = peggiore. Il numero è la differenza di set guadagnata o persa. ${gio.length ? '' : 'I ritorni compariranno man mano che vengono giocati.'}</p>`
+      : '<div class="panel empty"><h2>Ancora nessun confronto</h2><p>Servono le gare giocate dell’andata: compariranno dopo il prossimo aggiornamento.</p></div>'}
+    <p class="meta" style="margin-top:12px"><span>${esc(updated())}</span></p>`;
+}
+
 function renderTeams(){
   if (!F.cal || !D.squadre.some(t => t.id === F.cal)) F.cal = D.squadre[0].id;
   const t = D.squadre.find(s => s.id === F.cal);
@@ -414,6 +492,7 @@ document.addEventListener('click', e => {
 document.addEventListener('toggle', e => { if (e.target.matches && e.target.matches('details.teams')) F.open = e.target.open; }, true);
 document.addEventListener('change', e => {
   if (e.target.id === 'f-cal') { F.cal = e.target.value; renderTeams(); }
+  if (e.target.id === 'f-st') { F.st = e.target.value; renderStatistiche(); }
   if (e.target.id === 'f-cl') { F.cl = e.target.value; renderClassifiche(); }
   if (e.target.id === 'f-campo') { F.campo = e.target.value; renderResults(); }
   if (e.target.id === 'f-solo') { F.solo = e.target.checked; renderResults(); }
