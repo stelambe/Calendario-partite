@@ -196,7 +196,7 @@ select.sq.f-reg,select.sq option.f-reg{background:var(--f-reg)}
       <a href="#partite" id="tab-partite">Home</a>
       <a href="#squadre" id="tab-squadre">Calendari</a>
       <a href="#classifiche" id="tab-classifiche">Classifiche</a>
-      <a href="#statistiche" id="tab-statistiche">Statistiche</a>
+      <a href="#statistiche" id="tab-statistiche" hidden>Statistiche</a>
     </nav>
   </div>
   <main id="view"><div class="panel empty"><h2>Caricamento</h2><p>Leggo i calendari aggiornati.</p></div></main>
@@ -216,6 +216,7 @@ const todayStr = () => iso(new Date());
 const titleCase = s => s.toLowerCase().replace(/(^|[\s\-(\/])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
 
 let D = null;                       // dati caricati
+let TUO = false;                    // modalita ?tuo: mostra squadre nascoste e scheda Statistiche
 let F = {cal: '', cl: '', st: '', from: todayStr(), to: addDays(todayStr(), 6), off: new Set(), ct: '', open: false, campo: '', solo: false};
 try { const o = JSON.parse(localStorage.getItem('partite-off')); if (Array.isArray(o)) F.off = new Set(o); } catch (e) {}
 const saveOff = () => { try { localStorage.setItem('partite-off', JSON.stringify([...F.off])); } catch (e) {} };
@@ -238,6 +239,7 @@ async function load(){
       if (qs.has('base')) localStorage.removeItem('tuo');
       tuo = tuo || (!qs.has('base') && localStorage.getItem('tuo') === '1');
     } catch (e) {}
+    TUO = tuo;
     if (!tuo) {
       const nasc = new Set(D.squadre.filter(s => s.nascosta).map(s => s.id));
       D.squadre = D.squadre.filter(s => !nasc.has(s.id));
@@ -280,7 +282,8 @@ function render(){
   if (!D) return;
   const squadre = location.hash === '#squadre';
   const cl = location.hash === '#classifiche';
-  const st = location.hash === '#statistiche';
+  const st = TUO && location.hash === '#statistiche';
+  $('#tab-statistiche').hidden = !TUO;
   const attiva = st ? 'statistiche' : cl ? 'classifiche' : squadre ? 'squadre' : 'partite';
   ['partite', 'squadre', 'classifiche', 'statistiche'].forEach(n => {
     const el = $('#tab-' + n);
@@ -428,9 +431,38 @@ function confronti(id){
   });
   return out.sort((x, y) => x.a.data.localeCompare(y.a.data));
 }
+const TUTTE = '__tutte';
 const segno = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
+function renderStatisticheTutte(selezione){
+  const dati = D.squadre.map(t => {
+    const gio = confronti(t.id).filter(x => x.R);
+    if (!gio.length) return null;
+    const mA = gio.reduce((n, x) => n + x.dA, 0) / gio.length, mR = gio.reduce((n, x) => n + x.dR, 0) / gio.length;
+    return {t, n: gio.length, mA, mR, su: gio.filter(x => x.dR > x.dA).length, giu: gio.filter(x => x.dR < x.dA).length};
+  }).filter(Boolean).sort((a, b) => (b.mR - b.mA) - (a.mR - a.mA));
+  const M = Math.max(3, ...dati.map(x => Math.max(Math.abs(x.mA), Math.abs(x.mR))));
+  const pos = d => (4 + (50 + d / M * 50) * 0.92).toFixed(1);
+  const f1 = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toFixed(1).replace('.', ',');
+  const riga = x => {
+    const dl = x.mR - x.mA, c = Math.abs(dl) < 0.05 ? 'eq' : dl > 0 ? 'up' : 'down';
+    const l = Math.min(pos(x.mA), pos(x.mR)), w = Math.abs(pos(x.mR) - pos(x.mA));
+    return `<div class="st-row"><div class="st-top"><span class="nm">${esc(x.t.nome)} ${esc(x.t.serie)}</span>
+      <span class="dl ${c}">${c === 'up' ? '▲ ' : c === 'down' ? '▼ ' : '= '}${f1(dl)} <small>${f1(x.mA)} → ${f1(x.mR)} · ${x.su}▲ ${x.n - x.su - x.giu}= ${x.giu}▼</small></span></div>
+      <div class="st-track"><i class="st-zero"></i><i class="st-line ${c}" style="left:${l}%;width:${w}%"></i>
+      <b class="st-dot a" style="left:${pos(x.mA)}%"></b><b class="st-dot r ${c}" style="left:${pos(x.mR)}%"></b></div></div>`;
+  };
+  selezione.innerHTML = dati.length ? `<div class="st-chart"><div class="st-axis"><span>◀ sconfitta</span><span>differenza set media per sfida</span><span>vittoria ▶</span></div>${dati.map(riga).join('')}</div>
+    <p class="st-legend">Squadre ordinate da chi è migliorato di più a chi è peggiorato di più. Il confronto usa solo le sfide già rigiocate; in ogni riga ▲ sono le migliorate, = le uguali, ▼ le peggiorate. ○ andata · ● ritorno.</p>`
+    : '<div class="panel empty"><h2>Ancora nessun ritorno giocato</h2><p>Il confronto compare appena una squadra rigioca contro un avversario già incontrato.</p></div>';
+}
 function renderStatistiche(){
-  if (!F.st || !D.squadre.some(t => t.id === F.st)) F.st = D.squadre[0].id;
+  if (F.st !== TUTTE && (!F.st || !D.squadre.some(t => t.id === F.st))) F.st = TUTTE;
+  if (F.st === TUTTE) {
+    $('#view').innerHTML = `<div class="cl-tools"><select id="f-st" class="sq" aria-label="Squadra"><option value="${TUTTE}" selected>Tutte le squadre</option>${D.squadre.map(s => `<option class="${fonteDi(s)}" value="${esc(s.id)}">${esc(s.nome)} ${esc(s.serie)}</option>`).join('')}</select></div>
+      <p class="cl-title">Tutte le squadre · chi va meglio al ritorno</p><div id="st-tutte"></div>
+      <p class="meta" style="margin-top:12px"><span>${esc(updated())}</span></p>`;
+    return renderStatisticheTutte($('#st-tutte'));
+  }
   const t = D.squadre.find(s => s.id === F.st);
   const righe = confronti(F.st);
   const gio = righe.filter(x => x.R);
@@ -452,7 +484,7 @@ function renderStatistiche(){
       <b class="st-dot a" style="left:${pos(x.dA)}%"></b><b class="st-dot r ${c}" style="left:${pos(x.dR)}%"></b></div></div>`;
   };
   $('#view').innerHTML = `
-    <div class="cl-tools"><select id="f-st" class="sq ${fonteDi(t)}" aria-label="Squadra">${D.squadre.map(s => `<option class="${fonteDi(s)}" value="${esc(s.id)}" ${s.id === F.st ? 'selected' : ''}>${esc(s.nome)} ${esc(s.serie)}</option>`).join('')}</select></div>
+    <div class="cl-tools"><select id="f-st" class="sq ${fonteDi(t)}" aria-label="Squadra"><option value="${TUTTE}">Tutte le squadre</option>${D.squadre.map(s => `<option class="${fonteDi(s)}" value="${esc(s.id)}" ${s.id === F.st ? 'selected' : ''}>${esc(s.nome)} ${esc(s.serie)}</option>`).join('')}</select></div>
     <p class="cl-title">${esc(t.nome)} ${esc(t.serie)} · andata contro ritorno</p>
     ${gio.length ? `<div class="st-sum"><div class="up"><b>${su}</b><span>${su === 1 ? 'gara migliorata' : 'gare migliorate'}</span></div><div><b>${pari}</b><span>${pari === 1 ? 'uguale' : 'uguali'}</span></div><div class="down"><b>${giu}</b><span>${giu === 1 ? 'peggiorata' : 'peggiorate'}</span></div></div>
     <p class="meta"><span>Differenza set ${gio.length === 1 ? 'sull’unica sfida già rigiocata' : 'sulle ' + gio.length + ' sfide già rigiocate'}: andata ${esc(segno(totA))} → ritorno ${esc(segno(totR))}</span></p>` : ''}
