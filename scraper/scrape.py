@@ -678,6 +678,32 @@ def unisci_info(tot, info):
     tot["squadre"].update(info.get("squadre", {}))
 
 
+COMUNICATI = RADICE / "data" / "comunicati"
+
+
+def applica_comunicati(s, trovate):
+    """Classifica e risultati dai Comunicati Ufficiali (PDF caricati a mano in data/comunicati/)."""
+    import comunicati as cu
+    try:
+        classifica, risultati, usato = cu.leggi_cartella(s["campionato"], COMUNICATI)
+    except Exception as e:
+        print(f"  comunicati: errore {e}")
+        return trovate
+    nostra = s.get("cerca", s["nome"])
+    if classifica:
+        CLASSIFICHE[s["id"]] = cu.in_formato_app(classifica, nostra, s["campionato"])
+        print(f"  comunicati: classifica da {usato[0]} (CU {usato[1][3]} del {usato[1][2]:02d}/{usato[1][1]:02d})")
+    n = 0
+    for p in trovate:
+        r = risultati.get(str(p.get("gara")))
+        ris = cu.risultato_per(r, nostra) if r else None
+        if ris:
+            p["risultato"], p["parziali"] = ris, r["parziali"]
+            n += 1
+    print(f"  comunicati: {n} risultati")
+    return trovate
+
+
 def main():
     squadre = json.loads(SQUADRE.read_text(encoding="utf-8"))
     vecchio = json.loads(DATI.read_text(encoding="utf-8")) if DATI.exists() else {}
@@ -703,6 +729,8 @@ def main():
                 trovate = [{"id": s["id"], "squadra": s["etichetta"], "serie": s["serie"], **p}
                            for p in json.loads(f.read_text(encoding="utf-8"))]
                 print(f"  manuale: {len(trovate)} partite")
+                if s.get("campionato") and list(COMUNICATI.glob("*.pdf")):
+                    trovate = applica_comunicati(s, trovate)
                 partite += trovate
                 continue
             if s.get("fonte") == "matchshare":

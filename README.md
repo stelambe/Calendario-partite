@@ -40,3 +40,13 @@ Il sito del regionale (matchshare.it) blocca i server di GitHub (Cloudflare). Pe
 Una squadra con `"nascosta": true` in `squadre.json` non compare nell'app per i visitatori. Per vederla si apre l'indirizzo con `?tuo` in fondo (es. `.../Calendario-partite/?tuo`). Attenzione: non è segreta, i dati restano nel file pubblico `data/partite.json`.
 
 Il telefono ricorda `?tuo` (anche nell'app installata). Per tornare alla vista normale su un dispositivo: aprire l'indirizzo con `?base`.
+
+## Serie D (Landoil Arcus Volley): classifica e risultati dai comunicati
+
+Matchshare vieta lo scraping, quindi i PDF dei Comunicati Ufficiali FIPAV Lombardia
+("Omologazione e prossimo turno gare") **non vengono scaricati dal programma**:
+vanno caricati a mano nella cartella `data/comunicati/` (da GitHub, "Add file > Upload files").
+Ad ogni aggiornamento il programma legge tutti i PDF della cartella: la classifica del girone
+e quella del comunicato piu recente, i risultati (con parziali) si sommano. Per avere tutti i
+risultati della stagione conviene caricare anche i comunicati precedenti.
+Serve `pdftotext` (gia presente su GitHub Actions).
