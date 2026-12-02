@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-01T18:57:33+00:00",
+ "aggiornato": "2026-12-02T08:26:07+00:00",
  "problemi": [],
  "squadre": [
   {
@@ -2378,6 +2378,19 @@
    "indirizzo": "BASIGLIO - MILANO 3 - PIAZZA LEONARDO DA VINCI 1"
   },
   {
+   "id": "arcus-20f",
+   "squadra": "Arcus Volley",
+   "serie": "20F",
+   "gara": "20283",
+   "risultato": "",
+   "data": "2027-01-30",
+   "ora": "15:30",
+   "casa_trasferta": "Casa",
+   "avversario": "NUMIA VISCONTINI MILANO",
+   "campo": "PALAZZETTO",
+   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
+  },
+  {
    "id": "arcus-14f",
    "squadra": "Under 14",
    "serie": "",
@@ -2440,19 +2453,6 @@
    "avversario": "VISCONTINI MILANO BLU",
    "campo": "SCUOLA ELEMENTARE PISA",
    "indirizzo": "MILANO - VIA UGO PISA 3"
-  },
-  {
-   "id": "arcus-20f",
-   "squadra": "Arcus Volley",
-   "serie": "20F",
-   "gara": "20283",
-   "risultato": "",
-   "data": "2027-01-31",
-   "ora": "18:00",
-   "casa_trasferta": "Casa",
-   "avversario": "NUMIA VISCONTINI MILANO",
-   "campo": "PALAZZETTO",
-   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
   },
   {
    "id": "arcus-17f",
@@ -3497,19 +3497,6 @@
    "indirizzo": "CILAVEGNA - VIA GIOVANNI FALZONI"
   },
   {
-   "id": "arcus-2jf",
-   "squadra": "Arcus Volley",
-   "serie": "2JF",
-   "gara": "21166",
-   "risultato": "",
-   "data": "2027-04-30",
-   "ora": "21:00",
-   "casa_trasferta": "Casa",
-   "avversario": "MARSINA POLISPORTIVA SAN GIULIANO",
-   "campo": "PALAZZETTO",
-   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
-  },
-  {
    "id": "garbagnate-1df",
    "squadra": "O.s.l. Volley Garbagnate",
    "serie": "1DF",
@@ -3559,6 +3546,19 @@
    "avversario": "OLYMPIA BUCCINASCO",
    "campo": "SCUOLA ELEM. I MAGGIO",
    "indirizzo": "BUCCINASCO - VIA LIGURIA 2"
+  },
+  {
+   "id": "arcus-2jf",
+   "squadra": "Arcus Volley",
+   "serie": "2JF",
+   "gara": "21166",
+   "risultato": "",
+   "data": "2027-05-03",
+   "ora": "21:00",
+   "casa_trasferta": "Casa",
+   "avversario": "MARSINA POLISPORTIVA SAN GIULIANO",
+   "campo": "PALAZZETTO",
+   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
   },
   {
    "id": "garbagnate-1df",
@@ -3665,19 +3665,6 @@
    "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
   },
   {
-   "id": "arcus-20f",
-   "squadra": "Arcus Volley",
-   "serie": "20F",
-   "gara": "20355",
-   "risultato": "",
-   "data": "2027-05-14",
-   "ora": "21:00",
-   "casa_trasferta": "Trasferta",
-   "avversario": "S.S.D. BASIGLIO VOLLEY MI3 SRL",
-   "campo": "PALAZZETTO OASI",
-   "indirizzo": "LACCHIARELLA - S.P. 40 per Melegnano /Binasco"
-  },
-  {
    "id": "lombardia-dfg",
    "squadra": "Landoil Arcus Volley",
    "serie": "Serie DF",
@@ -3688,6 +3675,19 @@
    "avversario": "SSD BASIGLIO VOLLEY",
    "campo": "PALESTRA SCUOLA PRIMARIA DI MILANOTRE",
    "indirizzo": "BASIGLIO - PIAZZA LEONARDO DA VINCI 1"
+  },
+  {
+   "id": "arcus-20f",
+   "squadra": "Arcus Volley",
+   "serie": "20F",
+   "gara": "20355",
+   "risultato": "",
+   "data": "2027-05-16",
+   "ora": "15:00",
+   "casa_trasferta": "Trasferta",
+   "avversario": "S.S.D. BASIGLIO VOLLEY MI3 SRL",
+   "campo": "PALAZZETTO OASI",
+   "indirizzo": "LACCHIARELLA - S.P. 40 per Melegnano /Binasco"
   },
   {
    "id": "usob-2df",
