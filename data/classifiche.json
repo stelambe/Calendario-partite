@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-02T08:26:07+00:00",
+ "aggiornato": "2026-12-03T08:29:51+00:00",
  "squadre": {
   "lombardia-dfg": {
    "titolo": "Classifica Serie D Femminile Girone G",
@@ -280,6 +280,21 @@
      "nostra": false
     },
     {
+     "squadra": "NAPOCOLOR VOLLEY CORMANO",
+     "societa": "ASD VOLLEY CORMANO",
+     "punti": "6",
+     "g": "4",
+     "v": "2",
+     "p": "2",
+     "sv": "7",
+     "sp": "6",
+     "qs": "1,167",
+     "pf": "295",
+     "ps": "298",
+     "qp": "0,99",
+     "nostra": false
+    },
+    {
      "squadra": "PIZZAUT PALLAVOLO CASSINA",
      "societa": "A.S.D. PALLAVOLO CASSINA",
      "punti": "6",
@@ -295,21 +310,6 @@
      "nostra": false
     },
     {
-     "squadra": "CASATI-UNIMEC",
-     "societa": "U.S. A.CASATI ARCORE",
-     "punti": "5",
-     "g": "3",
-     "v": "2",
-     "p": "1",
-     "sv": "6",
-     "sp": "5",
-     "qs": "1,200",
-     "pf": "243",
-     "ps": "236",
-     "qp": "1,03",
-     "nostra": false
-    },
-    {
      "squadra": "TECNOCASA NOVATE",
      "societa": "NOVATE VOLLEY ASD",
      "punti": "5",
@@ -322,6 +322,21 @@
      "pf": "311",
      "ps": "312",
      "qp": "1,00",
+     "nostra": false
+    },
+    {
+     "squadra": "CASATI-UNIMEC",
+     "societa": "U.S. A.CASATI ARCORE",
+     "punti": "5",
+     "g": "4",
+     "v": "2",
+     "p": "2",
+     "sv": "6",
+     "sp": "8",
+     "qs": "0,750",
+     "pf": "313",
+     "ps": "318",
+     "qp": "0,98",
      "nostra": false
     },
     {
@@ -352,21 +367,6 @@
      "pf": "232",
      "ps": "246",
      "qp": "0,94",
-     "nostra": false
-    },
-    {
-     "squadra": "NAPOCOLOR VOLLEY CORMANO",
-     "societa": "ASD VOLLEY CORMANO",
-     "punti": "3",
-     "g": "3",
-     "v": "1",
-     "p": "2",
-     "sv": "4",
-     "sp": "6",
-     "qs": "0,667",
-     "pf": "213",
-     "ps": "228",
-     "qp": "0,93",
      "nostra": false
     },
     {
@@ -1135,21 +1135,6 @@
    "titolo": "Classifica Under 17 - Femminile - PRIMA FASE - Girone J",
    "righe": [
     {
-     "squadra": "VISETTE VOLLEY BIANCA",
-     "societa": "A.S.D. VISETTE VOLLEY",
-     "punti": "18",
-     "g": "7",
-     "v": "6",
-     "p": "1",
-     "sv": "18",
-     "sp": "0",
-     "qs": "MAX",
-     "pf": "450",
-     "ps": "265",
-     "qp": "1,70",
-     "nostra": false
-    },
-    {
      "squadra": "ALLIANZ MILANO",
      "societa": "POWERVOLLEY MILANO 2.0 SSDAR.L",
      "punti": "17",
@@ -1165,18 +1150,33 @@
      "nostra": false
     },
     {
+     "squadra": "VISETTE VOLLEY BIANCA",
+     "societa": "A.S.D. VISETTE VOLLEY",
+     "punti": "15*",
+     "g": "7",
+     "v": "6",
+     "p": "1",
+     "sv": "18",
+     "sp": "3",
+     "qs": "6,000",
+     "pf": "450",
+     "ps": "340",
+     "qp": "1,32",
+     "nostra": false
+    },
+    {
      "squadra": "POLISPORTIVA MAGENTA 2012 ASD",
      "societa": "POLISPORTIVA MAGENTA 2012 ASD",
-     "punti": "11",
+     "punti": "14",
      "g": "7",
-     "v": "4",
-     "p": "3",
-     "sv": "13",
+     "v": "5",
+     "p": "2",
+     "sv": "16",
      "sp": "9",
-     "qs": "1,444",
-     "pf": "480",
+     "qs": "1,778",
+     "pf": "555",
      "ps": "463",
-     "qp": "1,04",
+     "qp": "1,20",
      "nostra": false
     },
     {
@@ -1682,31 +1682,31 @@
     {
      "squadra": "ARCUS VOLLEY BLU",
      "societa": "ASD VOLLEY ARLUNO",
-     "punti": "0",
-     "g": "3",
-     "v": "0",
+     "punti": "2",
+     "g": "4",
+     "v": "1",
      "p": "3",
-     "sv": "2",
-     "sp": "9",
-     "qs": "0,222",
-     "pf": "207",
-     "ps": "266",
-     "qp": "0,78",
+     "sv": "5",
+     "sp": "11",
+     "qs": "0,455",
+     "pf": "320",
+     "ps": "353",
+     "qp": "0,91",
      "nostra": true
     },
     {
      "squadra": "G.S FO.CO.L VOLLEY LEGNANO",
      "societa": "G.S FO.CO.L VOLLEY LEGNANO",
-     "punti": "0",
-     "g": "1",
+     "punti": "1",
+     "g": "2",
      "v": "0",
-     "p": "1",
-     "sv": "0",
-     "sp": "3",
-     "qs": "0,000",
-     "pf": "34",
-     "ps": "75",
-     "qp": "0,45",
+     "p": "2",
+     "sv": "2",
+     "sp": "6",
+     "qs": "0,333",
+     "pf": "121",
+     "ps": "188",
+     "qp": "0,64",
      "nostra": false
     },
     {
