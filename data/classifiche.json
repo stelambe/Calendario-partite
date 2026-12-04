@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-03T08:29:51+00:00",
+ "aggiornato": "2026-12-04T07:21:23+00:00",
  "squadre": {
   "lombardia-dfg": {
    "titolo": "Classifica Serie D Femminile Girone G",
@@ -2051,16 +2051,16 @@
     {
      "squadra": "DST VOLLEY TURBIGO",
      "societa": "",
-     "punti": "32",
-     "g": "7",
-     "v": "5",
+     "punti": "38",
+     "g": "8",
+     "v": "6",
      "p": "2",
-     "sv": "25",
+     "sv": "30",
      "sp": "10",
-     "qs": "2.50",
+     "qs": "3.00",
      "pf": "",
      "ps": "",
-     "qp": "1.52",
+     "qp": "1.50",
      "pen": "0",
      "nostra": false
     },
@@ -2099,16 +2099,16 @@
     {
      "squadra": "S.O.I. INVERUNO",
      "societa": "",
-     "punti": "16",
-     "g": "6",
+     "punti": "17",
+     "g": "7",
      "v": "1",
-     "p": "5",
+     "p": "6",
      "sv": "10",
-     "sp": "20",
-     "qs": "0.50",
+     "sp": "25",
+     "qs": "0.40",
      "pf": "",
      "ps": "",
-     "qp": "0.74",
+     "qp": "0.73",
      "pen": "0",
      "nostra": false
     },
