@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-05T07:11:23+00:00",
+ "aggiornato": "2026-12-06T07:11:17+00:00",
  "problemi": [],
  "squadre": [
   {
@@ -1386,7 +1386,7 @@
    "squadra": "Under 11 oro",
    "serie": "",
    "gara": "5027",
-   "risultato": "",
+   "risultato": "0-5",
    "data": "2026-12-05",
    "ora": "11:00",
    "casa_trasferta": "Trasferta",
@@ -1399,7 +1399,7 @@
    "squadra": "Under 13 blu",
    "serie": "",
    "gara": "30465",
-   "risultato": "",
+   "risultato": "0-3",
    "data": "2026-12-05",
    "ora": "15:30",
    "casa_trasferta": "Trasferta",
@@ -1412,7 +1412,7 @@
    "squadra": "Under 17",
    "serie": "",
    "gara": "70588",
-   "risultato": "",
+   "risultato": "3-2",
    "data": "2026-12-05",
    "ora": "18:00",
    "casa_trasferta": "Casa",
@@ -3060,19 +3060,6 @@
    "indirizzo": "ARLUNO - VIA ENRICO TOTI 4"
   },
   {
-   "id": "frecce-2dm",
-   "squadra": "Frecce d'Arcus",
-   "serie": "2DM",
-   "gara": "24227",
-   "risultato": "",
-   "data": "2027-03-19",
-   "ora": "21:15",
-   "casa_trasferta": "Casa",
-   "avversario": "A.S.D. SAMZ MILANO MASCHILE",
-   "campo": "PALAZZETTO",
-   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
-  },
-  {
    "id": "garbagnate-1df",
    "squadra": "O.s.l. Volley Garbagnate",
    "serie": "1DF",
@@ -3109,6 +3096,19 @@
    "avversario": "MARSINA POLISPORTIVA SAN GIULIANO",
    "campo": "PALESTRA SCUOLA ELEMENTARE RODARI",
    "indirizzo": "SAN GIULIANO MILANESE - VIA GOGOL"
+  },
+  {
+   "id": "frecce-2dm",
+   "squadra": "Frecce d'Arcus",
+   "serie": "2DM",
+   "gara": "24227",
+   "risultato": "",
+   "data": "2027-03-23",
+   "ora": "21:15",
+   "casa_trasferta": "Casa",
+   "avversario": "A.S.D. SAMZ MILANO MASCHILE",
+   "campo": "PALAZZETTO",
+   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
   },
   {
    "id": "frecce-2dm",
