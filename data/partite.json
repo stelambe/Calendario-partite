@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-06T07:11:17+00:00",
+ "aggiornato": "2026-12-07T07:39:45+00:00",
  "problemi": [],
  "squadre": [
   {
@@ -1425,7 +1425,7 @@
    "squadra": "Under 14",
    "serie": "",
    "gara": "40422",
-   "risultato": "",
+   "risultato": "0-3",
    "data": "2026-12-06",
    "ora": "15:00",
    "casa_trasferta": "Trasferta",
@@ -2318,12 +2318,12 @@
    "serie": "2DF",
    "gara": "22559",
    "risultato": "",
-   "data": "2027-01-27",
+   "data": "2027-01-25",
    "ora": "21:15",
    "casa_trasferta": "Casa",
    "avversario": "S.O.I. INVERUNO",
-   "campo": "PALA ARLUNO",
-   "indirizzo": "ARLUNO - VIA ENRICO TOTI 4"
+   "campo": "PALAZZETTO",
+   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
   },
   {
    "id": "arcus-1jf",
