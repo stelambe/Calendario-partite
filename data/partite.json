@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-08T07:20:24+00:00",
+ "aggiornato": "2026-12-09T07:50:49+00:00",
  "problemi": [],
  "squadre": [
   {
@@ -2378,19 +2378,6 @@
    "indirizzo": "BASIGLIO - MILANO 3 - PIAZZA LEONARDO DA VINCI 1"
   },
   {
-   "id": "arcus-20f",
-   "squadra": "Arcus Volley",
-   "serie": "20F",
-   "gara": "20283",
-   "risultato": "",
-   "data": "2027-01-30",
-   "ora": "15:30",
-   "casa_trasferta": "Casa",
-   "avversario": "NUMIA VISCONTINI MILANO",
-   "campo": "PALAZZETTO",
-   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
-  },
-  {
    "id": "arcus-14f",
    "squadra": "Under 14",
    "serie": "",
@@ -2402,6 +2389,19 @@
    "avversario": "VOMIEN SS MARTIRI",
    "campo": "PALA ARLUNO",
    "indirizzo": "ARLUNO - VIA ENRICO TOTI 4"
+  },
+  {
+   "id": "arcus-20f",
+   "squadra": "Arcus Volley",
+   "serie": "20F",
+   "gara": "20283",
+   "risultato": "",
+   "data": "2027-01-30",
+   "ora": "18:30",
+   "casa_trasferta": "Casa",
+   "avversario": "NUMIA VISCONTINI MILANO",
+   "campo": "PALAZZETTO",
+   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
   },
   {
    "id": "frecce-2dm",

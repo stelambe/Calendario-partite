@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-08T07:20:24+00:00",
+ "aggiornato": "2026-12-09T07:50:49+00:00",
  "squadre": {
   "lombardia-dfg": {
    "titolo": "Classifica Serie D Femminile Girone G",
@@ -1144,9 +1144,9 @@
      "sv": "21",
      "sp": "8",
      "qs": "2,625",
-     "pf": "589",
-     "ps": "414",
-     "qp": "1,42",
+     "pf": "675",
+     "ps": "495",
+     "qp": "1,36",
      "nostra": false
     },
     {
@@ -1159,9 +1159,9 @@
      "sv": "19",
      "sp": "6",
      "qs": "3,167",
-     "pf": "450",
-     "ps": "340",
-     "qp": "1,32",
+     "pf": "531",
+     "ps": "426",
+     "qp": "1,25",
      "nostra": false
     },
     {
