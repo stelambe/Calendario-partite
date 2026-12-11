@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-10T07:58:59+00:00",
+ "aggiornato": "2026-12-11T07:50:14+00:00",
  "squadre": {
   "lombardia-dfg": {
    "titolo": "Classifica Serie D Femminile Girone G",
@@ -235,6 +235,36 @@
      "nostra": false
     },
     {
+     "squadra": "BRACCO PRO PATRIA VOLLEY MILANO",
+     "societa": "ASD PRO PATRIA VOLLEY MILANO",
+     "punti": "11",
+     "g": "5",
+     "v": "4",
+     "p": "1",
+     "sv": "13",
+     "sp": "6",
+     "qs": "2,167",
+     "pf": "437",
+     "ps": "376",
+     "qp": "1,16",
+     "nostra": false
+    },
+    {
+     "squadra": "ANECO VISETTE VOLLEY",
+     "societa": "A.S.D. VISETTE VOLLEY",
+     "punti": "10",
+     "g": "5",
+     "v": "3",
+     "p": "2",
+     "sv": "11",
+     "sp": "7",
+     "qs": "1,571",
+     "pf": "388",
+     "ps": "372",
+     "qp": "1,04",
+     "nostra": false
+    },
+    {
      "squadra": "A.S.D. SANDA VOLLEY",
      "societa": "A.S.D. SANDA VOLLEY",
      "punti": "9",
@@ -247,36 +277,6 @@
      "pf": "396",
      "ps": "374",
      "qp": "1,06",
-     "nostra": false
-    },
-    {
-     "squadra": "BRACCO PRO PATRIA VOLLEY MILANO",
-     "societa": "ASD PRO PATRIA VOLLEY MILANO",
-     "punti": "8",
-     "g": "4",
-     "v": "3",
-     "p": "1",
-     "sv": "10",
-     "sp": "6",
-     "qs": "1,667",
-     "pf": "362",
-     "ps": "328",
-     "qp": "1,10",
-     "nostra": false
-    },
-    {
-     "squadra": "ANECO VISETTE VOLLEY",
-     "societa": "A.S.D. VISETTE VOLLEY",
-     "punti": "7",
-     "g": "4",
-     "v": "2",
-     "p": "2",
-     "sv": "8",
-     "sp": "7",
-     "qs": "1,143",
-     "pf": "313",
-     "ps": "330",
-     "qp": "0,95",
      "nostra": false
     },
     {
@@ -358,15 +358,15 @@
      "squadra": "CASATI-UNIMEC",
      "societa": "U.S. A.CASATI ARCORE",
      "punti": "5",
-     "g": "4",
+     "g": "5",
      "v": "2",
-     "p": "2",
+     "p": "3",
      "sv": "6",
-     "sp": "8",
-     "qs": "0,750",
-     "pf": "313",
-     "ps": "318",
-     "qp": "0,98",
+     "sp": "11",
+     "qs": "0,545",
+     "pf": "355",
+     "ps": "393",
+     "qp": "0,90",
      "nostra": false
     },
     {
@@ -388,14 +388,14 @@
      "squadra": "PRO VICTORIA PALLAVOLO",
      "societa": "PRO VICTORIA PALLAVOLO S.R.L.",
      "punti": "0",
-     "g": "4",
+     "g": "5",
      "v": "0",
-     "p": "4",
+     "p": "5",
      "sv": "0",
-     "sp": "12",
+     "sp": "15",
      "qs": "0,000",
-     "pf": "196",
-     "ps": "300",
+     "pf": "244",
+     "ps": "375",
      "qp": "0,65",
      "nostra": false
     }
