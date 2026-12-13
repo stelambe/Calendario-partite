@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-12T07:34:04+00:00",
+ "aggiornato": "2026-12-13T08:00:08+00:00",
  "problemi": [],
  "squadre": [
   {
@@ -1460,19 +1460,6 @@
    "indirizzo": "GARBAGNATE MILANESE - VIA GRAN SASSO 15"
   },
   {
-   "id": "pgs-u12-blu",
-   "squadra": "Under 12 blu",
-   "serie": "",
-   "gara": "5237",
-   "risultato": "",
-   "data": "2026-12-12",
-   "ora": "15:00",
-   "casa_trasferta": "Trasferta",
-   "avversario": "POL. S. GIORGIO CUGGIONO",
-   "campo": "PALACOSMEL",
-   "indirizzo": "CUGGIONO - PALESTRA DELL'ORATORIO - VIA C. CICOGNA 8/D"
-  },
-  {
    "id": "arcus-14f",
    "squadra": "Under 14",
    "serie": "",
@@ -1502,7 +1489,7 @@
    "squadra": "Under 11 blu",
    "serie": "",
    "gara": "5056",
-   "risultato": "",
+   "risultato": "2-3",
    "data": "2026-12-12",
    "ora": "18:00",
    "casa_trasferta": "Casa",
@@ -1515,7 +1502,7 @@
    "squadra": "Under 15",
    "serie": "",
    "gara": "50370",
-   "risultato": "",
+   "risultato": "3-2",
    "data": "2026-12-12",
    "ora": "18:30",
    "casa_trasferta": "Trasferta",
@@ -1796,6 +1783,19 @@
    "indirizzo": "ARLUNO - VIA ENRICO TOTI 4"
   },
   {
+   "id": "pgs-u12-blu",
+   "squadra": "Under 12 blu",
+   "serie": "",
+   "gara": "5237",
+   "risultato": "",
+   "data": "2027-01-08",
+   "ora": "19:30",
+   "casa_trasferta": "Trasferta",
+   "avversario": "POL. S. GIORGIO CUGGIONO",
+   "campo": "PALACOSMEL",
+   "indirizzo": "CUGGIONO - PALESTRA DELL'ORATORIO - VIA C. CICOGNA 8/D"
+  },
+  {
    "id": "arcus-1jf",
    "squadra": "Arcus Volley",
    "serie": "1JF",
@@ -2066,6 +2066,19 @@
    "avversario": "ASD PALLAVOLO RHO GIORGIUTTI & DI BARBARA",
    "campo": "PALA ARLUNO",
    "indirizzo": "ARLUNO - VIA ENRICO TOTI 4"
+  },
+  {
+   "id": "arcus-20f",
+   "squadra": "Arcus Volley",
+   "serie": "20F",
+   "gara": "20274",
+   "risultato": "",
+   "data": "2027-01-16",
+   "ora": "15:30",
+   "casa_trasferta": "Casa",
+   "avversario": "AUDAX VOLLEY CORSICO U20 - AMP SYSTEM FAAC",
+   "campo": "PALAZZETTO",
+   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
   },
   {
    "id": "arcus-14f",
@@ -2352,6 +2365,19 @@
    "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
   },
   {
+   "id": "arcus-20f",
+   "squadra": "Arcus Volley",
+   "serie": "20F",
+   "gara": "20283",
+   "risultato": "",
+   "data": "2027-01-29",
+   "ora": "21:00",
+   "casa_trasferta": "Casa",
+   "avversario": "NUMIA VISCONTINI MILANO",
+   "campo": "SCUOLA MEDIA CUSAGO",
+   "indirizzo": "CUSAGO - VIA BAGGIO 2"
+  },
+  {
    "id": "usob-2df",
    "squadra": "Usob Sinergy",
    "serie": "2DF",
@@ -2389,19 +2415,6 @@
    "avversario": "VOMIEN SS MARTIRI",
    "campo": "PALA ARLUNO",
    "indirizzo": "ARLUNO - VIA ENRICO TOTI 4"
-  },
-  {
-   "id": "arcus-20f",
-   "squadra": "Arcus Volley",
-   "serie": "20F",
-   "gara": "20283",
-   "risultato": "",
-   "data": "2027-01-30",
-   "ora": "18:30",
-   "casa_trasferta": "Casa",
-   "avversario": "NUMIA VISCONTINI MILANO",
-   "campo": "PALAZZETTO",
-   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
   },
   {
    "id": "frecce-2dm",
@@ -3098,6 +3111,19 @@
    "indirizzo": "SAN GIULIANO MILANESE - VIA GOGOL"
   },
   {
+   "id": "arcus-2jf",
+   "squadra": "Arcus Volley",
+   "serie": "2JF",
+   "gara": "21143",
+   "risultato": "",
+   "data": "2027-03-22",
+   "ora": "21:00",
+   "casa_trasferta": "Casa",
+   "avversario": "VOLLEY SEGRATE U21 BLU",
+   "campo": "PALAZZETTO",
+   "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
+  },
+  {
    "id": "frecce-2dm",
    "squadra": "Frecce d'Arcus",
    "serie": "2DM",
@@ -3418,6 +3444,19 @@
    "avversario": "ASD USK2",
    "campo": "PALAZZETTO",
    "indirizzo": "SAN DONATO MILANESE - Via Agadir"
+  },
+  {
+   "id": "arcus-20f",
+   "squadra": "Arcus Volley",
+   "serie": "20F",
+   "gara": "20342",
+   "risultato": "",
+   "data": "2027-04-21",
+   "ora": "21:00",
+   "casa_trasferta": "Casa",
+   "avversario": "A.S.D. AURORA OSGB",
+   "campo": "SCUOLA MEDIA CUSAGO",
+   "indirizzo": "CUSAGO - VIA BAGGIO 2"
   },
   {
    "id": "usob-2df",
