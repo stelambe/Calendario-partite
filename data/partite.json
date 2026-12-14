@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-13T08:00:08+00:00",
+ "aggiornato": "2026-12-14T08:22:16+00:00",
  "problemi": [],
  "squadre": [
   {
@@ -1515,7 +1515,7 @@
    "squadra": "Under 13 blu",
    "serie": "",
    "gara": "30469",
-   "risultato": "",
+   "risultato": "3-0",
    "data": "2026-12-13",
    "ora": "10:30",
    "casa_trasferta": "Casa",
@@ -1528,7 +1528,7 @@
    "squadra": "Under 17",
    "serie": "",
    "gara": "70594",
-   "risultato": "",
+   "risultato": "3-2",
    "data": "2026-12-13",
    "ora": "11:00",
    "casa_trasferta": "Trasferta",
@@ -1541,7 +1541,7 @@
    "squadra": "Under 13 blu",
    "serie": "",
    "gara": "5671",
-   "risultato": "",
+   "risultato": "2-3",
    "data": "2026-12-13",
    "ora": "14:00",
    "casa_trasferta": "Casa",
@@ -1554,7 +1554,7 @@
    "squadra": "Under 12 oro",
    "serie": "",
    "gara": "5325",
-   "risultato": "",
+   "risultato": "0-5",
    "data": "2026-12-13",
    "ora": "15:00",
    "casa_trasferta": "Trasferta",
@@ -1567,7 +1567,7 @@
    "squadra": "Under 13 oro",
    "serie": "",
    "gara": "30411",
-   "risultato": "",
+   "risultato": "0-3",
    "data": "2026-12-13",
    "ora": "15:00",
    "casa_trasferta": "Casa",
@@ -1580,7 +1580,7 @@
    "squadra": "Under 19",
    "serie": "",
    "gara": "9482",
-   "risultato": "",
+   "risultato": "3-0",
    "data": "2026-12-13",
    "ora": "18:00",
    "casa_trasferta": "Trasferta",
@@ -2287,19 +2287,6 @@
    "indirizzo": "ARLUNO - VIA E. TOTI"
   },
   {
-   "id": "arcus-20f",
-   "squadra": "Arcus Volley",
-   "serie": "20F",
-   "gara": "20275",
-   "risultato": "",
-   "data": "2027-01-24",
-   "ora": "15:30",
-   "casa_trasferta": "Trasferta",
-   "avversario": "OLYMPIA BUCCINASCO",
-   "campo": "SCUOLA ELEM. I MAGGIO",
-   "indirizzo": "BUCCINASCO - VIA LIGURIA 2"
-  },
-  {
    "id": "arcus-13f-oro",
    "squadra": "Under 13 oro",
    "serie": "",
@@ -2687,6 +2674,19 @@
    "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
   },
   {
+   "id": "arcus-20f",
+   "squadra": "Arcus Volley",
+   "serie": "20F",
+   "gara": "20328",
+   "risultato": "",
+   "data": "2027-02-17",
+   "ora": "21:00",
+   "casa_trasferta": "Trasferta",
+   "avversario": "NUMIA VISCONTINI MILANO",
+   "campo": "PALAZZETTO VISCONTINI",
+   "indirizzo": "MILANO - VIA VISCONTINI 7 A/B"
+  },
+  {
    "id": "usob-2df",
    "squadra": "Usob Sinergy",
    "serie": "2DF",
@@ -2711,6 +2711,19 @@
    "avversario": "AUDAX VOLLEY CORSICO 2DIV - AOSOM",
    "campo": "PALAZZETTO",
    "indirizzo": "CUSAGO - VIA IV NOVEMBRE"
+  },
+  {
+   "id": "arcus-20f",
+   "squadra": "Arcus Volley",
+   "serie": "20F",
+   "gara": "20275",
+   "risultato": "",
+   "data": "2027-02-19",
+   "ora": "21:00",
+   "casa_trasferta": "Trasferta",
+   "avversario": "OLYMPIA BUCCINASCO",
+   "campo": "SCUOLA ELEM. I MAGGIO",
+   "indirizzo": "BUCCINASCO - VIA LIGURIA 2"
   },
   {
    "id": "arcus-1jf",
@@ -3176,6 +3189,19 @@
    "indirizzo": "MONZA - VIA CLEMENTI 30"
   },
   {
+   "id": "arcus-20f",
+   "squadra": "Arcus Volley",
+   "serie": "20F",
+   "gara": "20320",
+   "risultato": "",
+   "data": "2027-03-25",
+   "ora": "21:00",
+   "casa_trasferta": "Casa",
+   "avversario": "OLYMPIA BUCCINASCO",
+   "campo": "SCUOLA MEDIA CUSAGO",
+   "indirizzo": "CUSAGO - VIA BAGGIO 2"
+  },
+  {
    "id": "garbagnate-1df",
    "squadra": "O.s.l. Volley Garbagnate",
    "serie": "1DF",
@@ -3264,19 +3290,6 @@
    "avversario": "FERLOG NEW VOLLEY PROJECT VIZZOLO (PG)",
    "campo": "PALESTRA E. TOTI",
    "indirizzo": "ARLUNO - VIA E. TOTI"
-  },
-  {
-   "id": "arcus-20f",
-   "squadra": "Arcus Volley",
-   "serie": "20F",
-   "gara": "20328",
-   "risultato": "",
-   "data": "2027-04-04",
-   "ora": "18:30",
-   "casa_trasferta": "Trasferta",
-   "avversario": "NUMIA VISCONTINI MILANO",
-   "campo": "SCUOLA ELEMENTARE PISA",
-   "indirizzo": "MILANO - VIA UGO PISA 3"
   },
   {
    "id": "usob-2df",
