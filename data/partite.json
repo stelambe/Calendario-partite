@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-14T08:22:16+00:00",
+ "aggiornato": "2026-12-15T07:56:55+00:00",
  "problemi": [],
  "squadre": [
   {
@@ -1593,7 +1593,7 @@
    "squadra": "New VMNP Cusago",
    "serie": "Mista 2° livello",
    "gara": "0757",
-   "risultato": "",
+   "risultato": "2-3",
    "data": "2026-12-14",
    "ora": "21:00",
    "casa_trasferta": "Casa",
@@ -2608,6 +2608,19 @@
    "avversario": "DESIO VOLLEY BRIANZA",
    "campo": "SCUOLE MEDIE \"PERTINI\" 2",
    "indirizzo": "DESIO - Via Milano 345"
+  },
+  {
+   "id": "arcus-2jf",
+   "squadra": "Arcus Volley",
+   "serie": "2JF",
+   "gara": "21110",
+   "risultato": "",
+   "data": "2027-02-12",
+   "ora": "21:15",
+   "casa_trasferta": "Trasferta",
+   "avversario": "A.S.D CITTA' DI OPERA",
+   "campo": "SCUOLA MEDIA OPERA",
+   "indirizzo": "OPERA - VIA PAPA GIOVANNI XXIII"
   },
   {
    "id": "frecce-2dm",
