@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-17T06:58:33+00:00",
+ "aggiornato": "2026-12-18T06:57:35+00:00",
  "squadre": {
   "lombardia-dfg": {
    "titolo": "Classifica Serie D Femminile Girone G",
@@ -1137,16 +1137,16 @@
     {
      "squadra": "ALLIANZ MILANO",
      "societa": "POWERVOLLEY MILANO 2.0 SSDAR.L",
-     "punti": "20",
-     "g": "8",
-     "v": "7",
+     "punti": "23",
+     "g": "9",
+     "v": "8",
      "p": "1",
-     "sv": "21",
+     "sv": "24",
      "sp": "8",
-     "qs": "2,625",
-     "pf": "675",
-     "ps": "495",
-     "qp": "1,36",
+     "qs": "3,000",
+     "pf": "751",
+     "ps": "544",
+     "qp": "1,38",
      "nostra": false
     },
     {
@@ -1168,15 +1168,15 @@
      "squadra": "POLISPORTIVA MAGENTA 2012 ASD",
      "societa": "POLISPORTIVA MAGENTA 2012 ASD",
      "punti": "17",
-     "g": "8",
+     "g": "9",
      "v": "6",
-     "p": "2",
+     "p": "3",
      "sv": "19",
-     "sp": "10",
-     "qs": "1,900",
-     "pf": "649",
-     "ps": "538",
-     "qp": "1,21",
+     "sp": "13",
+     "qs": "1,462",
+     "pf": "698",
+     "ps": "614",
+     "qp": "1,14",
      "nostra": false
     },
     {
