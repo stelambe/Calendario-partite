@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-18T06:57:35+00:00",
+ "aggiornato": "2026-12-19T06:51:19+00:00",
  "squadre": {
   "lombardia-dfg": {
    "titolo": "Classifica Serie D Femminile Girone G",
@@ -2285,16 +2285,16 @@
     {
      "squadra": "NEW VMNP CUSAGOI",
      "societa": "",
-     "punti": "12",
-     "g": "8",
-     "v": "3",
+     "punti": "15",
+     "g": "9",
+     "v": "4",
      "p": "5",
-     "sv": "17",
+     "sv": "20",
      "sp": "16",
-     "qs": "1.06",
+     "qs": "1.25",
      "pf": "",
      "ps": "",
-     "qp": "1.04",
+     "qp": "1.05",
      "pen": "0",
      "nostra": true
     },
@@ -2318,15 +2318,15 @@
      "squadra": "ANNI VERDI 95 NERA",
      "societa": "",
      "punti": "5",
-     "g": "8",
+     "g": "9",
      "v": "1",
-     "p": "7",
+     "p": "8",
      "sv": "9",
-     "sp": "23",
-     "qs": "0.39",
+     "sp": "26",
+     "qs": "0.35",
      "pf": "",
      "ps": "",
-     "qp": "0.83",
+     "qp": "0.84",
      "pen": "0",
      "nostra": false
     }
