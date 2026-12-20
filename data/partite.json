@@ -1,55 +1,6 @@
 {
- "aggiornato": "2026-12-19T06:51:19+00:00",
- "problemi": [
-  {
-   "squadra": "Arcus Volley 1JF",
-   "messaggio": "Page.goto: net::ERR_CONNECTION_REFUSED at https://www.sol.milano.federvolley.it/calendarioris/1001226/2026\nCall log:\n  - navigating to \"https://www.sol.milano.f"
-  },
-  {
-   "squadra": "Usob Sinergy 2DF",
-   "messaggio": "Page.goto: net::ERR_CONNECTION_REFUSED at https://www.sol.milano.federvolley.it/calendarioris/1001228/2026\nCall log:\n  - navigating to \"https://www.sol.milano.f"
-  },
-  {
-   "squadra": "Frecce d'Arcus 2DM",
-   "messaggio": "Page.goto: net::ERR_CONNECTION_REFUSED at https://www.sol.milano.federvolley.it/calendarioris/1001227/2026\nCall log:\n  - navigating to \"https://www.sol.milano.f"
-  },
-  {
-   "squadra": "Arcus Volley 2JF",
-   "messaggio": "Page.goto: net::ERR_CONNECTION_REFUSED at https://www.sol.milano.federvolley.it/calendarioris/1001229/2026\nCall log:\n  - navigating to \"https://www.sol.milano.f"
-  },
-  {
-   "squadra": "Arcus Volley 20F",
-   "messaggio": "Page.goto: net::ERR_CONNECTION_REFUSED at https://www.sol.milano.federvolley.it/calendarioris/1001231/2026\nCall log:\n  - navigating to \"https://www.sol.milano.f"
-  },
-  {
-   "squadra": "Under 19 ",
-   "messaggio": "Page.goto: net::ERR_CONNECTION_REFUSED at https://www.sol.milano.federvolley.it/calendarioris/1001237/2026\nCall log:\n  - navigating to \"https://www.sol.milano.f"
-  },
-  {
-   "squadra": "Under 17 ",
-   "messaggio": "Page.goto: net::ERR_CONNECTION_REFUSED at https://www.sol.milano.federvolley.it/calendarioris/1001240/2026\nCall log:\n  - navigating to \"https://www.sol.milano.f"
-  },
-  {
-   "squadra": "Under 15 ",
-   "messaggio": "Page.goto: net::ERR_CONNECTION_REFUSED at https://www.sol.milano.federvolley.it/calendarioris/1001242/2026\nCall log:\n  - navigating to \"https://www.sol.milano.f"
-  },
-  {
-   "squadra": "Under 14 ",
-   "messaggio": "Page.goto: net::ERR_CONNECTION_REFUSED at https://www.sol.milano.federvolley.it/calendarioris/1001244/2026\nCall log:\n  - navigating to \"https://www.sol.milano.f"
-  },
-  {
-   "squadra": "Under 13 oro ",
-   "messaggio": "Page.goto: net::ERR_CONNECTION_REFUSED at https://www.sol.milano.federvolley.it/calendarioris/1001247/2026\nCall log:\n  - navigating to \"https://www.sol.milano.f"
-  },
-  {
-   "squadra": "Under 13 blu ",
-   "messaggio": "Page.goto: net::ERR_CONNECTION_REFUSED at https://www.sol.milano.federvolley.it/calendarioris/1001247/2026\nCall log:\n  - navigating to \"https://www.sol.milano.f"
-  },
-  {
-   "squadra": "O.s.l. Volley Garbagnate 1DF",
-   "messaggio": "Page.goto: net::ERR_CONNECTION_REFUSED at https://www.sol.milano.federvolley.it/calendarioris/1001225/2026\nCall log:\n  - navigating to \"https://www.sol.milano.f"
-  }
- ],
+ "aggiornato": "2026-12-20T06:53:30+00:00",
+ "problemi": [],
  "squadre": [
   {
    "id": "lombardia-dfg",
@@ -1694,7 +1645,7 @@
    "squadra": "O.s.l. Volley Garbagnate",
    "serie": "1DF",
    "gara": "778",
-   "risultato": "",
+   "risultato": "0-3",
    "data": "2026-12-18",
    "ora": "21:00",
    "casa_trasferta": "Trasferta",
@@ -1720,7 +1671,7 @@
    "squadra": "Under 17",
    "serie": "",
    "gara": "70597",
-   "risultato": "",
+   "risultato": "0-3",
    "data": "2026-12-19",
    "ora": "17:00",
    "casa_trasferta": "Casa",
