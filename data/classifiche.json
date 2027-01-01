@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-31T14:20:54+00:00",
+ "aggiornato": "2027-01-01T14:53:46+00:00",
  "squadre": {
   "lombardia-dfg": {
    "titolo": "Classifica Serie D Femminile Girone G",
@@ -1796,7 +1796,7 @@
     {
      "squadra": "NJOY VOLLEY",
      "societa": "",
-     "punti": "23",
+     "punti": "21",
      "g": "10",
      "v": "2",
      "p": "8",
@@ -1806,7 +1806,7 @@
      "pf": "",
      "ps": "",
      "qp": "0.75",
-     "pen": "2",
+     "pen": "4",
      "nostra": false
     },
     {
